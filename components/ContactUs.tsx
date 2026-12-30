@@ -61,7 +61,7 @@ export default function ContactUs() {
 
           <h2 className="text-3xl font-bold text-slate-900 md:text-5xl">
 
-            Let's Get in Touch
+            Let&apos;s Get in Touch
 
           </h2>
 
