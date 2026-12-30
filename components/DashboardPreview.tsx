@@ -71,7 +71,7 @@ export default function DashboardPreview() {
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-5">
 
             <h3 className="text-xl font-bold text-teal-800">
-              ERP Studio Dashboard
+              Boom ERP Dashboard
             </h3>
 
             <span className="rounded-full bg-teal-100 px-4 py-2 text-sm font-medium text-teal-800">

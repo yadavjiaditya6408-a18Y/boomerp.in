@@ -47,7 +47,7 @@ export default function Footer() {
               className="text-3xl font-bold text-teal-300"
             >
 
-              ERP Studio
+              Boom ERP
 
             </a>
 
@@ -122,7 +122,7 @@ export default function Footer() {
 
           <p className="text-sm text-slate-400">
 
-            © 2026 ERP Studio.
+            © 2026 Boom ERP.
 
           </p>
 

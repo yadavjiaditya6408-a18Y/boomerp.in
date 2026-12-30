@@ -49,7 +49,7 @@ export default function DemoForm() {
 
           <h2 className="mb-6 text-4xl font-bold leading-tight md:text-6xl">
 
-            See ERP Studio in Action.
+            See Boom ERP in Action.
 
           </h2>
 

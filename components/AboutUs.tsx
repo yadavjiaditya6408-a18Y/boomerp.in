@@ -25,7 +25,7 @@ export default function AboutUs() {
         <div>
 
           <p className="mb-4 text-lg font-semibold text-teal-700">
-            About ERP Studio
+            About Boom ERP
           </p>
 
           <h2 className="text-4xl font-bold leading-tight text-slate-900 md:text-5xl">
@@ -40,7 +40,7 @@ export default function AboutUs() {
 
           <p className="mt-6 text-lg leading-8 text-slate-600">
 
-            ERP Studio is built around the idea of simplifying
+            Boom ERP is built around the idea of simplifying
             business management through connected technology
             and integrated ERP solutions.
 

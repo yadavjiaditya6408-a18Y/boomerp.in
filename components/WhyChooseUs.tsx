@@ -57,7 +57,7 @@ export default function WhyChooseUs() {
         <div className="mb-14 text-center">
 
           <h2 className="text-3xl font-bold text-slate-900 md:text-5xl">
-            Why Choose ERP Studio?
+            Why Choose Boom ERP?
           </h2>
 
           <p className="mx-auto mt-5 max-w-3xl text-lg leading-8 text-slate-600">

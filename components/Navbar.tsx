@@ -197,7 +197,7 @@ export default function Navbar() {
             onClick={closeMenu}
             className="shrink-0 text-2xl font-bold text-teal-800"
           >
-            ERP Studio
+            Boom ERP
           </Link>
 
           {/* Desktop Navigation */}
@@ -463,7 +463,7 @@ export default function Navbar() {
 
                   <h3 className="mb-3 text-2xl font-bold">
 
-                    ERP Studio Cloud ERP
+                    Boom ERP Cloud ERP
 
                   </h3>
 

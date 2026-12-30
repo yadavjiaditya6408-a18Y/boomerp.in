@@ -67,7 +67,7 @@ export default function ContactUs() {
 
           <p className="mx-auto mt-5 max-w-3xl text-lg leading-8 text-slate-600">
 
-            Have questions about ERP Studio? Tell us about your
+            Have questions about Boom ERP? Tell us about your
             business requirements and enquiries.
 
           </p>
@@ -130,7 +130,7 @@ export default function ContactUs() {
 
               <h4 className="mb-3 text-xl font-bold text-teal-900">
 
-                Interested in ERP Studio?
+                Interested in Boom ERP?
 
               </h4>
 
