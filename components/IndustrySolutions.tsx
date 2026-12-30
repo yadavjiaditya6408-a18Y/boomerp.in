@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
 
 import {
   Factory,
@@ -20,42 +21,49 @@ const industries = [
     description:
       "Manage production, raw materials, inventory and manufacturing operations.",
     icon: Factory,
+    href: "/industries/manufacturing",
   },
   {
     title: "Trading & Distribution",
     description:
       "Streamline purchasing, sales, distribution and supply chain operations.",
     icon: Truck,
+    href: "/industries/wholesale-distribution",
   },
   {
     title: "Retail",
     description:
       "Manage billing, customer orders, payments and stock across retail stores.",
     icon: Store,
+    href: "/industries/retail-ecommerce",
   },
   {
     title: "Construction",
     description:
       "Track project costs, materials, budgets and construction activities.",
     icon: HardHat,
+    href: "/industries/construction",
   },
   {
     title: "Agriculture",
     description:
       "Improve planning, inventory and agricultural supply chain management.",
     icon: Sprout,
+    href: "/industries/agriculture",
   },
   {
     title: "Public Sector & NGOs",
     description:
       "Manage budgets, procurement, financial records and organizational resources.",
     icon: Landmark,
+    href: "/industries/public-sector-ngos",
   },
   {
     title: "Engineering & Infrastructure",
     description:
       "Coordinate projects, resources, equipment and operational activities.",
     icon: Building2,
+    href: "/industries/engineering-infrastructure",
   },
 ];
 
@@ -133,13 +141,14 @@ export default function IndustrySolutions() {
             const Icon = industry.icon;
 
             return (
-              <article
+              <Link
                 key={industry.title}
-                className="w-[85%] shrink-0 snap-start rounded-2xl border border-slate-200 bg-white p-8 shadow-sm transition hover:border-teal-500 hover:shadow-md sm:w-[48%] lg:w-[calc((100%-3rem)/3)]"
+                href={industry.href}
+                className="block w-[85%] shrink-0 snap-start cursor-pointer rounded-2xl border border-slate-200 bg-white p-8 shadow-sm transition hover:border-teal-500 hover:shadow-md focus-visible:outline-2 focus-visible:outline-teal-700 sm:w-[48%] lg:w-[calc((100%-3rem)/3)]"
               >
 
                 <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-teal-100 text-teal-700">
-                  <Icon size={32} />
+                  <Icon size={32} aria-hidden="true" />
                 </div>
 
                 <h3 className="mb-4 text-2xl font-bold text-slate-900">
@@ -150,7 +159,7 @@ export default function IndustrySolutions() {
                   {industry.description}
                 </p>
 
-              </article>
+              </Link>
             );
           })}
 
