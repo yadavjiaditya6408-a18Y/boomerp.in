@@ -239,7 +239,7 @@ export default function Navbar() {
             </button>
 
             <Link
-              href="/#marketplace"
+              href="/marketplace"
               onClick={closeMenu}
               className="font-medium text-slate-700 hover:text-teal-700"
             >
@@ -330,7 +330,7 @@ export default function Navbar() {
               Solutions <ChevronDown size={18} />
             </button>
 
-            <Link href="/#marketplace" onClick={closeMenu} className="block">
+            <Link href="/marketplace" onClick={closeMenu} className="block">
               Marketplace
             </Link>
 

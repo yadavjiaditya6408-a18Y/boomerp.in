@@ -9,7 +9,7 @@ const footerLinks = [
       { name: "Business Solutions", href: "/#solutions" },
       { name: "ERP Modules", href: "/#erp-modules" },
       { name: "Industry Solutions", href: "/#industries" },
-      { name: "Marketplace", href: "/#marketplace" },
+     { name: "Marketplace", href: "/marketplace" },  
     ],
   },
   {
