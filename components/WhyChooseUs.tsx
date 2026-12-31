@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import {
   Cloud,
   BarChart3,
@@ -5,6 +7,7 @@ import {
   ShieldCheck,
   Expand,
   Headset,
+  ArrowRight,
 } from "lucide-react";
 
 const benefits = [
@@ -13,43 +16,51 @@ const benefits = [
     description:
       "Access your business information anytime, anywhere through a connected cloud platform.",
     icon: Cloud,
+    href: "/products/cloud-erp",
   },
   {
     title: "Real-Time Insights",
     description:
       "Monitor business performance and make informed decisions with real-time reports and analytics.",
     icon: BarChart3,
+    href: "/marketplace/business-analytics",
   },
   {
     title: "Business Automation",
     description:
       "Reduce repetitive manual tasks and simplify everyday business operations.",
     icon: Settings,
+    href: "/about/benefits/business-automation",
   },
   {
     title: "Data Security",
     description:
       "Protect your business information with secure access and permission controls.",
     icon: ShieldCheck,
+    href: "/about/benefits/data-security",
   },
   {
     title: "Scalable Solutions",
     description:
       "Adapt your ERP system as your business grows and operational requirements change.",
     icon: Expand,
+    href: "/about/benefits/scalable-solutions",
   },
   {
     title: "Customer Support",
     description:
       "Get guidance and assistance throughout your ERP implementation journey.",
     icon: Headset,
+    href: "/#contact",
   },
 ];
 
 export default function WhyChooseUs() {
   return (
-    <section className="bg-white px-6 py-20">
-
+    <section
+      id="why-choose-us"
+      className="scroll-mt-28 bg-white px-6 py-20"
+    >
       <div className="mx-auto max-w-7xl">
 
         {/* Section Heading */}
@@ -76,16 +87,17 @@ export default function WhyChooseUs() {
             const Icon = benefit.icon;
 
             return (
-              <article
+              <Link
                 key={benefit.title}
-                className="group rounded-2xl border border-slate-200 bg-slate-50 p-8 transition duration-300 hover:-translate-y-1 hover:border-teal-500 hover:shadow-lg"
+                href={benefit.href}
+                className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-slate-50 p-8 transition duration-300 hover:-translate-y-1 hover:border-teal-500 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-teal-700"
               >
 
                 {/* Icon */}
 
                 <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-teal-100 text-teal-700 transition group-hover:bg-teal-800 group-hover:text-white">
 
-                  <Icon size={32} />
+                  <Icon size={32} aria-hidden="true" />
 
                 </div>
 
@@ -105,7 +117,21 @@ export default function WhyChooseUs() {
 
                 </p>
 
-              </article>
+                {/* Learn More Link */}
+
+                <div className="mt-auto flex items-center gap-2 pt-6 font-semibold text-teal-700">
+
+                  Learn More
+
+                  <ArrowRight
+                    size={20}
+                    aria-hidden="true"
+                    className="transition-transform group-hover:translate-x-1"
+                  />
+
+                </div>
+
+              </Link>
             );
           })}
 
