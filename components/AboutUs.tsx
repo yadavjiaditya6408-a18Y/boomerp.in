@@ -1,42 +1,88 @@
+import Link from "next/link";
+
 import {
   Target,
   Eye,
-  CircleCheck,
+  Layers3,
+  Users,
+  Lightbulb,
+  TrendingUp,
+  ArrowRight,
+  Building2,
 } from "lucide-react";
 
 const values = [
-  "Simplified Business Operations",
-  "Customer-Focused Approach",
-  "Continuous Innovation",
-  "Flexible and Scalable Solutions",
+  {
+    title: "Simplified Business Operations",
+    icon: Layers3,
+    style: "bg-blue-100 text-blue-700",
+  },
+  {
+    title: "Customer-Focused Approach",
+    icon: Users,
+    style: "bg-orange-100 text-orange-700",
+  },
+  {
+    title: "Continuous Innovation",
+    icon: Lightbulb,
+    style: "bg-violet-100 text-violet-700",
+  },
+  {
+    title: "Flexible and Scalable Solutions",
+    icon: TrendingUp,
+    style: "bg-emerald-100 text-emerald-700",
+  },
 ];
 
 export default function AboutUs() {
+
   return (
     <section
       id="about"
-      className="scroll-mt-28 bg-white px-6 py-24"
+      className="relative isolate scroll-mt-28 overflow-hidden bg-white px-6 py-20 lg:py-28"
     >
 
-      <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
+      {/* Background Glow */}
 
-        {/* Left Side */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-40 top-0 -z-10 h-96 w-96 rounded-full bg-blue-100/70 blur-[120px]"
+      />
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-40 bottom-0 -z-10 h-96 w-96 rounded-full bg-violet-100/60 blur-[120px]"
+      />
+
+      <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-20">
+
+        {/* Left Side - Company Introduction */}
 
         <div>
 
-          <p className="mb-4 text-lg font-semibold text-teal-700">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-700">
+
+            <Building2 size={18} aria-hidden="true" />
+
             About Boom ERP
-          </p>
 
-          <h2 className="text-4xl font-bold leading-tight text-slate-900 md:text-5xl">
+          </div>
 
-            Building Smarter Businesses
+          {/* Main Heading */}
 
-            <span className="text-teal-700">
-              {" "}Together.
+          <h2 className="text-4xl font-bold leading-tight tracking-tight text-slate-900 md:text-5xl">
+
+            Building Smarter Businesses.
+
+            <span className="mt-2 block bg-linear-to-r from-blue-600 to-violet-600 bg-clip-text text-transparent">
+
+              Growing Together.
+
             </span>
 
           </h2>
+
+          {/* Company Information */}
 
           <p className="mt-6 text-lg leading-8 text-slate-600">
 
@@ -50,59 +96,115 @@ export default function AboutUs() {
 
             Our goal is to bring finance, procurement, inventory,
             sales and other essential business operations together
-            in one platform.
+            in one connected platform.
 
           </p>
 
           {/* Company Values */}
 
-          <div className="mt-8 space-y-5">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2">
 
-            {values.map((value) => (
+            {values.map((value) => {
 
-              <div
-                key={value}
-                className="flex items-center gap-3"
-              >
+              const Icon = value.icon;
 
-                <CircleCheck
-                  size={24}
-                  className="shrink-0 text-teal-700"
-                />
+              return (
 
-                <p className="text-lg font-medium text-slate-700">
+                <div
+                  key={value.title}
+                  className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 transition-colors hover:border-blue-200 hover:bg-blue-50/50"
+                >
 
-                  {value}
+                  <div
+                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${value.style}`}
+                  >
 
-                </p>
+                    <Icon
+                      size={22}
+                      aria-hidden="true"
+                    />
 
-              </div>
+                  </div>
 
-            ))}
+                  <p className="text-sm font-semibold leading-6 text-slate-700">
+
+                    {value.title}
+
+                  </p>
+
+                </div>
+
+              );
+
+            })}
 
           </div>
 
+          {/* Action Button */}
+
+          <Link
+            href="/#demo"
+            className="group mt-9 inline-flex items-center justify-center gap-3 rounded-xl bg-blue-600 px-7 py-4 font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
+          >
+
+            Discover Our Solutions
+
+            <ArrowRight
+              size={20}
+              aria-hidden="true"
+              className="transition-transform motion-safe:group-hover:translate-x-1"
+            />
+
+          </Link>
+
         </div>
 
-        {/* Right Side */}
+        {/* Right Side - Mission & Vision */}
 
-        <div className="rounded-3xl bg-teal-800 p-8 text-white shadow-xl md:p-12">
+        <div className="space-y-6">
 
-          {/* Mission */}
+          {/* Mission Card */}
 
-          <div>
+          <article className="group relative isolate overflow-hidden rounded-3xl border border-blue-900 bg-linear-to-br from-slate-950 via-blue-950 to-blue-800 p-8 text-white shadow-xl shadow-blue-950/10 md:p-10">
 
-            <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/15">
+            {/* Glow */}
 
-              <Target size={32} />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-20 -top-20 -z-10 h-72 w-72 rounded-full bg-blue-400/25 blur-3xl"
+            />
+
+            {/* Background Icon */}
+
+            <Target
+              size={180}
+              strokeWidth={0.7}
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-12 -right-8 -z-10 text-white/5"
+            />
+
+            {/* Mission Icon */}
+
+            <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-white/20 bg-white/10 text-blue-200 backdrop-blur-sm transition-transform duration-300 motion-safe:group-hover:scale-110">
+
+              <Target size={34} aria-hidden="true" />
 
             </div>
 
-            <h3 className="mb-4 text-3xl font-bold">
+            {/* Mission Content */}
+
+            <h3 className="mt-6 text-3xl font-bold tracking-tight">
+
               Our Mission
+
             </h3>
 
-            <p className="text-lg leading-8 text-teal-50">
+            <div
+              aria-hidden="true"
+              className="mb-5 mt-4 h-1 w-14 rounded-full bg-blue-400"
+            />
+
+            <p className="text-lg leading-8 text-slate-200">
 
               To simplify business operations through accessible,
               reliable and integrated technology that helps
@@ -110,27 +212,43 @@ export default function AboutUs() {
 
             </p>
 
-          </div>
+          </article>
 
-          {/* Divider */}
+          {/* Vision Card */}
 
-          <div className="my-10 border-t border-white/30" />
+          <article className="group relative isolate overflow-hidden rounded-3xl border border-violet-200 bg-linear-to-br from-violet-50 to-blue-50 p-8 shadow-sm md:p-10">
 
-          {/* Vision */}
+            {/* Background Icon */}
 
-          <div>
+            <Eye
+              size={180}
+              strokeWidth={0.7}
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-12 -right-8 -z-10 text-violet-600/5"
+            />
 
-            <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/15">
+            {/* Vision Icon */}
 
-              <Eye size={32} />
+            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-violet-100 text-violet-700 transition-transform duration-300 motion-safe:group-hover:scale-110">
+
+              <Eye size={34} aria-hidden="true" />
 
             </div>
 
-            <h3 className="mb-4 text-3xl font-bold">
+            {/* Vision Content */}
+
+            <h3 className="mt-6 text-3xl font-bold tracking-tight text-slate-900">
+
               Our Vision
+
             </h3>
 
-            <p className="text-lg leading-8 text-teal-50">
+            <div
+              aria-hidden="true"
+              className="mb-5 mt-4 h-1 w-14 rounded-full bg-violet-500"
+            />
+
+            <p className="text-lg leading-8 text-slate-600">
 
               To create a future where businesses of every size
               can grow, innovate and succeed through connected
@@ -138,7 +256,7 @@ export default function AboutUs() {
 
             </p>
 
-          </div>
+          </article>
 
         </div>
 

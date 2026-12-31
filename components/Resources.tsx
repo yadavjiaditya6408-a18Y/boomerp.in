@@ -9,6 +9,9 @@ import {
   Boxes,
   Search,
   ArrowRight,
+  ArrowUpRight,
+  X,
+  BookOpenText,
 } from "lucide-react";
 
 const articles = [
@@ -19,6 +22,10 @@ const articles = [
     description:
       "Understand how ERP connects different departments and simplifies business operations.",
     icon: BookOpen,
+    gradient: "from-blue-700 via-blue-900 to-indigo-950",
+    iconStyle: "bg-blue-100 text-blue-700",
+    accent: "text-blue-700",
+    border: "hover:border-blue-300",
   },
   {
     slug: "procurement-process",
@@ -27,6 +34,10 @@ const articles = [
     description:
       "Learn how businesses manage suppliers, purchasing and procurement activities.",
     icon: ClipboardList,
+    gradient: "from-orange-500 to-orange-800",
+    iconStyle: "bg-orange-100 text-orange-700",
+    accent: "text-orange-700",
+    border: "hover:border-orange-300",
   },
   {
     slug: "inventory-management",
@@ -35,6 +46,10 @@ const articles = [
     description:
       "Discover how inventory management helps businesses track and control stock.",
     icon: Boxes,
+    gradient: "from-emerald-600 to-teal-900",
+    iconStyle: "bg-emerald-100 text-emerald-700",
+    accent: "text-emerald-700",
+    border: "hover:border-emerald-300",
   },
 ];
 
@@ -48,6 +63,7 @@ const categories = [
 export default function Resources() {
 
   const [search, setSearch] = useState("");
+
   const [activeCategory, setActiveCategory] = useState("All");
 
   const filteredArticles = articles.filter((article) => {
@@ -64,133 +80,339 @@ export default function Resources() {
       article.category.toLowerCase().includes(searchText);
 
     return matchesCategory && matchesSearch;
+
   });
+
+  const resetFilters = () => {
+
+    setSearch("");
+    setActiveCategory("All");
+
+  };
+
+  const showFeaturedLayout =
+    activeCategory === "All" && search.trim() === "";
 
   return (
     <section
       id="resources"
-      className="scroll-mt-28 bg-teal-50 px-6 py-20"
+      className="relative isolate scroll-mt-28 overflow-hidden bg-slate-50 px-6 py-20 lg:py-28"
     >
+
+      {/* Background Effects */}
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-40 top-0 -z-10 h-96 w-96 rounded-full bg-blue-100/70 blur-[120px]"
+      />
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-40 bottom-0 -z-10 h-96 w-96 rounded-full bg-violet-100/60 blur-[120px]"
+      />
 
       <div className="mx-auto max-w-7xl">
 
         {/* Section Heading */}
 
-        <div className="mb-12 text-center">
+        <div className="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
 
-          <h2 className="text-3xl font-bold text-slate-900 md:text-5xl">
-            Resources & Insights
-          </h2>
+          <div className="max-w-3xl">
 
-          <p className="mx-auto mt-5 max-w-3xl text-lg leading-8 text-slate-600">
-            Explore helpful articles, business guides and insights
-            to understand ERP and improve your business knowledge.
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-700">
+
+              <BookOpenText size={18} aria-hidden="true" />
+
+              Resources & Insights
+
+            </div>
+
+            <h2 className="text-4xl font-bold leading-tight tracking-tight text-slate-900 md:text-5xl">
+
+              Knowledge That
+
+              <span className="mt-2 block bg-linear-to-r from-blue-600 to-violet-600 bg-clip-text text-transparent">
+
+                Moves Business Forward.
+
+              </span>
+
+            </h2>
+
+            <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-600">
+
+              Explore helpful ERP articles, business guides and
+              practical insights to improve your understanding
+              of connected business operations.
+
+            </p>
+
+          </div>
+
+          {/* View All Resources */}
+
+          <Link
+            href="/resources"
+            className="group inline-flex w-fit shrink-0 items-center gap-3 rounded-xl border border-blue-200 bg-white px-6 py-3 font-semibold text-blue-700 transition hover:border-blue-600 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
+          >
+
+            View All Resources
+
+            <ArrowRight
+              size={19}
+              aria-hidden="true"
+              className="transition-transform motion-safe:group-hover:translate-x-1"
+            />
+
+          </Link>
+
+        </div>
+
+        {/* Search & Category Toolbar */}
+
+        <div className="mb-8 flex flex-col gap-5 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm xl:flex-row xl:items-center xl:justify-between">
+
+          {/* Category Filters */}
+
+          <div
+            role="group"
+            aria-label="Filter resource articles"
+            className="flex flex-wrap gap-2"
+          >
+
+            {categories.map((category) => (
+
+              <button
+                key={category}
+                type="button"
+                aria-pressed={activeCategory === category}
+                onClick={() => setActiveCategory(category)}
+                className={`rounded-xl px-5 py-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
+                  activeCategory === category
+                    ? "bg-blue-600 text-white shadow-lg shadow-blue-600/15"
+                    : "border border-slate-200 bg-slate-50 text-slate-600 hover:bg-blue-50 hover:text-blue-700"
+                }`}
+              >
+
+                {category}
+
+              </button>
+
+            ))}
+
+          </div>
+
+          {/* Search Input */}
+
+          <div className="relative w-full xl:max-w-sm">
+
+            <Search
+              size={20}
+              aria-hidden="true"
+              className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+            />
+
+            <input
+              type="search"
+              aria-label="Search articles"
+              placeholder="Search articles..."
+              value={search}
+              onChange={(event) =>
+                setSearch(event.target.value)
+              }
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-12 pr-12 text-sm text-slate-800 transition focus:border-blue-500 focus:outline-2 focus:outline-blue-500 [&::-webkit-search-cancel-button]:hidden"
+            />
+
+            {search && (
+
+              <button
+                type="button"
+                aria-label="Clear search"
+                onClick={() => setSearch("")}
+                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1 text-slate-500 transition hover:bg-slate-200 hover:text-slate-800"
+              >
+
+                <X size={18} aria-hidden="true" />
+
+              </button>
+
+            )}
+
+          </div>
+
+        </div>
+
+        {/* Result Count */}
+
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+
+          <p
+            role="status"
+            className="text-sm font-medium text-slate-500"
+          >
+
+            Showing {filteredArticles.length} of {articles.length} articles
+
           </p>
 
-        </div>
-
-        {/* Search Bar */}
-
-        <div className="relative mx-auto mb-8 max-w-2xl">
-
-          <Search
-            size={22}
-            aria-hidden="true"
-            className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
-          />
-
-          <input
-            type="search"
-            aria-label="Search articles"
-            placeholder="Search articles..."
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            className="w-full rounded-xl border border-slate-300 bg-white py-4 pl-12 pr-5 text-slate-700 outline-none transition focus:border-teal-600 focus:ring-2 focus:ring-teal-200"
-          />
-
-        </div>
-
-        {/* Category Filters */}
-
-        <div className="mb-10 flex flex-wrap justify-center gap-4">
-
-          {categories.map((category) => (
+          {(activeCategory !== "All" || search !== "") && (
 
             <button
-              key={category}
               type="button"
-              aria-pressed={activeCategory === category}
-              onClick={() => setActiveCategory(category)}
-              className={`rounded-full border px-6 py-3 font-semibold transition ${
-                activeCategory === category
-                  ? "border-teal-800 bg-teal-800 text-white"
-                  : "border-slate-300 bg-white text-slate-700 hover:border-teal-700 hover:text-teal-700"
-              }`}
+              onClick={resetFilters}
+              className="text-sm font-semibold text-blue-700 hover:text-blue-900"
             >
 
-              {category}
+              Reset Filters
 
             </button>
 
-          ))}
+          )}
 
         </div>
 
-        {/* Clickable Article Cards */}
+        {/* Article Grid */}
 
-        <div className="space-y-6">
+        <div
+          className={`grid gap-6 ${
+            showFeaturedLayout
+              ? "lg:grid-cols-2"
+              : "md:grid-cols-2 lg:grid-cols-3"
+          }`}
+        >
 
           {filteredArticles.map((article) => {
 
             const Icon = article.icon;
+
+            const isFeatured =
+              showFeaturedLayout &&
+              article.slug === "what-is-erp";
 
             return (
 
               <Link
                 key={article.slug}
                 href={`/resources/${article.slug}`}
-                className="group block rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-teal-500 hover:shadow-md focus-visible:outline-2 focus-visible:outline-teal-700 md:p-8"
+                className={`group flex overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition-all duration-300 motion-safe:hover:-translate-y-1 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 ${article.border} ${
+                  isFeatured
+                    ? "flex-col lg:row-span-2"
+                    : showFeaturedLayout
+                      ? "flex-col sm:flex-row"
+                      : "flex-col"
+                }`}
               >
 
-                <div className="flex flex-col items-start gap-6 sm:flex-row">
+                {/* Article Visual */}
+
+                <div
+                  className={`relative isolate flex shrink-0 items-center justify-center overflow-hidden bg-linear-to-br ${article.gradient} ${
+                    isFeatured
+                      ? "h-64 md:h-72"
+                      : showFeaturedLayout
+                        ? "h-44 sm:h-auto sm:min-h-48 sm:w-40"
+                        : "h-48"
+                  }`}
+                >
+
+                  {/* Background Pattern */}
+
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 -z-10 opacity-10 [background-image:linear-gradient(to_right,white_1px,transparent_1px),linear-gradient(to_bottom,white_1px,transparent_1px)] [background-size:30px_30px]"
+                  />
+
+                  <div
+                    aria-hidden="true"
+                    className="absolute -right-16 -top-16 -z-10 h-56 w-56 rounded-full bg-white/15 blur-3xl"
+                  />
 
                   {/* Article Icon */}
 
-                  <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-teal-100 text-teal-700 transition group-hover:bg-teal-800 group-hover:text-white">
+                  <div
+                    className={`flex items-center justify-center rounded-3xl border border-white/25 bg-white/15 text-white shadow-xl backdrop-blur-sm transition-transform duration-300 motion-safe:group-hover:scale-110 ${
+                      isFeatured ? "h-32 w-32" : "h-20 w-20"
+                    }`}
+                  >
 
-                    <Icon size={36} aria-hidden="true" />
+                    <Icon
+                      size={isFeatured ? 64 : 38}
+                      strokeWidth={1.5}
+                      aria-hidden="true"
+                    />
 
                   </div>
 
-                  {/* Article Information */}
+                  {isFeatured && (
 
-                  <div className="flex-1">
+                    <span className="absolute left-5 top-5 rounded-full border border-white/20 bg-white/15 px-4 py-2 text-xs font-semibold text-white backdrop-blur-sm">
 
-                    <p className="mb-3 font-semibold text-teal-700">
-                      {article.category}
-                    </p>
+                      Featured Guide
 
-                    <h3 className="mb-3 text-2xl font-bold text-slate-900">
-                      {article.title}
-                    </h3>
+                    </span>
 
-                    <p className="mb-5 text-lg leading-7 text-slate-600">
-                      {article.description}
-                    </p>
+                  )}
 
-                    {/* Read Article */}
+                  <div className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white">
 
-                    <div className="flex items-center gap-2 font-semibold text-teal-800">
+                    <ArrowUpRight
+                      size={18}
+                      aria-hidden="true"
+                    />
 
-                      Read Article
+                  </div>
 
-                      <ArrowRight
-                        size={20}
-                        aria-hidden="true"
-                        className="transition-transform group-hover:translate-x-1"
-                      />
+                </div>
 
-                    </div>
+                {/* Article Content */}
+
+                <div className="flex flex-1 flex-col p-6 md:p-7">
+
+                  {/* Article Category */}
+
+                  <span
+                    className={`mb-4 w-fit rounded-full px-3 py-1 text-xs font-semibold ${article.iconStyle}`}
+                  >
+
+                    {article.category}
+
+                  </span>
+
+                  {/* Article Title */}
+
+                  <h3
+                    className={`font-bold leading-tight tracking-tight text-slate-900 ${
+                      isFeatured
+                        ? "text-2xl md:text-3xl"
+                        : "text-xl"
+                    }`}
+                  >
+
+                    {article.title}
+
+                  </h3>
+
+                  {/* Description */}
+
+                  <p className="mb-6 mt-4 leading-7 text-slate-600">
+
+                    {article.description}
+
+                  </p>
+
+                  {/* Read Article */}
+
+                  <div
+                    className={`mt-auto flex items-center gap-3 border-t border-slate-200 pt-5 font-semibold ${article.accent}`}
+                  >
+
+                    Read Article
+
+                    <ArrowRight
+                      size={18}
+                      aria-hidden="true"
+                      className="transition-transform motion-safe:group-hover:translate-x-1"
+                    />
 
                   </div>
 
@@ -199,38 +421,51 @@ export default function Resources() {
               </Link>
 
             );
+
           })}
 
-          {/* No Results */}
+        </div>
 
-          {filteredArticles.length === 0 && (
+        {/* No Results */}
 
-            <div className="rounded-2xl bg-white p-12 text-center">
+        {filteredArticles.length === 0 && (
 
-              <h3 className="text-2xl font-bold text-slate-900">
-                No articles found
-              </h3>
+          <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-12 text-center">
 
-              <p className="mt-3 text-slate-600">
-                Try another keyword or category.
-              </p>
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-100 text-blue-700">
 
-              <button
-                type="button"
-                onClick={() => {
-                  setSearch("");
-                  setActiveCategory("All");
-                }}
-                className="mt-6 rounded-xl bg-teal-800 px-6 py-3 font-semibold text-white hover:bg-teal-900"
-              >
-                Clear Filters
-              </button>
+              <Search
+                size={32}
+                aria-hidden="true"
+              />
 
             </div>
 
-          )}
+            <h3 className="mt-5 text-2xl font-bold text-slate-900">
 
-        </div>
+              No articles found
+
+            </h3>
+
+            <p className="mt-3 text-slate-600">
+
+              Try another keyword or select a different category.
+
+            </p>
+
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="mt-6 rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
+            >
+
+              Clear Filters
+
+            </button>
+
+          </div>
+
+        )}
 
       </div>
 
