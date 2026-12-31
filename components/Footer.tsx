@@ -23,7 +23,7 @@ const footerLinks = [
   {
     title: "Resources",
     links: [
-      { name: "ERP Guides & Articles", href: "/#resources" },
+      { name: "ERP Guides & Articles", href: "/resources" },
       { name: "Request a Demo", href: "/#demo" },
     ],
   },

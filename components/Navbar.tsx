@@ -100,7 +100,7 @@ const resources = [
     name: "Blogs & Articles",
     description: "Explore ERP guides and insights.",
     icon: BookOpen,
-    href: "/#resources",
+    href: "/resources",
   },
   {
     name: "Customer Stories",
