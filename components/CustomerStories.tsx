@@ -1,12 +1,19 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+
 import {
   Factory,
   Store,
   Truck,
   CircleCheck,
+  ArrowRight,
 } from "lucide-react";
 
 const stories = [
   {
+    slug: "manufacturing",
     industry: "Manufacturing",
     title: "Simplifying Production Management",
     challenge:
@@ -16,6 +23,7 @@ const stories = [
     icon: Factory,
   },
   {
+    slug: "retail",
     industry: "Retail",
     title: "Connecting Retail Operations",
     challenge:
@@ -25,6 +33,7 @@ const stories = [
     icon: Store,
   },
   {
+    slug: "distribution",
     industry: "Distribution",
     title: "Streamlining Order Management",
     challenge:
@@ -35,7 +44,23 @@ const stories = [
   },
 ];
 
+const categories = [
+  "All",
+  "Manufacturing",
+  "Retail",
+  "Distribution",
+];
+
 export default function CustomerStories() {
+
+  const [activeCategory, setActiveCategory] = useState("All");
+
+  const filteredStories = stories.filter(
+    (story) =>
+      activeCategory === "All" ||
+      story.industry === activeCategory
+  );
+
   return (
     <section
       id="customer-stories"
@@ -46,11 +71,11 @@ export default function CustomerStories() {
 
         {/* Section Heading */}
 
-        <div className="mb-14 text-center">
+        <div className="mb-12 text-center">
 
           <h2 className="text-3xl font-bold text-slate-900 md:text-5xl">
 
-            Customer Success Stories
+            ERP Business Use Cases
 
           </h2>
 
@@ -63,35 +88,68 @@ export default function CustomerStories() {
 
         </div>
 
-        {/* Customer Story Cards */}
+        {/* Industry Filters */}
+
+        <div className="mb-12 flex flex-wrap justify-center gap-4">
+
+          {categories.map((category) => (
+
+            <button
+              key={category}
+              type="button"
+              aria-pressed={activeCategory === category}
+              onClick={() => setActiveCategory(category)}
+              className={`rounded-full border px-6 py-3 font-semibold transition ${
+                activeCategory === category
+                  ? "border-teal-800 bg-teal-800 text-white"
+                  : "border-slate-300 bg-white text-slate-700 hover:border-teal-700 hover:text-teal-700"
+              }`}
+            >
+
+              {category}
+
+            </button>
+
+          ))}
+
+        </div>
+
+        {/* Clickable Story Cards */}
 
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
 
-          {stories.map((story) => {
+          {filteredStories.map((story) => {
 
             const Icon = story.icon;
 
             return (
 
-              <article
-                key={story.industry}
-                className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+              <Link
+                key={story.slug}
+                href={`/customer-stories/${story.slug}`}
+                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-teal-500 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-teal-700"
               >
 
-                {/* Card Icon Area */}
+                {/* Icon Area */}
 
-                <div className="flex h-44 items-center justify-center bg-teal-800 text-white">
+                <div className="flex h-44 items-center justify-center bg-teal-800 text-white transition group-hover:bg-teal-900">
 
-                  <Icon size={72} strokeWidth={1.5} />
+                  <Icon
+                    size={72}
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                  />
 
                 </div>
 
                 {/* Card Content */}
 
-                <div className="p-8">
+                <div className="flex flex-1 flex-col p-8">
 
                   <p className="mb-3 text-sm text-slate-600">
+
                     Illustrative example
+
                   </p>
 
                   <p className="mb-3 font-semibold text-teal-700">
@@ -126,7 +184,7 @@ export default function CustomerStories() {
 
                   <div className="mb-2 flex items-center gap-2 text-teal-700">
 
-                    <CircleCheck size={22} />
+                    <CircleCheck size={22} aria-hidden="true" />
 
                     <h4 className="text-lg font-semibold">
 
@@ -142,9 +200,23 @@ export default function CustomerStories() {
 
                   </p>
 
+                  {/* Read Story */}
+
+                  <div className="mt-auto flex items-center gap-2 pt-8 font-semibold text-teal-700">
+
+                    Read Story
+
+                    <ArrowRight
+                      size={20}
+                      aria-hidden="true"
+                      className="transition-transform group-hover:translate-x-1"
+                    />
+
+                  </div>
+
                 </div>
 
-              </article>
+              </Link>
 
             );
           })}

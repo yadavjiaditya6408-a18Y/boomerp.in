@@ -16,7 +16,7 @@ const footerLinks = [
     title: "Company",
     links: [
       { name: "About Us", href: "/about" },
-      { name: "Customer Stories", href: "/#customer-stories" },
+      { name: "Customer Stories", href: "/customer-stories" },
       { name: "Contact Us", href: "/#contact" },
     ],
   },

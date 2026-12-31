@@ -106,7 +106,7 @@ const resources = [
     name: "Customer Stories",
     description: "Explore ERP business use cases.",
     icon: MessageSquare,
-    href: "/#customer-stories",
+    href: "/customer-stories",
   },
 ];
 
