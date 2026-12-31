@@ -247,7 +247,7 @@ export default function Navbar() {
             </Link>
 
             <Link
-              href="/#about"
+              href="/about"
               onClick={closeMenu}
               className="font-medium text-slate-700 hover:text-teal-700"
             >
@@ -334,7 +334,7 @@ export default function Navbar() {
               Marketplace
             </Link>
 
-            <Link href="/#about" onClick={closeMenu} className="block">
+            <Link href="/about" onClick={closeMenu} className="block">
               About Us
             </Link>
 
