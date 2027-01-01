@@ -16,15 +16,51 @@ import {
   Layers3,
 } from "lucide-react";
 
-/* ================= DASHBOARD DATA ================= */
+/* ================= FINANCE DATA ================= */
 
 const financeData = [
-  { month: "Jan", actual: 42, budget: 45, cost: 26, expense: 8 },
-  { month: "Feb", actual: 55, budget: 52, cost: 31, expense: 10 },
-  { month: "Mar", actual: 48, budget: 50, cost: 29, expense: 9 },
-  { month: "Apr", actual: 66, budget: 61, cost: 40, expense: 11 },
-  { month: "May", actual: 58, budget: 62, cost: 34, expense: 10 },
-  { month: "Jun", actual: 72, budget: 70, cost: 43, expense: 12 },
+  {
+    month: "Jan",
+    actual: 42,
+    budget: 45,
+    cost: 26,
+    expense: 8,
+  },
+  {
+    month: "Feb",
+    actual: 55,
+    budget: 52,
+    cost: 31,
+    expense: 10,
+  },
+  {
+    month: "Mar",
+    actual: 48,
+    budget: 50,
+    cost: 29,
+    expense: 9,
+  },
+  {
+    month: "Apr",
+    actual: 66,
+    budget: 61,
+    cost: 40,
+    expense: 11,
+  },
+  {
+    month: "May",
+    actual: 58,
+    budget: 62,
+    cost: 34,
+    expense: 10,
+  },
+  {
+    month: "Jun",
+    actual: 72,
+    budget: 70,
+    cost: 43,
+    expense: 12,
+  },
 ];
 
 const periods = ["6M", "Q1", "Q2"] as const;
@@ -37,21 +73,67 @@ type AgingItem = {
   color: string;
 };
 
+/* ================= DEBTORS ================= */
+
 const debtors: AgingItem[] = [
-  { label: "Not Due", value: 45, color: "#16A34A" },
-  { label: "1–30 Days", value: 28, color: "#2563EB" },
-  { label: "31–60 Days", value: 17, color: "#FBBF24" },
-  { label: "61–90 Days", value: 13, color: "#F97316" },
-  { label: "91+ Days", value: 9, color: "#E11D48" },
+  {
+    label: "Not Due",
+    value: 45,
+    color: "#16A34A",
+  },
+  {
+    label: "1–30 Days",
+    value: 28,
+    color: "#2563EB",
+  },
+  {
+    label: "31–60 Days",
+    value: 17,
+    color: "#FBBF24",
+  },
+  {
+    label: "61–90 Days",
+    value: 13,
+    color: "#F97316",
+  },
+  {
+    label: "91+ Days",
+    value: 9,
+    color: "#E11D48",
+  },
 ];
 
+/* ================= CREDITORS ================= */
+
 const creditors: AgingItem[] = [
-  { label: "Not Due", value: 36, color: "#16A34A" },
-  { label: "1–30 Days", value: 24, color: "#2563EB" },
-  { label: "31–60 Days", value: 14, color: "#FBBF24" },
-  { label: "61–90 Days", value: 8, color: "#F97316" },
-  { label: "91+ Days", value: 5, color: "#E11D48" },
+  {
+    label: "Not Due",
+    value: 36,
+    color: "#16A34A",
+  },
+  {
+    label: "1–30 Days",
+    value: 24,
+    color: "#2563EB",
+  },
+  {
+    label: "31–60 Days",
+    value: 14,
+    color: "#FBBF24",
+  },
+  {
+    label: "61–90 Days",
+    value: 8,
+    color: "#F97316",
+  },
+  {
+    label: "91+ Days",
+    value: 5,
+    color: "#E11D48",
+  },
 ];
+
+/* ================= ERP MODULES ================= */
 
 const modules = [
   {
@@ -94,7 +176,7 @@ function formatAmount(value: number) {
     : `₹${value} L`;
 }
 
-/* ================= DONUT CHART ================= */
+/* ================= AGING CHART COMPONENT ================= */
 
 function AgingChart({
   title,
@@ -113,24 +195,35 @@ function AgingChart({
     0
   );
 
+  const safeTotal = total || 1;
+
   const selectedItem = items.find(
     (item) => item.label === selected
   );
 
-  let offset = 0;
+  /* ================= CORRECTED GRADIENT ================= */
 
   const gradient = items
-    .map((item) => {
-      const start = offset;
+    .map((item, index) => {
+      const start =
+        (items
+          .slice(0, index)
+          .reduce(
+            (sum, entry) => sum + entry.value,
+            0
+          ) /
+          safeTotal) *
+        100;
 
-      offset += (item.value / total) * 100;
+      const end =
+        start + (item.value / safeTotal) * 100;
 
-      return `${item.color} ${start}% ${offset}%`;
+      return `${item.color} ${start}% ${end}%`;
     })
     .join(", ");
 
   return (
-    <article className="boom-finance-card flex min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-shadow hover:shadow-md">
+    <article className="boom-finance-card flex min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-shadow duration-300 hover:shadow-lg">
 
       {/* CHART HEADER */}
 
@@ -162,7 +255,10 @@ function AgingChart({
             .join("; ")}`}
           className="boom-pie-chart relative flex aspect-square w-36 items-center justify-center rounded-full sm:w-44"
           style={{
-            background: `conic-gradient(${gradient})`,
+            background:
+              total > 0
+                ? `conic-gradient(${gradient})`
+                : "#E2E8F0",
           }}
         >
 
@@ -170,17 +266,13 @@ function AgingChart({
             <div className="flex size-[65%] flex-col items-center justify-center rounded-full bg-white">
 
               <span className="text-xl font-extrabold tracking-tight text-[#17345A]">
-
                 {formatAmount(
                   selectedItem?.value ?? total
                 )}
-
               </span>
 
               <span className="mt-1 text-center text-[10px] text-slate-500">
-
                 {selectedItem?.label ?? "Total"}
-
               </span>
 
             </div>
@@ -214,6 +306,7 @@ function AgingChart({
           >
 
             <span
+              aria-hidden="true"
               className="size-2.5 shrink-0 rounded-full"
               style={{
                 backgroundColor: item.color,
@@ -227,7 +320,7 @@ function AgingChart({
             <span className="font-semibold text-[#17345A]">
 
               {(
-                (item.value / total) *
+                (item.value / safeTotal) *
                 100
               ).toFixed(1)}%
 
@@ -238,15 +331,19 @@ function AgingChart({
 
       </div>
 
+      {/* SELECTED CHART DETAILS */}
+
       <div
         aria-live="polite"
         className="mt-4 border-t border-slate-100 pt-3 text-xs text-slate-500"
       >
+
         {selectedItem
           ? `${selectedItem.label}: ${formatAmount(
               selectedItem.value
             )}`
           : `Outstanding: ${formatAmount(total)}`}
+
       </div>
 
     </article>
@@ -282,7 +379,9 @@ export default function DashboardPreview() {
           observer.disconnect();
         }
       },
-      { threshold: 0.1 }
+      {
+        threshold: 0.1,
+      }
     );
 
     observer.observe(section);
@@ -290,7 +389,7 @@ export default function DashboardPreview() {
     return () => observer.disconnect();
   }, []);
 
-  /* ================= PERIOD FILTER ================= */
+  /* ================= DATE FILTER ================= */
 
   const data =
     period === "Q1"
@@ -317,6 +416,8 @@ export default function DashboardPreview() {
   const grossProfit = revenue - cost;
 
   const netProfit = grossProfit - expense;
+
+  const safeRevenue = revenue || 1;
 
   const profitData = [
     {
@@ -412,7 +513,7 @@ export default function DashboardPreview() {
 
                 <Link
                   href="/#demo"
-                  className="flex items-center gap-2 rounded-lg bg-[#17345A] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-blue-700"
+                  className="flex items-center gap-2 rounded-lg bg-[#17345A] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
                 >
 
                   Request Demo
@@ -432,7 +533,7 @@ export default function DashboardPreview() {
 
             <div className="grid lg:grid-cols-[65px_minmax(0,1fr)]">
 
-              {/* ================= ERP SIDEBAR ================= */}
+              {/* ================= SIDEBAR ================= */}
 
               <aside className="hidden border-r border-slate-200 bg-[#F8FAFC] py-4 lg:block">
 
@@ -464,11 +565,13 @@ export default function DashboardPreview() {
                         aria-label={item.name}
                         className="flex size-10 items-center justify-center rounded-xl text-slate-500 transition-all duration-200 hover:bg-blue-100 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-blue-600"
                       >
+
                         <Icon
                           size={20}
                           strokeWidth={1.8}
                           aria-hidden="true"
                         />
+
                       </Link>
                     );
                   })}
@@ -477,7 +580,7 @@ export default function DashboardPreview() {
 
               </aside>
 
-              {/* ================= MAIN CONTENT ================= */}
+              {/* ================= MAIN DASHBOARD ================= */}
 
               <div className="min-w-0 bg-[#F4F7FB] p-3 sm:p-5">
 
@@ -518,9 +621,7 @@ export default function DashboardPreview() {
                             : "text-slate-600 hover:bg-blue-50"
                         }`}
                       >
-
                         {item}
-
                       </button>
                     ))}
 
@@ -528,11 +629,11 @@ export default function DashboardPreview() {
 
                 </div>
 
-                {/* ================= TOP TWO CHARTS ================= */}
+                {/* ================= TOP CHARTS ================= */}
 
                 <div className="grid gap-4 xl:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
 
-                  {/* ACTUAL VS BUDGET CHART */}
+                  {/* ================= ACTUAL VS BUDGET ================= */}
 
                   <article className="boom-finance-card min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
 
@@ -617,15 +718,17 @@ export default function DashboardPreview() {
                                 }`}
                               >
 
-                                <div
-                                  className="boom-finance-bar w-[40%] max-w-7 rounded-t-sm bg-[#2563EB]"
+                                <span
+                                  aria-hidden="true"
+                                  className="boom-finance-bar block w-[40%] max-w-7 rounded-t-sm bg-[#2563EB]"
                                   style={{
                                     height: `${(item.actual / 80) * 100}%`,
                                   }}
                                 />
 
-                                <div
-                                  className="boom-finance-bar w-[40%] max-w-7 rounded-t-sm bg-[#38BDF8]"
+                                <span
+                                  aria-hidden="true"
+                                  className="boom-finance-bar block w-[40%] max-w-7 rounded-t-sm bg-[#38BDF8]"
                                   style={{
                                     height: `${(item.budget / 80) * 100}%`,
                                   }}
@@ -641,6 +744,7 @@ export default function DashboardPreview() {
                         {/* X AXIS */}
 
                         <div
+                          aria-hidden="true"
                           className="mt-3 grid text-center text-xs text-slate-500"
                           style={{
                             gridTemplateColumns: `repeat(${data.length}, minmax(0, 1fr))`,
@@ -659,7 +763,7 @@ export default function DashboardPreview() {
 
                     </div>
 
-                    {/* CHART LEGEND */}
+                    {/* LEGEND */}
 
                     <div className="mt-6 flex flex-wrap justify-center gap-5 text-xs text-slate-600">
 
@@ -681,10 +785,13 @@ export default function DashboardPreview() {
 
                     </div>
 
+                    {/* CHART DETAILS */}
+
                     <p
                       aria-live="polite"
                       className="mt-4 rounded-lg bg-slate-50 p-3 text-center text-xs text-slate-600"
                     >
+
                       {selectedData
                         ? `${selectedData.month} — Actual: ${formatAmount(
                             selectedData.actual
@@ -692,6 +799,7 @@ export default function DashboardPreview() {
                             selectedData.budget
                           )}`
                         : "Select a month to view its actual and budgeted income."}
+
                     </p>
 
                   </article>
@@ -730,7 +838,7 @@ export default function DashboardPreview() {
                             <div
                               className="boom-horizontal-bar h-full rounded-md transition-all duration-500"
                               style={{
-                                width: `${(item.value / revenue) * 100}%`,
+                                width: `${(item.value / safeRevenue) * 100}%`,
                                 backgroundColor:
                                   item.color,
                               }}
@@ -743,6 +851,8 @@ export default function DashboardPreview() {
 
                     </div>
 
+                    {/* PROFIT MARGIN */}
+
                     <div className="mt-5 grid grid-cols-2 gap-3 border-t border-slate-100 pt-4">
 
                       <div className="rounded-lg bg-emerald-50 p-3">
@@ -754,7 +864,7 @@ export default function DashboardPreview() {
                         <p className="mt-1 text-lg font-bold text-emerald-700">
 
                           {(
-                            (grossProfit / revenue) *
+                            (grossProfit / safeRevenue) *
                             100
                           ).toFixed(1)}%
 
@@ -771,7 +881,7 @@ export default function DashboardPreview() {
                         <p className="mt-1 text-lg font-bold text-violet-700">
 
                           {(
-                            (netProfit / revenue) *
+                            (netProfit / safeRevenue) *
                             100
                           ).toFixed(1)}%
 
@@ -785,7 +895,7 @@ export default function DashboardPreview() {
 
                 </div>
 
-                {/* ================= FOUR AGING CHARTS ================= */}
+                {/* ================= AGING ANALYSIS ================= */}
 
                 <div className="mb-3 mt-6 flex flex-wrap items-center justify-between gap-2">
 
@@ -798,6 +908,8 @@ export default function DashboardPreview() {
                   </span>
 
                 </div>
+
+                {/* ================= FOUR AGING CHARTS ================= */}
 
                 <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
 
@@ -831,7 +943,7 @@ export default function DashboardPreview() {
 
                 </div>
 
-                {/* ================= FOOTER ================= */}
+                {/* ================= DASHBOARD FOOTER ================= */}
 
                 <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-[11px] text-slate-500">
 
@@ -855,7 +967,7 @@ export default function DashboardPreview() {
 
       </div>
 
-      {/* ================= CSS ANIMATIONS ================= */}
+      {/* ================= DASHBOARD ANIMATIONS ================= */}
 
       <style>{`
         @keyframes boomFinanceReveal {
@@ -863,6 +975,7 @@ export default function DashboardPreview() {
             opacity: 0;
             transform: translateY(25px);
           }
+
           to {
             opacity: 1;
             transform: translateY(0);
@@ -873,6 +986,7 @@ export default function DashboardPreview() {
           from {
             transform: scaleY(0);
           }
+
           to {
             transform: scaleY(1);
           }
@@ -882,6 +996,7 @@ export default function DashboardPreview() {
           from {
             transform: scaleX(0);
           }
+
           to {
             transform: scaleX(1);
           }
@@ -892,6 +1007,7 @@ export default function DashboardPreview() {
             opacity: 0;
             transform: scale(0.75) rotate(-20deg);
           }
+
           to {
             opacity: 1;
             transform: scale(1) rotate(0deg);
@@ -916,11 +1032,20 @@ export default function DashboardPreview() {
           animation: boomPieReveal 0.9s ease-out both;
         }
 
+        .boom-finance-card {
+          transition: box-shadow 0.3s ease;
+        }
+
+        .boom-finance-card:hover {
+          box-shadow: 0 8px 25px rgba(23, 52, 90, 0.08);
+        }
+
         @media (prefers-reduced-motion: reduce) {
           .boom-finance-window,
           .boom-finance-bar,
           .boom-horizontal-bar,
-          .boom-pie-chart {
+          .boom-pie-chart,
+          .boom-finance-card {
             animation: none !important;
             transition: none !important;
           }
