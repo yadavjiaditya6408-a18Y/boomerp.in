@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
 import {
@@ -9,270 +12,296 @@ import {
   Headset,
   ArrowRight,
   ArrowUpRight,
-  CircleCheck,
 } from "lucide-react";
+
+/* ================= BENEFITS DATA ================= */
 
 const benefits = [
   {
     title: "Cloud-Based ERP",
     description:
-      "Access your business information through a connected cloud platform.",
+      "Access your business information through a connected cloud platform and manage essential business operations from one integrated workspace.",
     icon: Cloud,
     href: "/products/cloud-erp",
-    iconStyle: "bg-blue-100 text-blue-700",
-    background: "bg-blue-50",
-    border: "border-blue-100 hover:border-blue-300",
-    accent: "text-blue-700",
   },
   {
     title: "Real-Time Insights",
     description:
-      "Explore business performance, reports and analytics for informed decisions.",
+      "Explore financial reports, business performance and operational analytics to support better informed business decisions.",
     icon: BarChart3,
     href: "/marketplace/business-analytics",
-    iconStyle: "bg-violet-100 text-violet-700",
-    background: "bg-violet-50",
-    border: "border-violet-100 hover:border-violet-300",
-    accent: "text-violet-700",
   },
   {
     title: "Business Automation",
     description:
-      "Reduce repetitive manual tasks and simplify everyday business operations.",
+      "Simplify repetitive business activities, improve process coordination and reduce unnecessary manual work.",
     icon: Settings,
     href: "/about/benefits/business-automation",
-    iconStyle: "bg-orange-100 text-orange-700",
-    background: "bg-orange-50",
-    border: "border-orange-100 hover:border-orange-300",
-    accent: "text-orange-700",
   },
   {
-    title: "Data Security",
+    title: "Data Security & Access Control",
     description:
-      "Explore how access management and permission controls help protect business information.",
+      "Manage user permissions and explore role-based access controls to help protect important business information.",
     icon: ShieldCheck,
     href: "/about/benefits/data-security",
-    iconStyle: "bg-emerald-100 text-emerald-700",
-    background: "bg-emerald-50",
-    border: "border-emerald-100 hover:border-emerald-300",
-    accent: "text-emerald-700",
   },
   {
-    title: "Scalable Solutions",
+    title: "Flexibility & Scalability",
     description:
-      "Adapt your ERP requirements as your business grows and operations evolve.",
+      "Adapt your ERP requirements as your business grows. Connect additional business functions as your operational needs evolve.",
     icon: Expand,
     href: "/about/benefits/scalable-solutions",
-    iconStyle: "bg-cyan-100 text-cyan-700",
-    background: "bg-cyan-50",
-    border: "border-cyan-100 hover:border-cyan-300",
-    accent: "text-cyan-700",
   },
   {
-    title: "Customer Support",
+    title: "Customer-Focused Support",
     description:
-      "Discuss your requirements and get guidance for your ERP implementation journey.",
+      "Discuss your business requirements with our team and receive guidance throughout your ERP selection and implementation journey.",
     icon: Headset,
     href: "/#contact",
-    iconStyle: "bg-pink-100 text-pink-700",
-    background: "bg-pink-50",
-    border: "border-pink-100 hover:border-pink-300",
-    accent: "text-pink-700",
   },
 ];
 
+/* ================= MAIN COMPONENT ================= */
+
 export default function WhyChooseUs() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  const [visible, setVisible] = useState(false);
+
+  /* ================= SCROLL ANIMATION ================= */
+
+  useEffect(() => {
+    const section = sectionRef.current;
+
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      {
+        threshold: 0.1,
+      }
+    );
+
+    observer.observe(section);
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section
       id="why-choose-us"
-      className="relative isolate scroll-mt-28 overflow-hidden bg-white px-6 py-20 lg:py-28"
+      ref={sectionRef}
+      className={`boom-why-section relative isolate scroll-mt-24 overflow-hidden bg-white py-16 sm:py-20 lg:py-24 ${
+        visible ? "boom-why-visible" : ""
+      }`}
     >
 
-      {/* Background Glow */}
+      {/* ================= BACKGROUND PATTERN ================= */}
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-40 bottom-0 -z-10 h-96 w-96 rounded-full bg-blue-100/70 blur-[120px]"
+        className="boom-why-pattern pointer-events-none absolute inset-0 -z-10"
       />
 
-      <div className="mx-auto max-w-7xl">
+      {/* SOFT BACKGROUND GLOW */}
 
-        <div className="grid items-start gap-12 lg:grid-cols-[0.85fr_1.6fr] lg:gap-16">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-40 top-24 -z-10 size-96 rounded-full bg-blue-100/30 blur-[120px]"
+      />
 
-          {/* Left Side - Main Content */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-40 bottom-0 -z-10 size-96 rounded-full bg-amber-100/30 blur-[120px]"
+      />
 
-          <div className="lg:py-5">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-10 xl:px-16">
 
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-700">
+        {/* ================= CENTER HEADING ================= */}
 
-              <ShieldCheck size={18} aria-hidden="true" />
+        <div className="boom-why-heading mx-auto mb-14 max-w-[850px] text-center lg:mb-20">
 
-              Why Choose Boom ERP?
+          <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#17345A] sm:text-4xl lg:text-5xl">
 
-            </div>
+            Why Choose Boom ERP
 
-            <h2 className="text-4xl font-bold leading-tight tracking-tight text-slate-900 md:text-5xl">
+            <span className="mt-1 block text-[#2563EB]">
+              Cloud Solutions?
+            </span>
 
-              Work Smarter.
+          </h2>
 
-              <span className="mt-2 block bg-linear-to-r from-blue-600 to-violet-600 bg-clip-text text-transparent">
+          <p className="mx-auto mt-6 max-w-3xl text-base leading-8 text-slate-600 sm:text-lg">
 
-                Grow Stronger.
+            Experience a flexible and connected ERP platform
+            designed to simplify business operations,
+            improve collaboration and support your
+            organization&apos;s growth.
 
-              </span>
+          </p>
 
-            </h2>
+          <div
+            aria-hidden="true"
+            className="mx-auto mt-6 h-1 w-16 rounded-full bg-[#FFD447]"
+          />
 
-            <p className="mt-6 text-lg leading-8 text-slate-600">
+        </div>
 
-              Bring your business operations together with integrated
-              technology designed to simplify processes, improve
-              productivity and support your business growth.
+        {/* ================= SIX BENEFITS GRID ================= */}
 
-            </p>
+        <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-14 lg:gap-y-14">
 
-            {/* Key Benefits */}
+          {benefits.map((benefit, index) => {
+            const Icon = benefit.icon;
 
-            <div className="mt-8 space-y-5">
+            return (
+              <Link
+                key={benefit.href}
+                href={benefit.href}
+                style={{
+                  animationDelay: `${index * 100}ms`,
+                }}
+                className="boom-why-item group flex min-w-0 flex-col rounded-xl border-b border-slate-200/80 px-3 pb-7 pt-3 transition-all duration-300 hover:border-blue-300 hover:bg-white/80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
+              >
 
-              {[
-                "Connected Business Operations",
-                "Centralized Business Information",
-                "Flexible and Scalable Solutions",
-                "Simplified Business Management",
-              ].map((feature) => (
+                {/* ================= COMPACT ICON ================= */}
 
-                <div
-                  key={feature}
-                  className="flex items-center gap-3"
-                >
+                <div className="boom-why-icon relative mb-5 flex size-12 items-center justify-center rounded-xl border border-blue-100 bg-[#EFF6FF] text-[#17345A] transition-all duration-300 group-hover:border-amber-200 group-hover:bg-[#FFD447]">
 
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
-
-                    <CircleCheck
-                      size={19}
-                      aria-hidden="true"
-                    />
-
-                  </div>
-
-                  <span className="font-medium text-slate-700">
-
-                    {feature}
-
-                  </span>
+                  <Icon
+                    size={28}
+                    strokeWidth={1.8}
+                    aria-hidden="true"
+                  />
 
                 </div>
 
-              ))}
+                {/* ================= BENEFIT TITLE ================= */}
 
-            </div>
+                <h3 className="text-lg font-bold leading-snug text-[#17345A] transition-colors group-hover:text-blue-700 sm:text-xl">
 
-            {/* Main CTA */}
+                  {benefit.title}
 
-            <Link
-              href="/#demo"
-              className="group mt-9 inline-flex items-center justify-center gap-3 rounded-xl bg-blue-600 px-7 py-4 font-semibold text-white shadow-lg shadow-blue-600/20 transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
-            >
+                </h3>
 
-              Discover Boom ERP
+                {/* ================= DESCRIPTION ================= */}
 
-              <ArrowRight
-                size={20}
-                aria-hidden="true"
-                className="transition-transform motion-safe:group-hover:translate-x-1"
-              />
+                <p className="mb-5 mt-4 text-sm leading-7 text-slate-600 sm:text-base">
 
-            </Link>
+                  {benefit.description}
 
-          </div>
+                </p>
 
-          {/* Right Side - Benefits Grid */}
+                {/* ================= LEARN MORE ================= */}
 
-          <div className="grid gap-5 sm:grid-cols-2">
+                <div className="mt-auto flex items-center gap-2 text-sm font-semibold text-blue-700">
 
-            {benefits.map((benefit) => {
+                  Learn More
 
-              const Icon = benefit.icon;
+                  <ArrowUpRight
+                    size={17}
+                    aria-hidden="true"
+                    className="transition-transform duration-300 motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1"
+                  />
 
-              return (
+                </div>
 
-                <Link
-                  key={benefit.title}
-                  href={benefit.href}
-                  className={`group flex min-h-[265px] flex-col rounded-3xl border p-6 transition-all duration-300 motion-safe:hover:-translate-y-1 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 ${benefit.background} ${benefit.border}`}
-                >
+              </Link>
+            );
+          })}
 
-                  {/* Icon and Navigation */}
+        </div>
 
-                  <div className="flex items-center justify-between gap-3">
+        {/* ================= BOTTOM CTA ================= */}
 
-                    <div
-                      className={`flex h-14 w-14 items-center justify-center rounded-2xl transition-transform duration-300 motion-safe:group-hover:scale-110 ${benefit.iconStyle}`}
-                    >
+        <div className="mt-12 flex justify-center lg:mt-16">
 
-                      <Icon
-                        size={28}
-                        aria-hidden="true"
-                      />
+          <Link
+            href="/#demo"
+            className="group inline-flex items-center justify-center gap-3 rounded-lg bg-[#FFD447] px-7 py-4 text-sm font-bold text-[#17345A] transition-all duration-300 hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700"
+          >
 
-                    </div>
+            Discover Boom ERP
 
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full border border-white bg-white/80">
+            <ArrowRight
+              size={19}
+              aria-hidden="true"
+              className="transition-transform motion-safe:group-hover:translate-x-1"
+            />
 
-                      <ArrowUpRight
-                        size={20}
-                        aria-hidden="true"
-                        className={`${benefit.accent} transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5`}
-                      />
-
-                    </div>
-
-                  </div>
-
-                  {/* Card Title */}
-
-                  <h3 className="mt-6 text-xl font-bold tracking-tight text-slate-900">
-
-                    {benefit.title}
-
-                  </h3>
-
-                  {/* Description */}
-
-                  <p className="mb-5 mt-3 text-sm leading-7 text-slate-600">
-
-                    {benefit.description}
-
-                  </p>
-
-                  {/* Learn More */}
-
-                  <div
-                    className={`mt-auto flex items-center gap-2 text-sm font-semibold ${benefit.accent}`}
-                  >
-
-                    Learn More
-
-                    <ArrowRight
-                      size={17}
-                      aria-hidden="true"
-                      className="transition-transform motion-safe:group-hover:translate-x-1"
-                    />
-
-                  </div>
-
-                </Link>
-
-              );
-            })}
-
-          </div>
+          </Link>
 
         </div>
 
       </div>
+
+      {/* ================= CUSTOM STYLING ================= */}
+
+      <style>{`
+        .boom-why-pattern {
+          background-image: radial-gradient(
+            circle,
+            rgba(37, 99, 235, 0.13) 1.2px,
+            transparent 1.2px
+          );
+
+          background-size: 13px 13px;
+
+          mask-image: radial-gradient(
+            ellipse at center,
+            black 0%,
+            transparent 76%
+          );
+
+          opacity: 0.65;
+        }
+
+        @keyframes boomWhyReveal {
+          from {
+            opacity: 0;
+            transform: translateY(25px);
+          }
+
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        .boom-why-visible .boom-why-heading {
+          animation: boomWhyReveal 0.75s ease-out;
+        }
+
+        .boom-why-visible .boom-why-item {
+          animation-name: boomWhyReveal;
+          animation-duration: 0.6s;
+          animation-timing-function: ease-out;
+          animation-fill-mode: backwards;
+        }
+
+        .boom-why-item:hover .boom-why-icon {
+          transform: translateY(-5px) scale(1.08);
+        }
+
+        .boom-why-item:hover {
+          transform: translateY(-3px);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .boom-why-heading,
+          .boom-why-item,
+          .boom-why-icon {
+            animation: none !important;
+            transition: none !important;
+            transform: none !important;
+          }
+        }
+      `}</style>
 
     </section>
   );
