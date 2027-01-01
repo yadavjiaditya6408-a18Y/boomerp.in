@@ -36,43 +36,49 @@ type MenuItem = {
 
 const products: MenuItem[] = [
   {
-    name: "Cloud ERP",
-    description: "Integrated cloud business management.",
+    name: "Boom ERP for Small Business",
+    description:
+      "Flexible business management for startups and growing businesses.",
+    icon: BriefcaseBusiness,
+    href: "/products/small-business-erp",
+    color: "bg-amber-100 text-amber-700",
+  },
+  {
+    name: "Boom Cloud ERP",
+    description:
+      "Integrated cloud-based enterprise business management.",
     icon: Cloud,
     href: "/products/cloud-erp",
     color: "bg-blue-100 text-blue-700",
   },
   {
-    name: "Small Business ERP",
-    description: "Flexible ERP for growing businesses.",
-    icon: BriefcaseBusiness,
-    href: "/products/small-business-erp",
+    name: "Human Resource Management (HRM)",
+    description:
+      "Manage employees, workforce and HR operations.",
+    icon: Users,
+    href: "/products/hrm",
     color: "bg-violet-100 text-violet-700",
   },
   {
-    name: "Human Resource Management",
-    description: "Manage employees and HR operations.",
-    icon: Users,
-    href: "/products/hrm",
-    color: "bg-pink-100 text-pink-700",
-  },
-  {
-    name: "Point of Sale",
-    description: "Simplify billing and retail sales.",
-    icon: Store,
-    href: "/products/pos",
-    color: "bg-orange-100 text-orange-700",
-  },
-  {
-    name: "Warehouse Management",
-    description: "Manage stock and warehouse operations.",
+    name: "Warehouse Management (WMS)",
+    description:
+      "Streamline inventory and warehouse operations.",
     icon: Warehouse,
     href: "/products/warehouse-management",
     color: "bg-teal-100 text-teal-700",
   },
   {
-    name: "Sales Force Automation",
-    description: "Improve sales activities and planning.",
+    name: "Point of Sale (POS)",
+    description:
+      "Simplify retail billing and sales transactions.",
+    icon: Store,
+    href: "/products/pos",
+    color: "bg-orange-100 text-orange-700",
+  },
+  {
+    name: "Sales Force Automation (SFA)",
+    description:
+      "Connect sales teams, activities and business opportunities.",
     icon: TrendingUp,
     href: "/products/sfa",
     color: "bg-emerald-100 text-emerald-700",
@@ -196,15 +202,13 @@ const resources: MenuItem[] = [
 
 const menuData = {
   products: {
-    heading: "Discover the right ERP",
+    heading: "Explore Boom ERP Products",
     items: products,
   },
-
   solutions: {
     heading: "Solutions for your business",
     items: [...solutions, ...industries],
   },
-
   resources: {
     heading: "Resources & Insights",
     items: resources,
@@ -227,7 +231,7 @@ const navigation: NavigationItem[] = [
 ];
 
 const focusClass =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700";
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600";
 
 /* ================= NAVBAR ================= */
 
@@ -240,28 +244,44 @@ export default function Navbar() {
 
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  const [heroFailed, setHeroFailed] = useState(false);
+
   const headerRef = useRef<HTMLElement>(null);
 
-  const mobileButtonRef =
-    useRef<HTMLButtonElement>(null);
+  const mobileButtonRef = useRef<HTMLButtonElement>(null);
+
+  const openedByHover = useRef(false);
 
   const menuId = useId();
 
-  const closeMenu = () => {
+  const clearPanel = () => {
     setActiveMenu(null);
     setPreviewHref(null);
+    openedByHover.current = false;
+  };
+
+  const closeMenu = () => {
+    clearPanel();
     setMobileOpen(false);
   };
 
-  const openMenu = (menu: MenuName) => {
+  const openMenu = (
+    menu: MenuName,
+    byHover = false
+  ) => {
     setActiveMenu(menu);
     setPreviewHref(menuData[menu].items[0].href);
+    openedByHover.current = byHover;
   };
 
   const toggleMenu = (menu: MenuName) => {
     if (activeMenu === menu) {
-      setActiveMenu(null);
-      setPreviewHref(null);
+      if (openedByHover.current) {
+        openedByHover.current = false;
+        return;
+      }
+
+      clearPanel();
     } else {
       openMenu(menu);
     }
@@ -270,18 +290,15 @@ export default function Navbar() {
   /* ========== OUTSIDE CLICK & ESCAPE ========== */
 
   useEffect(() => {
-    const handleOutsideClick = (
-      event: PointerEvent
-    ) => {
+    const handleOutsideClick = (event: PointerEvent) => {
       if (
         headerRef.current &&
-        !headerRef.current.contains(
-          event.target as Node
-        )
+        !headerRef.current.contains(event.target as Node)
       ) {
         setActiveMenu(null);
         setPreviewHref(null);
         setMobileOpen(false);
+        openedByHover.current = false;
       }
     };
 
@@ -292,15 +309,14 @@ export default function Navbar() {
         mobileButtonRef.current?.focus();
       } else if (activeMenu) {
         document
-          .getElementById(
-            `${menuId}-${activeMenu}-button`
-          )
+          .getElementById(`${menuId}-${activeMenu}-button`)
           ?.focus();
       }
 
       setActiveMenu(null);
       setPreviewHref(null);
       setMobileOpen(false);
+      openedByHover.current = false;
     };
 
     document.addEventListener(
@@ -333,14 +349,11 @@ export default function Navbar() {
       "(min-width: 1280px)"
     );
 
-    const handleBreakpoint = (
-      event: MediaQueryListEvent
-    ) => {
-      if (event.matches) {
-        setMobileOpen(false);
-        setActiveMenu(null);
-        setPreviewHref(null);
-      }
+    const handleBreakpoint = () => {
+      setMobileOpen(false);
+      setActiveMenu(null);
+      setPreviewHref(null);
+      openedByHover.current = false;
     };
 
     desktop.addEventListener(
@@ -360,11 +373,13 @@ export default function Navbar() {
 
   const renderItem = (
     item: MenuItem,
-    mobile: boolean
+    mobile: boolean,
+    productMenu = false
   ) => {
     const Icon = item.icon;
 
-    const selected = previewHref === item.href;
+    const selected =
+      !productMenu && previewHref === item.href;
 
     return (
       <Link
@@ -372,45 +387,119 @@ export default function Navbar() {
         href={item.href}
         onClick={closeMenu}
         onPointerEnter={() => {
-          if (!mobile) setPreviewHref(item.href);
+          if (!mobile && !productMenu) {
+            setPreviewHref(item.href);
+          }
         }}
         onFocus={() => {
-          if (!mobile) setPreviewHref(item.href);
+          if (!mobile && !productMenu) {
+            setPreviewHref(item.href);
+          }
         }}
-        className={`group flex min-w-0 items-center gap-3 rounded-xl px-3 py-3 transition-colors duration-200 ${focusClass} ${
-          !mobile && selected
-            ? "bg-blue-50 ring-1 ring-blue-100"
-            : "hover:bg-slate-100"
+        className={`group flex min-w-0 items-start gap-3 rounded-xl p-3 transition-all duration-200 ${focusClass} ${
+          productMenu && !mobile
+            ? "min-h-28 border border-white/70 bg-white/40 hover:border-blue-200 hover:bg-white hover:shadow-md"
+            : selected && !mobile
+              ? "bg-blue-50"
+              : "hover:bg-slate-100"
         }`}
       >
+        {/* Product Icon */}
+
         <span
-          className={`flex size-10 shrink-0 items-center justify-center rounded-lg ${item.color}`}
+          className={`flex size-11 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 motion-safe:group-hover:scale-110 ${item.color}`}
         >
           <Icon
-            size={20}
+            size={23}
             strokeWidth={1.8}
             aria-hidden="true"
           />
         </span>
 
+        {/* Product Information */}
+
         <span className="min-w-0 flex-1">
-          <span className="block text-sm font-semibold leading-5 text-[#17345A]">
+          <span className="block text-sm font-bold leading-5 text-[#17345A] transition-colors group-hover:text-blue-700">
             {item.name}
           </span>
 
-          <span className="mt-0.5 block text-xs leading-5 text-slate-600">
+          <span className="mt-2 block text-xs leading-5 text-[#506780]">
             {item.description}
           </span>
         </span>
 
         <ArrowRight
-          size={16}
+          size={15}
           aria-hidden="true"
-          className="shrink-0 text-blue-600 opacity-70 transition-transform motion-safe:group-hover:translate-x-1"
+          className="mt-1 shrink-0 text-blue-700 opacity-0 transition-all motion-safe:group-hover:translate-x-0.5 group-hover:opacity-100 group-focus-visible:opacity-100"
         />
       </Link>
     );
   };
+
+  /* ========== FEATURED CLOUD ERP CARD ========== */
+
+  const renderFeaturedProduct = () => (
+    <div className="flex h-full flex-col overflow-hidden rounded-2xl bg-linear-to-br from-[#17345A] to-[#0B1D38] p-4 text-white shadow-lg">
+
+      {/* Corporate Image */}
+
+      <div className="relative overflow-hidden rounded-xl bg-white/10">
+        {!heroFailed ? (
+          <Image
+            src="/images/hero.png"
+            alt="Business professionals exploring ERP solutions"
+            width={600}
+            height={400}
+            sizes="(min-width: 1536px) 320px, 280px"
+            onError={() => setHeroFailed(true)}
+            className="h-40 w-full object-cover"
+          />
+        ) : (
+          <div className="flex h-40 items-center justify-center">
+            <Cloud
+              size={64}
+              strokeWidth={1.2}
+              aria-hidden="true"
+              className="text-blue-200"
+            />
+          </div>
+        )}
+      </div>
+
+      {/* Product Details */}
+
+      <div className="flex flex-1 flex-col px-1 pb-2 pt-5">
+        <div
+          aria-hidden="true"
+          className="mb-4 h-1 w-12 rounded-full bg-[#FFD447]"
+        />
+
+        <h3 className="text-xl font-bold leading-snug text-white">
+          Boom Cloud ERP
+        </h3>
+
+        <p className="mb-5 mt-3 text-sm leading-6 text-blue-100">
+          Connect finance, sales, inventory and business
+          operations through one integrated ERP platform.
+        </p>
+
+        <Link
+          href="/products/cloud-erp"
+          onClick={closeMenu}
+          className={`group mt-auto inline-flex w-fit items-center gap-3 rounded-lg bg-[#FFD447] px-5 py-3 text-sm font-bold text-[#17345A] transition-colors hover:bg-amber-300 ${focusClass}`}
+        >
+          Read More
+
+          <ArrowRight
+            size={17}
+            aria-hidden="true"
+            className="transition-transform motion-safe:group-hover:translate-x-1"
+          />
+        </Link>
+      </div>
+    </div>
+  );
 
   /* ========== MEGA MENU ========== */
 
@@ -419,6 +508,8 @@ export default function Navbar() {
     mobile = false
   ) => {
     const data = menuData[menu];
+
+    const isProducts = menu === "products";
 
     const preview =
       data.items.find(
@@ -432,13 +523,19 @@ export default function Navbar() {
         id={`${menuId}-${mobile ? "mobile-" : ""}${menu}-panel`}
         className={
           mobile
-            ? "mt-1 rounded-xl border border-slate-200 bg-slate-50 p-2"
-            : "absolute inset-x-4 top-full mx-auto max-h-[calc(100dvh-6rem)] max-w-[1240px] overflow-y-auto rounded-b-2xl border border-t-0 border-slate-200 bg-white p-6 text-slate-900 shadow-[0_20px_55px_rgba(23,52,90,0.13)]"
+            ? "mt-1 rounded-xl border border-blue-100 bg-[#F5F9FC] p-2"
+            : `boom-mega-panel absolute inset-x-5 top-full mx-auto max-h-[calc(100dvh-6rem)] max-w-[1360px] overflow-y-auto rounded-2xl border border-blue-100 p-7 shadow-[0_20px_60px_rgba(23,52,90,0.18)] ${
+                isProducts
+                  ? "bg-linear-to-br from-[#DDEAF4] to-[#F0F6FA]"
+                  : "bg-white"
+              }`
         }
       >
+        {/* Menu Heading */}
+
         {!mobile && (
-          <div className="mb-5 flex items-center justify-between border-b border-slate-100 pb-4">
-            <h2 className="text-xl font-bold tracking-tight text-[#17345A]">
+          <div className="mb-6 flex items-center justify-between gap-4">
+            <h2 className="text-2xl font-bold tracking-tight text-[#17345A]">
               {data.heading}
             </h2>
 
@@ -446,18 +543,15 @@ export default function Navbar() {
               type="button"
               aria-label="Close menu"
               onClick={() => {
-                setActiveMenu(null);
-                setPreviewHref(null);
+                clearPanel();
 
                 document
-                  .getElementById(
-                    `${menuId}-${menu}-button`
-                  )
+                  .getElementById(`${menuId}-${menu}-button`)
                   ?.focus();
               }}
-              className={`rounded-md p-2 text-slate-500 transition hover:bg-slate-100 hover:text-blue-700 ${focusClass}`}
+              className={`flex size-9 items-center justify-center rounded-full bg-white/60 text-[#17345A] transition hover:bg-white ${focusClass}`}
             >
-              <X size={19} aria-hidden="true" />
+              <X size={18} aria-hidden="true" />
             </button>
           </div>
         )}
@@ -466,10 +560,15 @@ export default function Navbar() {
           className={
             mobile
               ? "space-y-3"
-              : "grid grid-cols-[minmax(0,1fr)_280px] gap-6"
+              : isProducts
+                ? "grid items-stretch grid-cols-[minmax(0,1fr)_290px] gap-6 2xl:grid-cols-[minmax(0,1fr)_320px]"
+                : "grid grid-cols-[minmax(0,1fr)_280px] gap-6"
           }
         >
           <div className="min-w-0">
+
+            {/* SOLUTIONS MENU */}
+
             {menu === "solutions" ? (
               <div
                 className={
@@ -478,10 +577,8 @@ export default function Navbar() {
                     : "grid grid-cols-2 gap-5"
                 }
               >
-                {/* BUSINESS SOLUTIONS */}
-
                 <div>
-                  <h3 className="mb-2 px-3 text-sm font-bold text-[#17345A]">
+                  <h3 className="mb-3 px-3 text-sm font-bold text-[#17345A]">
                     By Business Function
                   </h3>
 
@@ -505,10 +602,8 @@ export default function Navbar() {
                   </Link>
                 </div>
 
-                {/* INDUSTRY SOLUTIONS */}
-
                 <div>
-                  <h3 className="mb-2 px-3 text-sm font-bold text-[#17345A]">
+                  <h3 className="mb-3 px-3 text-sm font-bold text-[#17345A]">
                     By Industry
                   </h3>
 
@@ -520,48 +615,45 @@ export default function Navbar() {
                 </div>
               </div>
             ) : (
+
+              /* PRODUCTS AND RESOURCES */
+
               <div
                 className={
                   mobile
                     ? "space-y-1"
-                    : "grid grid-cols-2 content-start gap-2"
+                    : isProducts
+                      ? "grid grid-cols-2 content-start gap-3 2xl:grid-cols-3"
+                      : "grid grid-cols-2 content-start gap-2"
                 }
               >
                 {data.items.map((item) =>
-                  renderItem(item, mobile)
+                  renderItem(item, mobile, isProducts)
                 )}
               </div>
             )}
           </div>
 
-          {/* DYNAMIC PREVIEW PANEL */}
+          {/* PRODUCTS FEATURED CARD */}
 
-          {!mobile && (
-            <div className="flex min-h-64 flex-col rounded-2xl border border-blue-100 bg-linear-to-br from-[#eef6fc] via-white to-[#fff7eb] p-5">
-              {preview.href ===
-              "/products/cloud-erp" ? (
-                <Image
-                  src="/images/hero.png"
-                  alt="Business team reviewing warehouse operations"
-                  width={600}
-                  height={400}
-                  className="mb-4 h-32 w-full rounded-xl object-cover"
-                />
-              ) : (
-                <div className="mb-4 flex h-32 items-center justify-center rounded-xl bg-white/90">
-                  <span
-                    className={`flex size-20 items-center justify-center rounded-2xl ${preview.color}`}
-                  >
-                    <PreviewIcon
-                      size={38}
-                      strokeWidth={1.5}
-                      aria-hidden="true"
-                    />
-                  </span>
-                </div>
-              )}
+          {!mobile && isProducts && renderFeaturedProduct()}
 
-              <div className="mb-2 h-0.5 w-8 rounded-full bg-orange-400" />
+          {/* OTHER MENUS: DYNAMIC PREVIEW */}
+
+          {!mobile && !isProducts && (
+            <div className="flex min-h-64 flex-col rounded-2xl border border-blue-100 bg-linear-to-br from-[#EEF6FC] via-white to-[#FFF7EB] p-5">
+
+              <div className="mb-4 flex h-32 items-center justify-center rounded-xl bg-white/90">
+                <span
+                  className={`flex size-20 items-center justify-center rounded-2xl ${preview.color}`}
+                >
+                  <PreviewIcon
+                    size={38}
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                  />
+                </span>
+              </div>
 
               <h3 className="text-lg font-bold leading-snug text-[#17345A]">
                 {preview.name}
@@ -596,9 +688,49 @@ export default function Navbar() {
   return (
     <header
       ref={headerRef}
+      onPointerLeave={(event) => {
+        if (
+          event.pointerType !== "mouse" ||
+          mobileOpen ||
+          !activeMenu
+        ) {
+          return;
+        }
+
+        const panel = document.getElementById(
+          `${menuId}-${activeMenu}-panel`
+        );
+
+        if (!panel?.contains(document.activeElement)) {
+          clearPanel();
+        }
+      }}
       className="sticky top-0 z-50 border-b border-slate-200/75 bg-white/95 text-[#17345A] shadow-[0_3px_14px_rgba(23,52,90,0.05)] backdrop-blur-md"
     >
+
+      {/* Dropdown Animation */}
+
+      <style>{`
+        @keyframes boomMenuReveal {
+          from {
+            opacity: 0;
+            transform: translateY(-8px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+          .boom-mega-panel {
+            animation: boomMenuReveal 180ms ease-out both;
+          }
+        }
+      `}</style>
+
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 xl:px-10">
+
         <div className="flex min-h-20 items-center justify-between gap-4">
 
           {/* BOOM ERP LOGO */}
@@ -629,8 +761,7 @@ export default function Navbar() {
                   event.relatedTarget as Node | null
                 )
               ) {
-                setActiveMenu(null);
-                setPreviewHref(null);
+                clearPanel();
               }
             }}
           >
@@ -638,11 +769,11 @@ export default function Navbar() {
               if ("menu" in item) {
                 const menu = item.menu;
 
-                const isActive =
-                  activeMenu === menu;
+                const isActive = activeMenu === menu;
 
                 return (
                   <div key={item.name}>
+
                     <button
                       id={`${menuId}-${menu}-button`}
                       type="button"
@@ -656,16 +787,15 @@ export default function Navbar() {
                       onPointerEnter={(event) => {
                         if (
                           event.pointerType === "mouse" &&
-                          activeMenu &&
                           activeMenu !== menu
                         ) {
-                          openMenu(menu);
+                          openMenu(menu, true);
                         }
                       }}
                       className={`flex items-center gap-1.5 rounded-md px-3 py-3 text-sm font-semibold transition-colors ${focusClass} ${
                         isActive
-                          ? "bg-blue-50 text-blue-700"
-                          : "text-[#17345A] hover:text-blue-700"
+                          ? "text-[#B86D0B]"
+                          : "text-[#17345A] hover:text-[#B86D0B]"
                       }`}
                     >
                       {item.name}
@@ -689,11 +819,12 @@ export default function Navbar() {
                   key={item.href}
                   href={item.href}
                   onClick={closeMenu}
-                  onPointerEnter={() => {
-                    setActiveMenu(null);
-                    setPreviewHref(null);
+                  onPointerEnter={(event) => {
+                    if (event.pointerType === "mouse") {
+                      clearPanel();
+                    }
                   }}
-                  className={`rounded-md px-3 py-3 text-sm font-semibold text-[#17345A] transition-colors hover:text-blue-700 ${focusClass}`}
+                  className={`rounded-md px-3 py-3 text-sm font-semibold text-[#17345A] transition-colors hover:text-[#B86D0B] ${focusClass}`}
                 >
                   {item.name}
                 </Link>
@@ -701,12 +832,12 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* REQUEST DEMO BUTTON */}
+          {/* REQUEST FREE DEMO */}
 
           <Link
             href="/#demo"
             onClick={closeMenu}
-            className={`group hidden shrink-0 items-center gap-2 rounded-lg bg-[#17345A] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700 xl:inline-flex ${focusClass}`}
+            className={`group hidden shrink-0 items-center gap-2 rounded-lg bg-[#17345A] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-800 xl:inline-flex ${focusClass}`}
           >
             Request Free Demo
 
@@ -734,12 +865,8 @@ export default function Navbar() {
                 : undefined
             }
             onClick={() => {
-              setMobileOpen(
-                (current) => !current
-              );
-
-              setActiveMenu(null);
-              setPreviewHref(null);
+              setMobileOpen((current) => !current);
+              clearPanel();
             }}
             className={`rounded-lg border border-slate-200 p-2.5 text-[#17345A] transition hover:bg-blue-50 xl:hidden ${focusClass}`}
           >
@@ -763,8 +890,7 @@ export default function Navbar() {
               if ("menu" in item) {
                 const menu = item.menu;
 
-                const isActive =
-                  activeMenu === menu;
+                const isActive = activeMenu === menu;
 
                 return (
                   <div key={item.name}>
@@ -794,8 +920,7 @@ export default function Navbar() {
                       />
                     </button>
 
-                    {isActive &&
-                      renderMenu(menu, true)}
+                    {isActive && renderMenu(menu, true)}
                   </div>
                 );
               }
