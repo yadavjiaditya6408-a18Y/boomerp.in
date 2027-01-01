@@ -12,23 +12,13 @@ import {
   ScanBarcode,
   Search,
   ArrowRight,
-  ArrowUpRight,
   Plug,
   X,
 } from "lucide-react";
 
+/* ================= INTEGRATION DATA ================= */
+
 const integrations = [
-  {
-    title: "Payment Gateway",
-    slug: "payment-gateway",
-    category: "Finance",
-    description:
-      "Connect online payment services and simplify payment processing.",
-    icon: CreditCard,
-    iconStyle: "bg-blue-500/15 text-blue-300",
-    accent: "text-blue-300",
-    border: "hover:border-blue-400/60",
-  },
   {
     title: "E-Commerce",
     slug: "e-commerce",
@@ -36,9 +26,18 @@ const integrations = [
     description:
       "Connect online stores, manage orders and synchronize product information.",
     icon: ShoppingBag,
-    iconStyle: "bg-violet-500/15 text-violet-300",
-    accent: "text-violet-300",
-    border: "hover:border-violet-400/60",
+    color: "#9333EA",
+    background: "#F5F3FF",
+  },
+  {
+    title: "Payment Gateway",
+    slug: "payment-gateway",
+    category: "Finance",
+    description:
+      "Connect online payment services and simplify payment processing.",
+    icon: CreditCard,
+    color: "#2563EB",
+    background: "#EFF6FF",
   },
   {
     title: "CRM",
@@ -47,20 +46,8 @@ const integrations = [
     description:
       "Manage customer relationships, sales opportunities and communication.",
     icon: Users,
-    iconStyle: "bg-pink-500/15 text-pink-300",
-    accent: "text-pink-300",
-    border: "hover:border-pink-400/60",
-  },
-  {
-    title: "Shipping & Logistics",
-    slug: "shipping-logistics",
-    category: "Operations",
-    description:
-      "Manage shipments, delivery updates and logistics operations.",
-    icon: Truck,
-    iconStyle: "bg-orange-500/15 text-orange-300",
-    accent: "text-orange-300",
-    border: "hover:border-orange-400/60",
+    color: "#DB2777",
+    background: "#FDF2F8",
   },
   {
     title: "Business Analytics",
@@ -69,9 +56,18 @@ const integrations = [
     description:
       "Explore business reports, financial insights and performance analytics.",
     icon: BarChart3,
-    iconStyle: "bg-emerald-500/15 text-emerald-300",
-    accent: "text-emerald-300",
-    border: "hover:border-emerald-400/60",
+    color: "#D97706",
+    background: "#FFFBEB",
+  },
+  {
+    title: "Shipping & Logistics",
+    slug: "shipping-logistics",
+    category: "Operations",
+    description:
+      "Manage shipments, delivery updates and logistics operations.",
+    icon: Truck,
+    color: "#16A34A",
+    background: "#F0FDF4",
   },
   {
     title: "Barcode Scanner",
@@ -80,9 +76,8 @@ const integrations = [
     description:
       "Simplify product identification, stock tracking and inventory operations.",
     icon: ScanBarcode,
-    iconStyle: "bg-cyan-500/15 text-cyan-300",
-    accent: "text-cyan-300",
-    border: "hover:border-cyan-400/60",
+    color: "#0891B2",
+    background: "#ECFEFF",
   },
 ];
 
@@ -93,20 +88,22 @@ const categories = [
   "Operations",
 ];
 
+/* ================= MAIN COMPONENT ================= */
+
 export default function Marketplace() {
+  const [activeCategory, setActiveCategory] =
+    useState("All");
 
-  const [activeCategory, setActiveCategory] = useState("All");
+  const [searchQuery, setSearchQuery] =
+    useState("");
 
-  const [searchQuery, setSearchQuery] = useState("");
+  const query = searchQuery.trim().toLowerCase();
 
   const filteredIntegrations = integrations.filter(
     (integration) => {
-
       const matchesCategory =
         activeCategory === "All" ||
         integration.category === activeCategory;
-
-      const query = searchQuery.trim().toLowerCase();
 
       const matchesSearch =
         integration.title.toLowerCase().includes(query) ||
@@ -114,349 +111,387 @@ export default function Marketplace() {
         integration.category.toLowerCase().includes(query);
 
       return matchesCategory && matchesSearch;
-
     }
   );
-
-  const clearFilters = () => {
-
-    setSearchQuery("");
-    setActiveCategory("All");
-
-  };
 
   return (
     <section
       id="marketplace"
-      className="relative isolate scroll-mt-28 overflow-hidden bg-slate-950 px-6 py-20 lg:py-28"
+      className="boom-marketplace relative isolate scroll-mt-24 overflow-hidden bg-white py-16 sm:py-20 lg:py-28"
     >
 
-      {/* Premium Background */}
+      {/* ================= BACKGROUND ================= */}
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-br from-[#0B1224] via-blue-950 to-indigo-950"
+        className="pointer-events-none absolute -right-24 top-1/4 -z-10 size-[450px] rounded-full bg-blue-100/50 blur-[130px]"
       />
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-40 top-0 -z-10 h-96 w-96 rounded-full bg-blue-600/20 blur-[130px]"
+        className="pointer-events-none absolute bottom-0 left-1/2 -z-10 size-72 rounded-full bg-amber-100/30 blur-[120px]"
       />
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-40 bottom-0 -z-10 h-96 w-96 rounded-full bg-violet-600/25 blur-[130px]"
-      />
+      <div className="mx-auto max-w-[1500px] px-5 sm:px-10 xl:px-16">
 
-      <div className="mx-auto max-w-7xl">
+        {/* ================= TWO COLUMN LAYOUT ================= */}
 
-        {/* Section Heading */}
+        <div className="grid items-center gap-14 lg:grid-cols-[0.95fr_1.1fr] xl:gap-20">
 
-        <div className="mb-12 text-center">
+          {/* ================= LEFT CONTENT ================= */}
 
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-blue-400/20 bg-blue-500/10 px-4 py-2 text-sm font-semibold text-blue-300">
+          <div className="boom-integration-content">
 
-            <Plug size={18} aria-hidden="true" />
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-[#FFF5D9] px-5 py-2 text-sm font-semibold text-[#17345A]">
 
-            Integration Marketplace
+              <Plug
+                size={17}
+                aria-hidden="true"
+              />
 
-          </div>
-
-          <h2 className="text-4xl font-bold leading-tight tracking-tight text-white md:text-5xl">
-
-            Connect More.
-
-            <span className="mt-2 block bg-linear-to-r from-blue-400 via-cyan-300 to-violet-400 bg-clip-text text-transparent">
-
-              Achieve More.
-
-            </span>
-
-          </h2>
-
-          <p className="mx-auto mt-5 max-w-3xl text-lg leading-8 text-slate-300">
-
-            Explore planned ERP integrations designed to connect
-            your business applications and build a more connected
-            digital ecosystem.
-
-          </p>
-
-          {/* Search Bar */}
-
-          <div className="relative mx-auto mt-8 max-w-xl">
-
-            <Search
-              size={22}
-              aria-hidden="true"
-              className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
-            />
-
-            <input
-              type="search"
-              aria-label="Search integrations"
-              placeholder="Search integrations..."
-              value={searchQuery}
-              onChange={(event) =>
-                setSearchQuery(event.target.value)
-              }
-              className="w-full rounded-2xl border border-white/15 bg-white/10 py-4 pl-12 pr-12 text-white placeholder:text-slate-400 backdrop-blur-sm transition focus:border-blue-400 focus:outline-2 focus:outline-blue-400 [&::-webkit-search-cancel-button]:hidden"
-            />
-
-            {searchQuery && (
-
-              <button
-                type="button"
-                aria-label="Clear search"
-                onClick={() => setSearchQuery("")}
-                className="absolute right-4 top-1/2 -translate-y-1/2 rounded-lg p-1 text-slate-400 transition hover:bg-white/10 hover:text-white"
-              >
-
-                <X size={20} aria-hidden="true" />
-
-              </button>
-
-            )}
-
-          </div>
-
-        </div>
-
-        {/* Marketplace Filters */}
-
-        <div className="mb-8 flex flex-col gap-5 rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm md:flex-row md:items-center md:justify-between">
-
-          <div
-            role="group"
-            aria-label="Filter integrations"
-            className="flex flex-wrap gap-2"
-          >
-
-            {categories.map((category) => (
-
-              <button
-                key={category}
-                type="button"
-                aria-pressed={activeCategory === category}
-                onClick={() => setActiveCategory(category)}
-                className={`rounded-xl px-6 py-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300 ${
-                  activeCategory === category
-                    ? "bg-blue-600 text-white shadow-lg shadow-blue-600/20"
-                    : "border border-white/10 bg-white/5 text-slate-300 hover:bg-white/15 hover:text-white"
-                }`}
-              >
-
-                {category}
-
-              </button>
-
-            ))}
-
-          </div>
-
-          <p
-            role="status"
-            className="px-2 text-sm text-slate-400"
-          >
-
-            Showing{" "}
-
-            <span className="font-semibold text-white">
-
-              {filteredIntegrations.length}
-
-            </span>
-
-            {" "}of {integrations.length} integrations
-
-          </p>
-
-        </div>
-
-        {/* Integration Cards */}
-
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-
-          {filteredIntegrations.map((integration) => {
-
-            const Icon = integration.icon;
-
-            return (
-
-              <Link
-                key={integration.slug}
-                href={`/marketplace/${integration.slug}`}
-                className={`group relative flex min-h-[310px] flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/5 p-7 backdrop-blur-sm transition-all duration-300 motion-safe:hover:-translate-y-1 hover:bg-white/10 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400 ${integration.border}`}
-              >
-
-                {/* Integration Icon & Arrow */}
-
-                <div className="flex items-center justify-between gap-4">
-
-                  <div
-                    className={`flex h-16 w-16 items-center justify-center rounded-2xl transition-transform duration-300 motion-safe:group-hover:scale-110 ${integration.iconStyle}`}
-                  >
-
-                    <Icon
-                      size={32}
-                      aria-hidden="true"
-                    />
-
-                  </div>
-
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-300 transition group-hover:bg-white/15 group-hover:text-white">
-
-                    <ArrowUpRight
-                      size={20}
-                      aria-hidden="true"
-                    />
-
-                  </div>
-
-                </div>
-
-                {/* Integration Metadata */}
-
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-
-                  <p
-                    className={`text-sm font-semibold ${integration.accent}`}
-                  >
-
-                    {integration.category}
-
-                  </p>
-
-                  {/* Planned Integration Status */}
-
-                  <span className="rounded-full border border-amber-400/20 bg-amber-400/10 px-3 py-1 text-xs font-medium text-amber-300">
-
-                    Planned Integration
-
-                  </span>
-
-                </div>
-
-                {/* Title */}
-
-                <h3 className="mt-4 text-xl font-bold tracking-tight text-white md:text-2xl">
-
-                  {integration.title}
-
-                </h3>
-
-                {/* Description */}
-
-                <p className="mb-7 mt-4 text-sm leading-7 text-slate-300">
-
-                  {integration.description}
-
-                </p>
-
-                {/* Integration Details */}
-
-                <div
-                  className={`mt-auto flex items-center gap-3 border-t border-white/10 pt-5 font-semibold ${integration.accent}`}
-                >
-
-                  View Details
-
-                  <ArrowRight
-                    size={19}
-                    aria-hidden="true"
-                    className="transition-transform motion-safe:group-hover:translate-x-1"
-                  />
-
-                </div>
-
-              </Link>
-
-            );
-
-          })}
-
-        </div>
-
-        {/* Empty Results */}
-
-        {filteredIntegrations.length === 0 && (
-
-          <div className="rounded-3xl border border-dashed border-white/20 bg-white/5 p-12 text-center">
-
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-500/15 text-blue-300">
-
-              <Search size={32} aria-hidden="true" />
+              Integration
 
             </div>
 
-            <h3 className="mt-5 text-2xl font-bold text-white">
+            {/* MAIN HEADING */}
 
-              No integrations found
+            <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#17345A] sm:text-4xl lg:text-[46px] xl:text-[50px]">
 
-            </h3>
+              Connect Your
 
-            <p className="mt-3 text-slate-400">
+              <span className="block text-[#2563EB]">
+                Business Applications
+              </span>
 
-              Try another keyword or select a different category.
+            </h2>
 
-            </p>
+            {/* DESCRIPTION */}
 
-            <button
-              type="button"
-              onClick={clearFilters}
-              className="mt-6 rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300"
-            >
+            <p className="mt-7 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
 
-              Clear Filters
-
-            </button>
-
-          </div>
-
-        )}
-
-        {/* Bottom CTA */}
-
-        <div className="mt-12 flex flex-col items-start justify-between gap-6 rounded-3xl border border-white/15 bg-linear-to-r from-blue-600/15 to-violet-600/15 p-7 md:flex-row md:items-center lg:p-9">
-
-          <div>
-
-            <h3 className="text-2xl font-bold text-white">
-
-              Have an integration requirement?
-
-            </h3>
-
-            <p className="mt-3 leading-7 text-slate-300">
-
-              Discuss your business applications and integration
-              requirements with our team.
+              Discover planned Boom ERP integrations
+              for your business applications, from
+              e-commerce and payment gateways to
+              customer relationship management,
+              shipping services and business analytics.
 
             </p>
 
+            <p className="mt-4 text-base leading-8 text-slate-600">
+
+              Explore how connected systems can help
+              simplify business processes and bring
+              information together across your organization.
+
+            </p>
+
+            {/* DEMO BUTTON */}
+
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+
+              <Link
+                href="/#demo"
+                className="group inline-flex items-center justify-center gap-3 rounded-lg bg-[#FFD447] px-7 py-4 text-sm font-bold text-[#17345A] transition-all duration-300 hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
+              >
+
+                Get Free Demo
+
+                <ArrowRight
+                  size={18}
+                  aria-hidden="true"
+                  className="transition-transform motion-safe:group-hover:translate-x-1"
+                />
+
+              </Link>
+
+              <Link
+                href="/#contact"
+                className="text-sm font-semibold text-[#17345A] hover:text-blue-700 hover:underline"
+              >
+
+                Discuss Integrations
+
+              </Link>
+
+            </div>
+
+            {/* ================= OPTIONAL FILTERS ================= */}
+
+            <details className="mt-7 max-w-md">
+
+              <summary className="cursor-pointer text-sm font-medium text-blue-700">
+
+                Filter integration options
+
+              </summary>
+
+              <div className="mt-4 space-y-3 rounded-xl border border-slate-200 bg-white p-4">
+
+                {/* SEARCH */}
+
+                <div className="relative">
+
+                  <Search
+                    size={17}
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+                  />
+
+                  <input
+                    type="text"
+                    aria-label="Search integrations"
+                    placeholder="Search integrations..."
+                    value={searchQuery}
+                    onChange={(event) =>
+                      setSearchQuery(event.target.value)
+                    }
+                    className="w-full rounded-lg border border-slate-200 bg-slate-50 py-3 pl-10 pr-10 text-sm text-[#17345A] outline-none focus:border-blue-500"
+                  />
+
+                  {searchQuery && (
+                    <button
+                      type="button"
+                      aria-label="Clear search"
+                      onClick={() => setSearchQuery("")}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-blue-700"
+                    >
+
+                      <X
+                        size={17}
+                        aria-hidden="true"
+                      />
+
+                    </button>
+                  )}
+
+                </div>
+
+                {/* CATEGORY FILTERS */}
+
+                <div
+                  role="group"
+                  aria-label="Filter integrations"
+                  className="flex flex-wrap gap-2"
+                >
+
+                  {categories.map((category) => (
+                    <button
+                      key={category}
+                      type="button"
+                      aria-pressed={
+                        activeCategory === category
+                      }
+                      onClick={() =>
+                        setActiveCategory(category)
+                      }
+                      className={`rounded-md px-3 py-2 text-xs font-semibold transition-colors ${
+                        activeCategory === category
+                          ? "bg-[#17345A] text-white"
+                          : "bg-slate-100 text-slate-600 hover:bg-blue-50 hover:text-blue-700"
+                      }`}
+                    >
+
+                      {category}
+
+                    </button>
+                  ))}
+
+                </div>
+
+                <p
+                  aria-live="polite"
+                  className="text-xs text-slate-500"
+                >
+
+                  Showing {filteredIntegrations.length} of{" "}
+                  {integrations.length} integrations
+
+                </p>
+
+              </div>
+
+            </details>
+
           </div>
 
-          <Link
-            href="/#contact"
-            className="inline-flex shrink-0 items-center justify-center gap-3 rounded-xl bg-blue-600 px-7 py-4 font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300"
-          >
+          {/* ================= RIGHT VISUAL ================= */}
 
-            Contact Our Team
+          <div className="boom-integration-visual relative min-w-0">
 
-            <ArrowRight size={20} aria-hidden="true" />
+            {/* SOFT VISUAL BACKGROUND */}
 
-          </Link>
+            <div
+              aria-hidden="true"
+              className="absolute inset-8 -z-10 rounded-full bg-linear-to-br from-blue-100/70 via-white to-amber-100/50 blur-3xl"
+            />
+
+            {/* ================= FLOATING TILES ================= */}
+
+            {filteredIntegrations.length > 0 ? (
+
+              <div className="grid grid-cols-2 items-center gap-5 py-8 sm:grid-cols-3 sm:gap-6 lg:gap-7">
+
+                {filteredIntegrations.map((integration, index) => {
+                  const Icon = integration.icon;
+
+                  return (
+                    <div
+                      key={integration.slug}
+                      className={`boom-floating-tile ${
+                        index % 3 === 1
+                          ? "sm:mt-10"
+                          : index % 3 === 2
+                            ? "sm:-mt-5"
+                            : ""
+                      }`}
+                      style={{
+                        animationDelay: `${index * 0.65}s`,
+                      }}
+                    >
+
+                      <Link
+                        href={`/marketplace/${integration.slug}`}
+                        title={integration.description}
+                        className="group flex min-h-[145px] min-w-0 flex-col items-center justify-center rounded-2xl border border-slate-100 bg-white px-3 py-6 text-center shadow-[0_12px_30px_rgba(23,52,90,0.09)] transition-all duration-300 hover:border-blue-200 hover:shadow-[0_20px_40px_rgba(23,52,90,0.15)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 sm:min-h-[160px]"
+                      >
+
+                        {/* ================= INTEGRATION ICON ================= */}
+
+                        <div
+                          className="mb-4 flex size-14 items-center justify-center rounded-xl transition-transform duration-300 motion-safe:group-hover:scale-110 sm:size-16"
+                          style={{
+                            color: integration.color,
+                            backgroundColor: integration.background,
+                          }}
+                        >
+
+                          <Icon
+                            size={34}
+                            strokeWidth={1.8}
+                            aria-hidden="true"
+                          />
+
+                        </div>
+
+                        {/* ================= INTEGRATION NAME ================= */}
+
+                        <h3 className="text-sm font-bold leading-snug text-[#17345A] transition-colors group-hover:text-blue-700 sm:text-base">
+
+                          {integration.title}
+
+                        </h3>
+
+                      </Link>
+
+                    </div>
+                  );
+                })}
+
+              </div>
+
+            ) : (
+
+              /* EMPTY STATE */
+
+              <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
+
+                <Search
+                  size={32}
+                  aria-hidden="true"
+                  className="mx-auto mb-4 text-slate-400"
+                />
+
+                <h3 className="font-bold text-[#17345A]">
+
+                  No integrations found
+
+                </h3>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery("");
+                    setActiveCategory("All");
+                  }}
+                  className="mt-5 rounded-lg bg-[#17345A] px-5 py-3 text-sm font-semibold text-white hover:bg-blue-700"
+                >
+
+                  Clear Filters
+
+                </button>
+
+              </div>
+
+            )}
+
+            {/* ================= INTEGRATION STATUS ================= */}
+
+            <p className="mt-3 text-center text-xs font-medium text-slate-500">
+
+              Planned integration options
+
+            </p>
+
+          </div>
 
         </div>
 
       </div>
 
-      {/* Bottom Gradient Line */}
+      {/* ================= CUSTOM ANIMATIONS ================= */}
 
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-1 bg-linear-to-r from-blue-600 via-violet-500 to-orange-400"
-      />
+      <style>{`
+        @keyframes boomIntegrationReveal {
+          from {
+            opacity: 0;
+            transform: translateY(24px);
+          }
+
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        @keyframes boomIntegrationFloat {
+          0%, 100% {
+            transform: translateY(0);
+          }
+
+          50% {
+            transform: translateY(-10px);
+          }
+        }
+
+        .boom-integration-content {
+          animation: boomIntegrationReveal 0.8s ease-out both;
+        }
+
+        .boom-integration-visual {
+          animation: boomIntegrationReveal 1s ease-out both;
+        }
+
+        .boom-floating-tile {
+          animation-name: boomIntegrationFloat;
+          animation-duration: 5s;
+          animation-timing-function: ease-in-out;
+          animation-iteration-count: infinite;
+        }
+
+        .boom-floating-tile:hover,
+        .boom-floating-tile:focus-within {
+          animation-play-state: paused;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .boom-integration-content,
+          .boom-integration-visual,
+          .boom-floating-tile {
+            animation: none !important;
+            transition: none !important;
+          }
+        }
+      `}</style>
 
     </section>
   );
