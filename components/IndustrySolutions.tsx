@@ -1,6 +1,12 @@
 "use client";
 
-import { useRef } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+
 import Link from "next/link";
 
 import {
@@ -15,184 +21,305 @@ import {
   ChevronRight,
   ArrowUpRight,
   ArrowRight,
-  Globe2,
 } from "lucide-react";
+
+/* ================= INDUSTRY DATA ================= */
 
 const industries = [
   {
     title: "Manufacturing",
-    description:
-      "Manage production, raw materials, inventory and manufacturing operations.",
     icon: Factory,
     href: "/industries/manufacturing",
-    gradient: "from-blue-700 to-indigo-950",
-    accent: "text-blue-700",
-    background: "bg-blue-50",
-  },
-  {
-    title: "Trading & Distribution",
-    description:
-      "Streamline purchasing, sales, distribution and supply chain operations.",
-    icon: Truck,
-    href: "/industries/wholesale-distribution",
-    gradient: "from-orange-500 to-orange-800",
-    accent: "text-orange-700",
-    background: "bg-orange-50",
-  },
-  {
-    title: "Retail",
-    description:
-      "Manage billing, customer orders, payments and stock across retail stores.",
-    icon: Store,
-    href: "/industries/retail-ecommerce",
-    gradient: "from-violet-600 to-violet-900",
-    accent: "text-violet-700",
-    background: "bg-violet-50",
+    processes: [
+      "Production Planning",
+      "Raw Material Management",
+      "Inventory Control",
+      "Manufacturing Operations",
+    ],
   },
   {
     title: "Construction",
-    description:
-      "Track project costs, materials, budgets and construction activities.",
     icon: HardHat,
     href: "/industries/construction",
-    gradient: "from-amber-600 to-amber-900",
-    accent: "text-amber-700",
-    background: "bg-amber-50",
-  },
-  {
-    title: "Agriculture",
-    description:
-      "Improve planning, inventory and agricultural supply chain management.",
-    icon: Sprout,
-    href: "/industries/agriculture",
-    gradient: "from-emerald-600 to-green-900",
-    accent: "text-emerald-700",
-    background: "bg-emerald-50",
-  },
-  {
-    title: "Public Sector & NGOs",
-    description:
-      "Manage budgets, procurement, financial records and organizational resources.",
-    icon: Landmark,
-    href: "/industries/public-sector-ngos",
-    gradient: "from-cyan-700 to-blue-950",
-    accent: "text-cyan-700",
-    background: "bg-cyan-50",
+    processes: [
+      "Construction Projects",
+      "Material Management",
+      "Project Costing",
+      "Budget Management",
+    ],
   },
   {
     title: "Engineering & Infrastructure",
-    description:
-      "Coordinate projects, resources, equipment and operational activities.",
     icon: Building2,
     href: "/industries/engineering-infrastructure",
-    gradient: "from-slate-600 to-slate-950",
-    accent: "text-slate-700",
-    background: "bg-slate-50",
+    processes: [
+      "Engineering Projects",
+      "Resource Planning",
+      "Equipment Management",
+      "Industrial Operations",
+    ],
+  },
+  {
+    title: "Agriculture",
+    icon: Sprout,
+    href: "/industries/agriculture",
+    processes: [
+      "Agricultural Planning",
+      "Inventory Management",
+      "Supply Chain Operations",
+      "Resource Management",
+    ],
+  },
+  {
+    title: "Trading & Distribution",
+    icon: Truck,
+    href: "/industries/wholesale-distribution",
+    processes: [
+      "Wholesale Operations",
+      "Purchasing & Procurement",
+      "Sales Management",
+      "Distribution Management",
+    ],
+  },
+  {
+    title: "Retail & E-commerce",
+    icon: Store,
+    href: "/industries/retail-ecommerce",
+    processes: [
+      "Retail Store Operations",
+      "Point of Sale",
+      "Order Management",
+      "Stock Management",
+    ],
+  },
+  {
+    title: "Public Sector & NGOs",
+    icon: Landmark,
+    href: "/industries/public-sector-ngos",
+    processes: [
+      "Budget Management",
+      "Financial Management",
+      "Procurement",
+      "Organizational Resources",
+    ],
   },
 ];
 
+/* ================= MAIN COMPONENT ================= */
+
 export default function IndustrySolutions() {
+  const sectionRef = useRef<HTMLElement>(null);
 
   const sliderRef = useRef<HTMLDivElement>(null);
 
-  const scrollSlider = (direction: number) => {
+  const [visible, setVisible] = useState(false);
 
+  const [canGoPrevious, setCanGoPrevious] =
+    useState(false);
+
+  const [canGoNext, setCanGoNext] =
+    useState(true);
+
+  /* ================= CAROUSEL STATE ================= */
+
+  const updateNavigation = useCallback(() => {
+    const slider = sliderRef.current;
+
+    if (!slider) return;
+
+    setCanGoPrevious(slider.scrollLeft > 5);
+
+    setCanGoNext(
+      slider.scrollLeft + slider.clientWidth <
+        slider.scrollWidth - 5
+    );
+  }, []);
+
+  /* ================= RESIZE OBSERVER ================= */
+
+  useEffect(() => {
+    const slider = sliderRef.current;
+
+    if (!slider) return;
+
+    const observer = new ResizeObserver(() => {
+      updateNavigation();
+    });
+
+    observer.observe(slider);
+
+    return () => observer.disconnect();
+  }, [updateNavigation]);
+
+  /* ================= SCROLL ANIMATION ================= */
+
+  useEffect(() => {
+    const section = sectionRef.current;
+
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      {
+        threshold: 0.1,
+      }
+    );
+
+    observer.observe(section);
+
+    return () => observer.disconnect();
+  }, []);
+
+  /* ================= CAROUSEL CONTROLS ================= */
+
+  const scrollSlider = (direction: number) => {
     const slider = sliderRef.current;
 
     if (!slider) return;
 
     const cardWidth =
-      slider.firstElementChild?.getBoundingClientRect().width ?? 320;
+      slider.firstElementChild
+        ?.getBoundingClientRect()
+        .width ?? 250;
+
+    const gap =
+      parseFloat(
+        window.getComputedStyle(slider).columnGap
+      ) || 0;
 
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
     slider.scrollBy({
-      left: direction * (cardWidth + 24),
-      behavior: reducedMotion ? "auto" : "smooth",
+      left: direction * (cardWidth + gap),
+      behavior: reducedMotion
+        ? "instant"
+        : "smooth",
     });
-
   };
 
   return (
     <section
       id="industries"
-      className="relative isolate scroll-mt-28 overflow-hidden bg-slate-50 px-6 py-20 lg:py-28"
+      ref={sectionRef}
+      className={`boom-industries relative scroll-mt-24 overflow-hidden bg-white py-16 sm:py-20 lg:py-24 ${
+        visible ? "boom-industries-visible" : ""
+      }`}
     >
 
-      {/* Background Glow */}
+      <div className="mx-auto max-w-[1600px] px-5 sm:px-10 xl:px-16">
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-40 top-0 -z-10 h-96 w-96 rounded-full bg-blue-100 blur-[120px]"
-      />
+        {/* ================= SECTION HEADER ================= */}
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-40 bottom-0 -z-10 h-96 w-96 rounded-full bg-orange-100/60 blur-[120px]"
-      />
+        <div className="boom-industries-heading grid items-start gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
 
-      <div className="mx-auto max-w-7xl">
+          {/* LEFT HEADING */}
 
-        {/* Section Heading */}
+          <div>
 
-        <div className="mb-12 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-amber-50 px-5 py-2 text-sm font-semibold text-[#17345A]">
 
-          <div className="max-w-3xl">
+              <span
+                aria-hidden="true"
+                className="size-2 rounded-full bg-amber-400"
+              />
 
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-700">
-
-              <Globe2 size={18} aria-hidden="true" />
-
-              Industries We Serve
+              Industries
 
             </div>
 
-            <h2 className="text-4xl font-bold leading-tight tracking-tight text-slate-900 md:text-5xl">
+            <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#17345A] sm:text-4xl lg:text-[48px]">
 
-              Different Industries.
+              Industry-Specific
 
-              <span className="mt-2 block bg-linear-to-r from-blue-600 to-violet-600 bg-clip-text text-transparent">
-
-                One Powerful Platform.
-
+              <span className="mt-1 block text-[#2563EB]">
+                ERP Solutions
               </span>
 
             </h2>
 
-            <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-600">
+          </div>
 
-              Discover flexible ERP solutions designed around
-              the unique requirements of different industries.
+          {/* RIGHT DESCRIPTION */}
+
+          <div className="lg:pt-12">
+
+            <p className="max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
+
+              Boom ERP provides flexible business
+              solutions designed around the unique
+              requirements of different industries.
+
+              Whether your business operates in{" "}
+
+              <strong className="font-semibold text-[#17345A]">
+
+                manufacturing, construction, retail,
+                agriculture or distribution,
+
+              </strong>
+
+              {" "}our integrated ERP platform helps
+              connect business operations and simplify
+              process management.
 
             </p>
 
           </div>
 
-          {/* Slider Navigation */}
+        </div>
+
+        {/* ================= CAROUSEL TOOLBAR ================= */}
+
+        <div className="mb-6 mt-10 flex flex-wrap items-center justify-between gap-4">
+
+          <p className="text-sm font-medium text-slate-500">
+
+            Explore {industries.length} industry solutions
+
+          </p>
 
           <div className="flex items-center gap-3">
+
+            {/* PREVIOUS BUTTON */}
 
             <button
               type="button"
               aria-label="Previous industry"
+              aria-controls="industry-carousel"
+              disabled={!canGoPrevious}
               onClick={() => scrollSlider(-1)}
-              className="flex h-14 w-14 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 transition hover:border-blue-600 hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
+              className="flex size-11 items-center justify-center rounded-full border border-slate-300 bg-white text-[#17345A] transition-all duration-300 hover:border-blue-500 hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
             >
 
-              <ChevronLeft size={26} aria-hidden="true" />
+              <ChevronLeft
+                size={22}
+                aria-hidden="true"
+              />
 
             </button>
+
+            {/* NEXT BUTTON */}
 
             <button
               type="button"
               aria-label="Next industry"
+              aria-controls="industry-carousel"
+              disabled={!canGoNext}
               onClick={() => scrollSlider(1)}
-              className="flex h-14 w-14 items-center justify-center rounded-full bg-blue-600 text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
+              className="flex size-11 items-center justify-center rounded-full border border-slate-300 bg-white text-[#17345A] transition-all duration-300 hover:border-blue-500 hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
             >
 
-              <ChevronRight size={26} aria-hidden="true" />
+              <ChevronRight
+                size={22}
+                aria-hidden="true"
+              />
 
             </button>
 
@@ -200,156 +327,182 @@ export default function IndustrySolutions() {
 
         </div>
 
-        {/* Industry Carousel */}
+        {/* ================= INDUSTRY CAROUSEL ================= */}
 
         <div
+          id="industry-carousel"
           ref={sliderRef}
+          onScroll={updateNavigation}
           tabIndex={0}
           role="region"
           aria-label="Industry solutions carousel"
-          className="flex snap-x snap-mandatory gap-6 overflow-x-auto rounded-2xl pb-6 focus-visible:outline-2 focus-visible:outline-blue-600"
+          className="boom-industry-slider grid grid-flow-col auto-cols-[85%] snap-x snap-mandatory gap-4 overflow-x-auto pb-4 sm:auto-cols-[calc((100%_-_1rem)/2)] lg:auto-cols-[calc((100%_-_2rem)/3)] xl:auto-cols-[calc((100%_-_3rem)/4)] 2xl:auto-cols-[calc((100%_-_4rem)/5)] focus-visible:outline-2 focus-visible:outline-blue-600"
         >
 
-          {industries.map((industry) => {
-
+          {industries.map((industry, index) => {
             const Icon = industry.icon;
 
             return (
-
               <Link
-                key={industry.title}
+                key={industry.href}
                 href={industry.href}
-                className="group flex w-[86%] shrink-0 snap-start flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:border-blue-300 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]"
+                style={{
+                  animationDelay: `${index * 80}ms`,
+                }}
+                className="boom-industry-item group flex min-h-[290px] min-w-0 snap-start flex-col rounded-xl border-b border-slate-200 bg-white px-5 py-7 transition-all duration-300 hover:border-blue-300 hover:bg-[#F8FAFF] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-600"
               >
 
-                {/* Industry Visual Panel */}
+                {/* ================= SMALL INDUSTRY ICON ================= */}
 
-                <div
-                  className={`relative isolate flex h-52 items-center justify-center overflow-hidden bg-linear-to-br ${industry.gradient}`}
-                >
+                <div className="boom-industry-icon mb-5 flex size-14 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#17345A] transition-all duration-300 group-hover:bg-[#FFD447]">
 
-                  {/* Decorative Glow */}
-
-                  <div
+                  <Icon
+                    size={32}
+                    strokeWidth={1.8}
                     aria-hidden="true"
-                    className="absolute -right-10 -top-10 -z-10 h-48 w-48 rounded-full bg-white/15 blur-3xl"
                   />
-
-                  <div
-                    aria-hidden="true"
-                    className="absolute -bottom-16 -left-10 -z-10 h-48 w-48 rounded-full bg-black/20 blur-2xl"
-                  />
-
-                  {/* Background Pattern */}
-
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 -z-10 opacity-10 [background-image:linear-gradient(to_right,white_1px,transparent_1px),linear-gradient(to_bottom,white_1px,transparent_1px)] [background-size:30px_30px]"
-                  />
-
-                  {/* Main Industry Icon */}
-
-                  <div className="flex h-28 w-28 items-center justify-center rounded-3xl border border-white/25 bg-white/15 text-white shadow-2xl backdrop-blur-sm transition-transform duration-500 motion-safe:group-hover:scale-110">
-
-                    <Icon size={58} strokeWidth={1.5} aria-hidden="true" />
-
-                  </div>
-
-                  {/* Arrow Icon */}
-
-                  <div className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/15 text-white transition-colors group-hover:bg-white group-hover:text-slate-900">
-
-                    <ArrowUpRight size={20} aria-hidden="true" />
-
-                  </div>
 
                 </div>
 
-                {/* Industry Information */}
+                {/* ================= INDUSTRY NAME ================= */}
 
-                <div className="flex flex-1 flex-col p-7">
+                <h3 className="mb-5 text-lg font-bold leading-snug text-[#17345A] transition-colors group-hover:text-blue-700 sm:text-xl">
 
-                  <h3 className="text-2xl font-bold leading-tight tracking-tight text-slate-900">
+                  {industry.title}
 
-                    {industry.title}
+                </h3>
 
-                  </h3>
+                {/* ================= BUSINESS PROCESSES ================= */}
 
-                  <p className="mb-6 mt-4 leading-7 text-slate-600">
+                <ul className="mb-6 space-y-3">
 
-                    {industry.description}
+                  {industry.processes.map((process) => (
+                    <li
+                      key={process}
+                      className="flex items-start gap-2.5 text-sm leading-6 text-slate-600"
+                    >
 
-                  </p>
+                      <span
+                        aria-hidden="true"
+                        className="mt-2.5 size-1.5 shrink-0 rounded-full bg-blue-600"
+                      />
 
-                  {/* Explore Industry */}
+                      <span>
+                        {process}
+                      </span>
 
-                  <div
-                    className={`mt-auto flex items-center justify-between gap-3 rounded-xl px-4 py-3 text-sm font-semibold ${industry.background} ${industry.accent}`}
-                  >
+                    </li>
+                  ))}
 
-                    Explore Industry
+                </ul>
 
-                    <ArrowRight
-                      size={18}
-                      aria-hidden="true"
-                      className="transition-transform motion-safe:group-hover:translate-x-1"
-                    />
+                {/* ================= EXPLORE INDUSTRY ================= */}
 
-                  </div>
+                <div className="mt-auto flex items-center gap-2 pt-3 text-xs font-semibold text-blue-700">
+
+                  Explore Industry
+
+                  <ArrowUpRight
+                    size={16}
+                    aria-hidden="true"
+                    className="transition-transform duration-300 motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1"
+                  />
 
                 </div>
 
               </Link>
-
             );
           })}
 
         </div>
 
-        {/* Bottom Industry Summary */}
+        {/* ================= DEMO CTA ================= */}
 
-        <div className="mt-10 flex flex-col gap-6 rounded-3xl border border-slate-200 bg-white p-7 shadow-sm md:flex-row md:items-center md:justify-between">
+        <div className="mt-10 flex flex-col items-start justify-between gap-5 border-t border-slate-200 pt-7 sm:flex-row sm:items-center">
 
-          <div className="flex items-center gap-5">
+          <p className="text-sm leading-6 text-slate-600 sm:text-base">
 
-            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-blue-100 text-blue-700">
+            Find the right ERP solution for your industry.
 
-              <Globe2 size={30} aria-hidden="true" />
-
-            </div>
-
-            <div>
-
-              <h3 className="text-xl font-bold text-slate-900">
-
-                Solutions for {industries.length} Industries
-
-              </h3>
-
-              <p className="mt-2 leading-6 text-slate-600">
-
-                Find ERP solutions aligned with your industry requirements.
-
-              </p>
-
-            </div>
-
-          </div>
+          </p>
 
           <Link
             href="/#demo"
-            className="inline-flex shrink-0 items-center justify-center gap-3 rounded-xl bg-slate-900 px-6 py-4 font-semibold text-white transition hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
+            className="group inline-flex shrink-0 items-center gap-3 rounded-lg bg-[#FFD447] px-6 py-3.5 text-sm font-bold text-[#17345A] transition-colors hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
           >
 
             Discuss Your Requirements
 
-            <ArrowRight size={19} aria-hidden="true" />
+            <ArrowRight
+              size={18}
+              aria-hidden="true"
+              className="transition-transform motion-safe:group-hover:translate-x-1"
+            />
 
           </Link>
 
         </div>
 
       </div>
+
+      {/* ================= CUSTOM ANIMATIONS ================= */}
+
+      <style>{`
+        @keyframes boomIndustryReveal {
+          from {
+            opacity: 0;
+            transform: translateY(20px);
+          }
+
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        .boom-industries-visible .boom-industries-heading {
+          animation: boomIndustryReveal 0.7s ease-out;
+        }
+
+        .boom-industries-visible .boom-industry-item {
+          animation-name: boomIndustryReveal;
+          animation-duration: 0.6s;
+          animation-timing-function: ease-out;
+          animation-fill-mode: backwards;
+        }
+
+        .boom-industry-item:hover .boom-industry-icon {
+          transform: translateY(-4px) scale(1.08);
+        }
+
+        .boom-industry-slider {
+          scrollbar-width: thin;
+          scrollbar-color: #CBD5E1 #F8FAFC;
+        }
+
+        .boom-industry-slider::-webkit-scrollbar {
+          height: 5px;
+        }
+
+        .boom-industry-slider::-webkit-scrollbar-track {
+          background: #F8FAFC;
+        }
+
+        .boom-industry-slider::-webkit-scrollbar-thumb {
+          background: #CBD5E1;
+          border-radius: 999px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .boom-industries-heading,
+          .boom-industry-item,
+          .boom-industry-icon {
+            animation: none !important;
+            transition: none !important;
+            transform: none !important;
+          }
+        }
+      `}</style>
 
     </section>
   );
