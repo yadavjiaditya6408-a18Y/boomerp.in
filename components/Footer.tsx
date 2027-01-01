@@ -4,157 +4,191 @@ import {
   ArrowUp,
   ArrowRight,
   ArrowUpRight,
+  Mail,
 } from "lucide-react";
+
+/* Footer Navigation Links */
 
 const footerLinks = [
   {
-    title: "Products & Solutions",
+    title: "Products",
     links: [
-      { name: "Our Products", href: "/#products" },
-      { name: "Business Solutions", href: "/#solutions" },
-      { name: "ERP Modules", href: "/#erp-modules" },
-      { name: "Industry Solutions", href: "/#industries" },
-      { name: "Marketplace", href: "/marketplace" },
+      {
+        name: "Boom Cloud ERP",
+        href: "/products/cloud-erp",
+      },
+      {
+        name: "Small Business ERP",
+        href: "/products/small-business-erp",
+      },
+      {
+        name: "Human Resource Management (HRM)",
+        href: "/products/hrm",
+      },
+      {
+        name: "Sales Force Automation (SFA)",
+        href: "/products/sfa",
+      },
+      {
+        name: "Warehouse Management (WMS)",
+        href: "/products/warehouse-management",
+      },
+      {
+        name: "Point of Sale (POS)",
+        href: "/products/pos",
+      },
     ],
   },
   {
-    title: "Company",
+    title: "Quick Links",
     links: [
-      { name: "About Us", href: "/about" },
-      { name: "Customer Stories", href: "/customer-stories" },
-      { name: "Contact Us", href: "/contact" },
+      {
+        name: "Home",
+        href: "/",
+      },
+      {
+        name: "Our Products",
+        href: "/#products",
+      },
+      {
+        name: "Business Solutions",
+        href: "/#solutions",
+      },
+      {
+        name: "ERP Modules",
+        href: "/#erp-modules",
+      },
+      {
+        name: "Industry Solutions",
+        href: "/#industries",
+      },
+      {
+        name: "Marketplace",
+        href: "/marketplace",
+      },
     ],
   },
   {
     title: "Resources",
     links: [
-      { name: "ERP Guides & Articles", href: "/resources" },
-      { name: "Request a Demo", href: "/#demo" },
+      {
+        name: "About Boom ERP",
+        href: "/about",
+      },
+      {
+        name: "Customer Stories",
+        href: "/customer-stories",
+      },
+      {
+        name: "ERP Guides & Articles",
+        href: "/resources",
+      },
+      {
+        name: "Contact Us",
+        href: "/contact",
+      },
+      {
+        name: "Request Free Demo",
+        href: "/#demo",
+      },
     ],
   },
 ];
 
+/* Main Footer Component */
+
 export default function Footer() {
-
   return (
-    <footer className="relative isolate overflow-hidden bg-[#0B1224] text-white">
+    <footer className="relative overflow-hidden bg-[#0B1928] text-white">
 
-      {/* Top Gradient Line */}
+      {/* Main Footer */}
 
-      <div
-        aria-hidden="true"
-        className="h-1 bg-linear-to-r from-blue-600 via-violet-500 to-orange-400"
-      />
+      <div className="mx-auto max-w-[1400px] px-6 pb-14 pt-16 md:px-10 lg:pb-16 lg:pt-20">
 
-      {/* Background Glow */}
+        <div className="grid gap-x-12 gap-y-12 sm:grid-cols-2 lg:grid-cols-[1.35fr_1.2fr_0.85fr_0.85fr]">
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-40 bottom-0 -z-10 h-96 w-96 rounded-full bg-blue-600/15 blur-[140px]"
-      />
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-40 top-0 -z-10 h-96 w-96 rounded-full bg-violet-600/15 blur-[140px]"
-      />
-
-      <div className="mx-auto max-w-7xl px-6 pb-8 pt-14">
-
-        {/* Top Footer CTA */}
-
-        <div className="mb-16 flex flex-col items-start justify-between gap-7 rounded-3xl border border-white/10 bg-linear-to-r from-blue-950 to-indigo-950 p-7 md:flex-row md:items-center md:p-10">
+          {/* Company & Contact Information */}
 
           <div>
 
-            <h2 className="text-2xl font-bold tracking-tight text-white md:text-3xl">
-
-              Ready to transform your business?
-
-            </h2>
-
-            <p className="mt-3 max-w-xl leading-7 text-slate-300">
-
-              Explore how Boom ERP can help connect your
-              business operations through one integrated platform.
-
-            </p>
-
-          </div>
-
-          <Link
-            href="/#demo"
-            className="group inline-flex shrink-0 items-center justify-center gap-3 rounded-xl bg-blue-600 px-7 py-4 font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300"
-          >
-
-            Request Free Demo
-
-            <ArrowRight
-              size={20}
-              aria-hidden="true"
-              className="transition-transform motion-safe:group-hover:translate-x-1"
-            />
-
-          </Link>
-
-        </div>
-
-        {/* Main Footer Content */}
-
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_0.8fr_0.9fr]">
-
-          {/* Company Information */}
-
-          <div>
-
-            {/* Brand Logo */}
+            {/* Boom ERP Logo */}
 
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-3xl font-extrabold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300"
+              aria-label="Boom ERP Home"
+              className="inline-flex items-center gap-1.5 text-3xl font-extrabold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFD447]"
             >
 
-              <span className="text-blue-400">
-
+              <span className="text-white">
                 Boom
-
               </span>
 
-              <span className="text-orange-400">
-
+              <span className="text-[#FFD447]">
                 ERP
-
               </span>
 
             </Link>
 
-            <p className="mt-5 max-w-xs leading-7 text-slate-400">
+            <p className="mt-2 text-xs font-medium tracking-wider text-[#A7BCCD]">
 
-              Connecting finance, inventory, sales,
-              procurement and business operations through
-              integrated ERP solutions.
+              INTEGRATED BUSINESS SOLUTIONS
 
             </p>
 
-            {/* Contact Link */}
+            <p className="mt-5 max-w-sm text-sm leading-7 text-[#A7BCCD]">
+
+              Connect your finance, procurement,
+              inventory, sales and business operations
+              through a unified ERP platform.
+
+            </p>
+
+            {/* Contact Us */}
 
             <Link
               href="/contact"
-              className="group mt-6 inline-flex items-center gap-2 font-semibold text-blue-300 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300"
+              className="group mt-6 inline-flex items-center gap-3 text-sm font-semibold text-[#D5E3EE] transition-colors duration-300 hover:text-[#FFD447] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFD447]"
             >
 
-              Connect With Our Team
-
-              <ArrowUpRight
+              <Mail
                 size={18}
                 aria-hidden="true"
-                className="transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
+              />
+
+              Contact Our Team
+
+              <ArrowUpRight
+                size={15}
+                aria-hidden="true"
+                className="transition-transform duration-300 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
               />
 
             </Link>
 
+            {/* Free Demo Button */}
+
+            <div className="mt-7">
+
+              <Link
+                href="/#demo"
+                className="group inline-flex items-center justify-center gap-3 rounded-lg bg-[#FFD447] px-5 py-3 text-sm font-bold text-[#17345A] transition-colors duration-300 hover:bg-[#F4C32D] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              >
+
+                Request Free Demo
+
+                <ArrowRight
+                  size={17}
+                  aria-hidden="true"
+                  className="transition-transform duration-300 motion-safe:group-hover:translate-x-1"
+                />
+
+              </Link>
+
+            </div>
+
           </div>
 
-          {/* Footer Navigation */}
+          {/* Navigation Columns */}
 
           {footerLinks.map((group) => (
 
@@ -163,18 +197,20 @@ export default function Footer() {
               aria-label={`Footer ${group.title}`}
             >
 
-              <h3 className="mb-3 text-lg font-bold text-white">
+              <h3 className="text-lg font-semibold tracking-tight text-white">
 
                 {group.title}
 
               </h3>
 
+              {/* Golden Accent Line */}
+
               <div
                 aria-hidden="true"
-                className="mb-6 h-0.5 w-9 rounded-full bg-linear-to-r from-blue-400 to-violet-400"
+                className="mb-6 mt-3 h-0.5 w-8 rounded-full bg-[#FFD447]"
               />
 
-              <ul className="space-y-4">
+              <ul className="space-y-3">
 
                 {group.links.map((link) => (
 
@@ -182,15 +218,19 @@ export default function Footer() {
 
                     <Link
                       href={link.href}
-                      className="group inline-flex items-center gap-2 text-sm leading-6 text-slate-400 transition-colors hover:text-blue-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300"
+                      className="group relative inline-flex items-center gap-2 text-sm leading-6 text-[#A7BCCD] transition-colors duration-300 hover:text-[#FFD447] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFD447]"
                     >
 
-                      {link.name}
+                      <span className="transition-transform duration-300 motion-safe:group-hover:translate-x-1">
+
+                        {link.name}
+
+                      </span>
 
                       <ArrowUpRight
-                        size={14}
+                        size={13}
                         aria-hidden="true"
-                        className="opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+                        className="shrink-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
                       />
 
                     </Link>
@@ -207,41 +247,70 @@ export default function Footer() {
 
         </div>
 
-        {/* Bottom Divider */}
+      </div>
 
-        <div className="mb-7 mt-14 border-t border-white/10" />
+      {/* Bottom Footer */}
 
-        {/* Bottom Footer */}
+      <div className="border-t border-white/10 bg-[#081420]">
 
-        <div className="flex flex-col items-center justify-between gap-6 sm:flex-row">
+        <div className="mx-auto max-w-[1400px] px-6 py-6 md:px-10">
 
-          {/* Copyright */}
+          <div className="flex flex-col items-center justify-between gap-5 sm:flex-row">
 
-          <p className="text-center text-sm text-slate-400 sm:text-left">
+            {/* Copyright */}
 
-            © 2026 Boom ERP. All rights reserved.
+            <p className="text-center text-sm leading-6 text-[#A7BCCD] sm:text-left">
 
-          </p>
+              © 2027 Boom ERP. All rights reserved.
 
-          {/* Back to Top */}
+            </p>
 
-          <Link
-            href="/#top"
-            className="group inline-flex items-center gap-3 text-sm font-semibold text-slate-300 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300"
-          >
+            {/* Bottom Navigation */}
 
-            Back to Top
+            <div className="flex flex-wrap items-center justify-center gap-5">
 
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-blue-300 transition-colors group-hover:border-blue-600 group-hover:bg-blue-600 group-hover:text-white">
+              <Link
+                href="/about"
+                className="text-sm text-[#A7BCCD] transition-colors duration-300 hover:text-[#FFD447] focus-visible:outline-2 focus-visible:outline-[#FFD447]"
+              >
 
-              <ArrowUp
-                size={21}
+                About Us
+
+              </Link>
+
+              <span
                 aria-hidden="true"
+                className="h-4 w-px bg-white/15"
               />
 
-            </span>
+              <Link
+                href="/contact"
+                className="text-sm text-[#A7BCCD] transition-colors duration-300 hover:text-[#FFD447] focus-visible:outline-2 focus-visible:outline-[#FFD447]"
+              >
 
-          </Link>
+                Contact Us
+
+              </Link>
+
+              {/* Back to Top */}
+
+              <a
+                href="#"
+                aria-label="Back to top of page"
+                className="group flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-[#D5E3EE] transition-all duration-300 hover:border-[#FFD447] hover:bg-[#FFD447] hover:text-[#17345A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFD447]"
+              >
+
+                <ArrowUp
+                  size={19}
+                  aria-hidden="true"
+                  className="transition-transform duration-300 motion-safe:group-hover:-translate-y-0.5"
+                />
+
+              </a>
+
+            </div>
+
+          </div>
 
         </div>
 
