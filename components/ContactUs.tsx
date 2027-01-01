@@ -1,580 +1,793 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { FormEvent } from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 import {
   BriefcaseBusiness,
   Headset,
+  Handshake,
   MessageSquare,
   Send,
   CircleCheck,
   ArrowRight,
-  UserRound,
-  Mail,
   Info,
-  MonitorPlay,
+  MapPin,
+  Phone,
+  Mail,
+  Building2,
 } from "lucide-react";
+
+/* Contact Categories */
 
 const contactOptions = [
   {
-    title: "Sales Enquiries",
+    title: "Sales Inquiry",
     description:
-      "Discuss ERP products and suitable solutions for your business.",
+      "Explore our ERP products and discuss the right solution for your business.",
     value: "sales",
     icon: BriefcaseBusiness,
-    iconStyle: "bg-blue-100 text-blue-700",
-    background: "bg-blue-50",
-    border: "border-blue-100 hover:border-blue-400",
-    accent: "text-blue-700",
+    button: "Talk to Sales",
   },
   {
-    title: "Technical Support",
+    title: "Customer Support",
     description:
-      "Ask questions about ERP features and technical requirements.",
+      "Get guidance regarding ERP functionality, implementation and technical requirements.",
     value: "support",
     icon: Headset,
-    iconStyle: "bg-violet-100 text-violet-700",
-    background: "bg-violet-50",
-    border: "border-violet-100 hover:border-violet-400",
-    accent: "text-violet-700",
+    button: "Support Enquiry",
   },
   {
-    title: "General Enquiries",
+    title: "Partner Inquiry",
     description:
-      "Contact us for general information and business enquiries.",
+      "Explore business collaboration and partnership opportunities with Boom ERP.",
+    value: "partnership",
+    icon: Handshake,
+    button: "Get in Touch",
+  },
+  {
+    title: "General Inquiry",
+    description:
+      "Contact us for general questions and additional business information.",
     value: "general",
     icon: MessageSquare,
-    iconStyle: "bg-orange-100 text-orange-700",
-    background: "bg-orange-50",
-    border: "border-orange-100 hover:border-orange-400",
-    accent: "text-orange-700",
+    button: "Contact Us",
   },
 ];
 
+/* Office Information */
+
+type Office = {
+  name: string;
+  country: string;
+  flag: string;
+  address: string;
+  phone: string;
+  email: string;
+};
+
+/*
+  Add confirmed company office details here.
+  The section stays hidden while this array is empty.
+*/
+
+const offices: Office[] = [];
+
+/* Form Styles */
+
 const inputStyle =
-  "mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-slate-900 placeholder:text-slate-500 transition focus:border-blue-500 focus:bg-white focus:outline-2 focus:outline-blue-500";
+  "w-full min-w-0 rounded-xl border border-[#CFDCE8] bg-white px-4 py-3.5 text-sm text-[#17345A] placeholder:text-slate-400 transition-all duration-300 focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-500/10";
 
 const labelStyle =
-  "flex items-center gap-2 text-sm font-semibold text-slate-700";
+  "mb-2 block text-sm font-semibold text-[#17345A]";
 
-export default function ContactUs() {
+/* Component */
 
+export default function ContactUs({
+  standalone = false,
+}: {
+  standalone?: boolean;
+}) {
   const [submitted, setSubmitted] = useState(false);
-
   const [subject, setSubject] = useState("");
+
+  const formRef = useRef<HTMLFormElement>(null);
+  const subjectRef = useRef<HTMLSelectElement>(null);
+
+  const Heading = standalone ? "h1" : "h2";
+  const Subheading = standalone ? "h2" : "h3";
 
   const handleSubmit = (
     event: FormEvent<HTMLFormElement>
   ) => {
-
     event.preventDefault();
-
     setSubmitted(true);
+  };
 
+  const selectInquiry = (value: string) => {
+    setSubject(value);
+    setSubmitted(false);
+
+    subjectRef.current?.focus({
+      preventScroll: true,
+    });
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    formRef.current?.scrollIntoView({
+      behavior: reducedMotion ? "auto" : "smooth",
+      block: "start",
+    });
   };
 
   return (
     <section
       id="contact"
-      className="relative isolate scroll-mt-28 overflow-hidden bg-slate-50 px-6 py-20 lg:py-28"
+      className="scroll-mt-28 overflow-hidden bg-white"
     >
 
-      {/* Background Effects */}
+      {/* Hero and Contact Form */}
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-40 top-0 -z-10 h-96 w-96 rounded-full bg-blue-100/70 blur-[120px]"
-      />
+      <div className="relative isolate overflow-hidden bg-linear-to-b from-[#DCEAF5] via-[#EFF5FA] to-white px-5 pb-16 pt-16 md:px-8 lg:pb-24 lg:pt-20">
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-40 bottom-0 -z-10 h-96 w-96 rounded-full bg-violet-100/60 blur-[120px]"
-      />
+        {/* Background Decorations */}
 
-      <div className="mx-auto max-w-7xl">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 opacity-30"
+          style={{
+            backgroundImage:
+              "radial-gradient(#8BA9C2 1.3px, transparent 1.3px)",
+            backgroundSize: "22px 22px",
+            maskImage:
+              "linear-gradient(to bottom, black, transparent 65%)",
+          }}
+        />
 
-        {/* Section Heading */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-32 top-16 -z-10 h-96 w-96 rounded-full bg-blue-200/50 blur-[100px]"
+        />
 
-        <div className="mb-14 text-center">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-32 top-24 -z-10 h-96 w-96 rounded-full bg-amber-100/70 blur-[100px]"
+        />
 
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-700">
+        <div className="mx-auto max-w-7xl">
 
-            <MessageSquare
-              size={18}
-              aria-hidden="true"
-            />
+          {/* Hero Heading */}
 
-            Contact Boom ERP
+          <div className="boom-contact-reveal mx-auto mb-12 max-w-4xl text-center lg:mb-16">
+
+            <div className="mx-auto mb-6 h-1.5 w-16 rounded-full bg-[#FFD447]" />
+
+            <Heading className="text-4xl font-bold leading-tight tracking-tight text-[#17345A] md:text-6xl lg:text-7xl">
+
+              Get in Touch
+
+            </Heading>
+
+            <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-[#486681] md:text-lg">
+
+              Have questions about Boom ERP? Explore
+              our business solutions, discuss your
+              requirements and find the right ERP
+              technology for your organization.
+
+            </p>
 
           </div>
 
-          <h2 className="text-4xl font-bold leading-tight tracking-tight text-slate-900 md:text-5xl">
+          {/* Contact Form Card */}
 
-            Let&apos;s Connect.
+          <div className="boom-contact-reveal grid overflow-hidden rounded-[26px] border border-white bg-white shadow-[0_20px_60px_rgba(23,52,90,0.12)] lg:grid-cols-[0.85fr_1.15fr]">
 
-            <span className="mt-2 block bg-linear-to-r from-blue-600 to-violet-600 bg-clip-text text-transparent">
+            {/* Left Side - Corporate Photograph */}
 
-              Let&apos;s Grow Together.
+            <div className="group relative isolate flex min-h-[340px] flex-col justify-end overflow-hidden bg-[#17345A] p-7 md:p-10 lg:min-h-full">
 
-            </span>
+              <Image
+                src="/images/hero.png"
+                alt=""
+                fill
+                sizes="(max-width: 1024px) 100vw, 45vw"
+                className="-z-20 object-cover transition-transform duration-700 motion-safe:group-hover:scale-105"
+              />
 
-          </h2>
-
-          <p className="mx-auto mt-5 max-w-3xl text-lg leading-8 text-slate-600">
-
-            Have questions about Boom ERP? Discuss your business
-            requirements, product enquiries and technical needs.
-
-          </p>
-
-        </div>
-
-        <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
-
-          {/* Left Side - Contact Options */}
-
-          <div className="space-y-5">
-
-            <div className="mb-7">
-
-              <h3 className="text-3xl font-bold tracking-tight text-slate-900">
-
-                How Can We Help You?
-
-              </h3>
-
-              <p className="mt-3 leading-7 text-slate-600">
-
-                Select an enquiry type to get started.
-
-              </p>
-
-            </div>
-
-            {contactOptions.map((option) => {
-
-              const Icon = option.icon;
-
-              const isSelected = subject === option.value;
-
-              return (
-
-                <button
-                  key={option.value}
-                  type="button"
-                  aria-pressed={isSelected}
-                  onClick={() => {
-                    setSubject(option.value);
-                    setSubmitted(false);
-                  }}
-                  className={`group flex w-full items-start gap-4 rounded-2xl border p-5 text-left shadow-sm transition-all duration-300 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 md:gap-5 md:p-6 ${option.background} ${
-                    isSelected
-                      ? "border-blue-500 ring-2 ring-blue-100"
-                      : option.border
-                  }`}
-                >
-
-                  {/* Contact Icon */}
-
-                  <div
-                    className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl transition-colors ${
-                      isSelected
-                        ? "bg-blue-600 text-white"
-                        : option.iconStyle
-                    }`}
-                  >
-
-                    <Icon
-                      size={28}
-                      aria-hidden="true"
-                    />
-
-                  </div>
-
-                  {/* Contact Information */}
-
-                  <div className="min-w-0 flex-1">
-
-                    <h4 className="text-xl font-bold text-slate-900">
-
-                      {option.title}
-
-                    </h4>
-
-                    <p className="mt-2 text-sm leading-7 text-slate-600">
-
-                      {option.description}
-
-                    </p>
-
-                  </div>
-
-                  {/* Selection Indicator */}
-
-                  {isSelected ? (
-
-                    <CircleCheck
-                      size={24}
-                      aria-hidden="true"
-                      className="shrink-0 text-blue-600"
-                    />
-
-                  ) : (
-
-                    <ArrowRight
-                      size={20}
-                      aria-hidden="true"
-                      className={`shrink-0 transition-transform motion-safe:group-hover:translate-x-1 ${option.accent}`}
-                    />
-
-                  )}
-
-                </button>
-
-              );
-
-            })}
-
-            {/* Premium Demo CTA */}
-
-            <div className="relative isolate overflow-hidden rounded-3xl bg-linear-to-br from-slate-950 via-blue-950 to-indigo-900 p-7 text-white shadow-xl">
+              {/* Navy Gradient Overlay */}
 
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-16 -top-16 -z-10 h-56 w-56 rounded-full bg-blue-500/25 blur-3xl"
+                className="absolute inset-0 -z-10 bg-linear-to-t from-[#0A203B] via-[#17345A]/65 to-[#17345A]/5"
               />
 
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/20 bg-white/10 text-blue-300">
+              <div className="max-w-md text-white">
 
-                <MonitorPlay
-                  size={28}
-                  aria-hidden="true"
-                />
+                <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/20 bg-white/15 backdrop-blur-md">
+
+                  <Building2
+                    size={28}
+                    aria-hidden="true"
+                    className="text-[#FFD447]"
+                  />
+
+                </div>
+
+                <Subheading className="text-3xl font-bold leading-tight md:text-4xl">
+
+                  Let&apos;s Build a Smarter Business.
+
+                </Subheading>
+
+                <p className="mt-5 text-base leading-7 text-blue-50">
+
+                  Discover how integrated ERP solutions
+                  can connect your teams, simplify
+                  operations and support business growth.
+
+                </p>
+
+                <Link
+                  href="/#demo"
+                  className="group inline-flex items-center gap-3 rounded-xl bg-[#FFD447] px-6 py-3.5 font-bold text-[#17345A] transition-colors hover:bg-[#F4C32D] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >
+
+                  Request Free Demo
+
+                  <ArrowRight
+                    size={20}
+                    aria-hidden="true"
+                    className="transition-transform motion-safe:group-hover:translate-x-1"
+                  />
+
+                </Link>
 
               </div>
 
-              <h4 className="mt-5 text-2xl font-bold">
+            </div>
 
-                Interested in Boom ERP?
+            {/* Right Side - Contact Form */}
 
-              </h4>
+            <div className="p-6 sm:p-8 lg:p-12">
 
-              <p className="mt-3 leading-7 text-slate-300">
+              <Subheading className="text-3xl font-bold tracking-tight text-[#17345A] md:text-4xl">
 
-                Discover our ERP solutions through a personalized
-                product demonstration.
+                Send Us an Enquiry
+
+              </Subheading>
+
+              <p className="mt-3 text-sm leading-6 text-slate-600">
+
+                Complete the form below to describe
+                your business requirements.
 
               </p>
 
-              <Link
-                href="/#demo"
-                className="group mt-6 inline-flex items-center gap-3 rounded-xl bg-blue-600 px-6 py-3.5 font-semibold text-white transition hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300"
+              {/* Preview Notice */}
+
+              <div
+                id="contact-preview-notice"
+                className="mt-6 flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-amber-900"
               >
 
-                Request Free Demo
-
-                <ArrowRight
-                  size={19}
+                <Info
+                  size={18}
                   aria-hidden="true"
-                  className="transition-transform motion-safe:group-hover:translate-x-1"
+                  className="mt-0.5 shrink-0"
                 />
 
-              </Link>
+                <p className="text-xs leading-5">
 
-            </div>
+                  Preview mode. Please use sample
+                  information only. Message delivery
+                  is not enabled yet.
 
-          </div>
-
-          {/* Right Side - Contact Form */}
-
-          <div className="relative rounded-3xl border border-slate-200 bg-white p-6 shadow-xl md:p-10">
-
-            {/* Gradient Top Line */}
-
-            <div
-              aria-hidden="true"
-              className="absolute inset-x-8 top-0 h-1 rounded-b-full bg-linear-to-r from-blue-600 via-violet-500 to-orange-400"
-            />
-
-            <div className="mb-6">
-
-              <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-100 text-blue-700">
-
-                <MessageSquare
-                  size={28}
-                  aria-hidden="true"
-                />
+                </p>
 
               </div>
 
-              <h3 className="text-3xl font-bold tracking-tight text-slate-900">
-
-                Send a Message
-
-              </h3>
-
-              <p className="mt-3 text-slate-600">
-
-                Fields marked * are required.
-
-              </p>
-
-            </div>
-
-            {/* Preview Notice */}
-
-            <div
-              id="contact-preview-notice"
-              className="mb-7 flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-amber-900"
-            >
-
-              <Info
-                size={20}
-                aria-hidden="true"
-                className="mt-0.5 shrink-0"
-              />
-
-              <p className="text-sm leading-6">
-
-                This is a preview form. Message delivery is not
-                enabled yet. Please use sample information only.
-
-              </p>
-
-            </div>
-
-            {/* Contact Form */}
-
-            <form
-              onSubmit={handleSubmit}
-              onChange={() => setSubmitted(false)}
-              aria-describedby="contact-preview-notice"
-              className="space-y-6"
-            >
-
-              {/* Full Name */}
-
-              <div>
-
-                <label
-                  htmlFor="contactName"
-                  className={labelStyle}
-                >
-
-                  <UserRound
-                    size={18}
-                    aria-hidden="true"
-                    className="text-blue-600"
-                  />
-
-                  Full Name *
-
-                </label>
-
-                <input
-                  id="contactName"
-                  name="fullName"
-                  type="text"
-                  placeholder="Enter your name"
-                  autoComplete="name"
-                  minLength={2}
-                  maxLength={100}
-                  pattern={".*\\S.*"}
-                  required
-                  className={inputStyle}
-                />
-
-              </div>
-
-              {/* Email Address */}
-
-              <div>
-
-                <label
-                  htmlFor="contactEmail"
-                  className={labelStyle}
-                >
-
-                  <Mail
-                    size={18}
-                    aria-hidden="true"
-                    className="text-blue-600"
-                  />
-
-                  Email Address *
-
-                </label>
-
-                <input
-                  id="contactEmail"
-                  name="email"
-                  type="email"
-                  autoComplete="email"
-                  placeholder="name@example.com"
-                  required
-                  className={inputStyle}
-                />
-
-              </div>
-
-              {/* Subject */}
-
-              <div>
-
-                <label
-                  htmlFor="subject"
-                  className={labelStyle}
-                >
-
-                  <BriefcaseBusiness
-                    size={18}
-                    aria-hidden="true"
-                    className="text-blue-600"
-                  />
-
-                  Subject *
-
-                </label>
-
-                <select
-                  id="subject"
-                  name="subject"
-                  value={subject}
-                  onChange={(event) => {
-                    setSubject(event.target.value);
-                    setSubmitted(false);
-                  }}
-                  required
-                  className={inputStyle}
-                >
-
-                  <option value="" disabled>
-
-                    Select subject
-
-                  </option>
-
-                  <option value="sales">
-
-                    Sales Enquiry
-
-                  </option>
-
-                  <option value="support">
-
-                    Technical Support
-
-                  </option>
-
-                  <option value="partnership">
-
-                    Partnership Enquiry
-
-                  </option>
-
-                  <option value="general">
-
-                    General Enquiry
-
-                  </option>
-
-                </select>
-
-              </div>
-
-              {/* Message */}
-
-              <div>
-
-                <label
-                  htmlFor="contactMessage"
-                  className={labelStyle}
-                >
-
-                  <MessageSquare
-                    size={18}
-                    aria-hidden="true"
-                    className="text-blue-600"
-                  />
-
-                  Message *
-
-                </label>
-
-                <textarea
-                  id="contactMessage"
-                  name="message"
-                  rows={5}
-                  minLength={10}
-                  maxLength={2000}
-                  placeholder="Write your message here..."
-                  required
-                  className={`${inputStyle} resize-y`}
-                />
-
-              </div>
-
-              {/* Submit Button */}
-
-              <button
-                type="submit"
-                className="group flex w-full items-center justify-center gap-3 rounded-xl bg-linear-to-r from-blue-600 to-indigo-600 px-6 py-4 font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:from-blue-700 hover:to-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
+              <form
+                ref={formRef}
+                onSubmit={handleSubmit}
+                onChange={() => setSubmitted(false)}
+                aria-describedby="contact-preview-notice"
+                className="mt-6 scroll-mt-32 space-y-5"
               >
 
-                <Send
-                  size={20}
-                  aria-hidden="true"
-                />
+                {/* Full Name */}
 
-                Validate Message
+                <div>
 
-              </button>
+                  <label
+                    htmlFor="contactName"
+                    className={labelStyle}
+                  >
+                    Your Name *
+                  </label>
 
-              {/* Validation Result */}
-
-              {submitted && (
-
-                <div
-                  role="status"
-                  className="flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-800"
-                >
-
-                  <CircleCheck
-                    size={24}
-                    aria-hidden="true"
-                    className="shrink-0"
+                  <input
+                    id="contactName"
+                    name="fullName"
+                    type="text"
+                    autoComplete="name"
+                    placeholder="Enter your full name"
+                    minLength={2}
+                    maxLength={100}
+                    pattern={".*\\S.*"}
+                    required
+                    className={inputStyle}
                   />
+
+                </div>
+
+                {/* Email */}
+
+                <div>
+
+                  <label
+                    htmlFor="contactEmail"
+                    className={labelStyle}
+                  >
+                    Your Email ID *
+                  </label>
+
+                  <input
+                    id="contactEmail"
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                    placeholder="name@example.com"
+                    required
+                    className={inputStyle}
+                  />
+
+                </div>
+
+                {/* Phone Number */}
+
+                <div>
+
+                  <label
+                    htmlFor="contactPhone"
+                    className={labelStyle}
+                  >
+                    Phone Number (Optional)
+                  </label>
+
+                  <input
+                    id="contactPhone"
+                    name="phone"
+                    type="tel"
+                    autoComplete="tel"
+                    placeholder="e.g. +919876543210"
+                    pattern={"\\+?[0-9]{7,15}"}
+                    title="Enter 7 to 15 digits with an optional leading +"
+                    maxLength={16}
+                    className={inputStyle}
+                  />
+
+                </div>
+
+                {/* Company and Users */}
+
+                <div className="grid gap-5 sm:grid-cols-2">
 
                   <div>
 
-                    <p className="font-semibold">
+                    <label
+                      htmlFor="contactCompany"
+                      className={labelStyle}
+                    >
+                      Company Name
+                    </label>
 
-                      Validation successful!
+                    <input
+                      id="contactCompany"
+                      name="company"
+                      type="text"
+                      autoComplete="organization"
+                      placeholder="Your company"
+                      maxLength={150}
+                      className={inputStyle}
+                    />
 
-                    </p>
+                  </div>
 
-                    <p className="mt-2 text-sm leading-6">
+                  <div>
 
-                      This is a preview form. Your message
-                      has not been sent or saved to a database.
+                    <label
+                      htmlFor="contactUsers"
+                      className={labelStyle}
+                    >
+                      Number of Users
+                    </label>
 
-                    </p>
+                    <input
+                      id="contactUsers"
+                      name="numberOfUsers"
+                      type="number"
+                      min={1}
+                      step={1}
+                      placeholder="e.g. 50"
+                      className={inputStyle}
+                    />
 
                   </div>
 
                 </div>
 
-              )}
+                {/* Subject */}
 
-            </form>
+                <div>
+
+                  <label
+                    htmlFor="contactSubject"
+                    className={labelStyle}
+                  >
+                    Enquiry Type *
+                  </label>
+
+                  <select
+                    ref={subjectRef}
+                    id="contactSubject"
+                    name="subject"
+                    value={subject}
+                    onChange={(event) =>
+                      setSubject(event.target.value)
+                    }
+                    required
+                    className={inputStyle}
+                  >
+
+                    <option value="" disabled>
+                      Select enquiry type
+                    </option>
+
+                    {contactOptions.map((option) => (
+                      <option
+                        key={option.value}
+                        value={option.value}
+                      >
+                        {option.title}
+                      </option>
+                    ))}
+
+                  </select>
+
+                </div>
+
+                {/* Message */}
+
+                <div>
+
+                  <label
+                    htmlFor="contactMessage"
+                    className={labelStyle}
+                  >
+                    Your Message *
+                  </label>
+
+                  <textarea
+                    id="contactMessage"
+                    name="message"
+                    rows={4}
+                    minLength={10}
+                    maxLength={2000}
+                    placeholder="Tell us how we can help..."
+                    required
+                    className={`${inputStyle} resize-y`}
+                  />
+
+                </div>
+
+                {/* Submit Button */}
+
+                <button
+                  type="submit"
+                  className="group flex w-full items-center justify-center gap-3 rounded-xl bg-[#17345A] px-6 py-4 font-bold text-white transition-all duration-300 hover:bg-[#244D7A] hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#17345A]"
+                >
+
+                  <Send
+                    size={19}
+                    aria-hidden="true"
+                  />
+
+                  Validate Enquiry
+
+                  <ArrowRight
+                    size={19}
+                    aria-hidden="true"
+                    className="transition-transform motion-safe:group-hover:translate-x-1"
+                  />
+
+                </button>
+
+                {/* Validation Result */}
+
+                {submitted && (
+
+                  <div
+                    role="status"
+                    className="flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-800"
+                  >
+
+                    <CircleCheck
+                      size={22}
+                      aria-hidden="true"
+                      className="shrink-0"
+                    />
+
+                    <div>
+
+                      <p className="font-semibold">
+
+                        Validation successful!
+
+                      </p>
+
+                      <p className="mt-2 text-sm leading-6">
+
+                        Your sample enquiry passed
+                        validation. No message has
+                        been sent or saved.
+
+                      </p>
+
+                    </div>
+
+                  </div>
+
+                )}
+
+              </form>
+
+            </div>
 
           </div>
 
         </div>
 
       </div>
+
+      {/* Our Offices - Shows Only Confirmed Data */}
+
+      {offices.length > 0 && (
+
+        <div className="mx-auto max-w-7xl px-6 py-16 lg:py-20">
+
+          <Subheading className="text-center text-4xl font-bold text-[#17345A] md:text-5xl">
+
+            Our Offices
+
+          </Subheading>
+
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
+
+            {offices.map((office) => (
+
+              <article
+                key={`${office.name}-${office.address}`}
+                className="rounded-3xl border border-[#D9E5EE] bg-[#EDF4FA] p-7 transition-shadow duration-300 hover:shadow-lg md:p-9"
+              >
+
+                <div className="flex items-center justify-between gap-4">
+
+                  <div className="text-2xl font-extrabold text-[#17345A]">
+
+                    Boom
+                    <span className="ml-1 text-[#D98B16]">
+                      ERP
+                    </span>
+
+                  </div>
+
+                  <span
+                    className="text-4xl"
+                    aria-label={office.country}
+                  >
+                    {office.flag}
+                  </span>
+
+                </div>
+
+                <h3 className="mt-7 text-xl font-bold text-[#17345A]">
+
+                  {office.name}
+
+                </h3>
+
+                <p className="mt-5 flex items-start gap-3 text-sm leading-7 text-[#486681]">
+
+                  <MapPin
+                    size={20}
+                    aria-hidden="true"
+                    className="mt-1 shrink-0 text-[#17345A]"
+                  />
+
+                  {office.address}
+
+                </p>
+
+                <a
+                  href={`tel:${office.phone.replace(/\s/g, "")}`}
+                  className="mt-4 flex items-center gap-3 text-sm font-medium text-[#17345A] hover:underline"
+                >
+
+                  <Phone
+                    size={18}
+                    aria-hidden="true"
+                  />
+
+                  {office.phone}
+
+                </a>
+
+                <a
+                  href={`mailto:${office.email}`}
+                  className="mt-3 flex items-center gap-3 break-all text-sm font-medium text-[#17345A] hover:underline"
+                >
+
+                  <Mail
+                    size={18}
+                    aria-hidden="true"
+                    className="shrink-0"
+                  />
+
+                  {office.email}
+
+                </a>
+
+              </article>
+
+            ))}
+
+          </div>
+
+        </div>
+
+      )}
+
+      {/* Contact Categories */}
+
+      <div className="mx-auto max-w-[1400px] px-6 pb-20 pt-6 lg:pb-24">
+
+        <div className="mb-10 text-center">
+
+          <Subheading className="text-3xl font-bold tracking-tight text-[#17345A] md:text-4xl">
+
+            How Can We Help You?
+
+          </Subheading>
+
+          <p className="mt-3 text-base leading-7 text-slate-600">
+
+            Choose the type of enquiry that matches
+            your requirements.
+
+          </p>
+
+        </div>
+
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+
+          {contactOptions.map((option) => {
+
+            const Icon = option.icon;
+
+            const isSelected =
+              subject === option.value;
+
+            return (
+
+              <article
+                key={option.value}
+                className={`group flex h-full flex-col rounded-2xl border p-6 transition-all duration-300 motion-safe:hover:-translate-y-1 hover:shadow-lg ${
+                  isSelected
+                    ? "border-[#17345A] bg-[#E2EEF8] ring-2 ring-[#17345A]/10"
+                    : "border-[#DCE6EE] bg-[#F0F5FA]"
+                }`}
+              >
+
+                {/* Compact Icon */}
+
+                <div
+                  className={`flex h-12 w-12 items-center justify-center rounded-xl transition-all duration-300 ${
+                    isSelected
+                      ? "bg-[#17345A] text-white"
+                      : "bg-white text-[#17345A] group-hover:bg-[#17345A] group-hover:text-white"
+                  }`}
+                >
+
+                  <Icon
+                    size={24}
+                    strokeWidth={1.8}
+                    aria-hidden="true"
+                  />
+
+                </div>
+
+                <h3 className="mt-5 text-xl font-bold text-[#17345A]">
+
+                  {option.title}
+
+                </h3>
+
+                <p className="mb-6 mt-3 text-sm leading-7 text-[#486681]">
+
+                  {option.description}
+
+                </p>
+
+                <button
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() =>
+                    selectInquiry(option.value)
+                  }
+                  className="mt-auto inline-flex items-center justify-center gap-2 rounded-lg bg-[#FFD447] px-4 py-3 text-sm font-bold text-[#17345A] transition-colors duration-300 hover:bg-[#F4C32D] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#17345A]"
+                >
+
+                  {option.button}
+
+                  {isSelected ? (
+                    <CircleCheck
+                      size={17}
+                      aria-hidden="true"
+                    />
+                  ) : (
+                    <ArrowRight
+                      size={17}
+                      aria-hidden="true"
+                    />
+                  )}
+
+                </button>
+
+              </article>
+
+            );
+          })}
+
+        </div>
+
+      </div>
+
+      {/* Animations */}
+
+      <style>{`
+
+        @keyframes boom-contact-enter {
+
+          from {
+            opacity: 0;
+            transform: translateY(24px);
+          }
+
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+
+        }
+
+        .boom-contact-reveal {
+          animation: boom-contact-enter 0.85s ease-out both;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+          .boom-contact-reveal {
+            animation: none !important;
+          }
+
+        }
+
+      `}</style>
 
     </section>
   );
