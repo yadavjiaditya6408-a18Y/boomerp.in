@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import Image from "next/image";
+
+import { ArrowRight, ChevronRight } from "lucide-react";
 
 import Navbar from "@/components/Navbar";
 import CustomerStories from "@/components/CustomerStories";
@@ -12,109 +14,226 @@ export default function CustomerStoriesPage() {
 
       <main>
 
-        {/* Hero Section */}
+        {/* ================= HERO BANNER ================= */}
 
-        <section className="bg-teal-50 px-6 pb-24 pt-32">
+        <section className="boom-customer-hero relative isolate flex min-h-[500px] items-center justify-center overflow-hidden bg-[#17345A] px-6 py-24 sm:min-h-[580px] lg:min-h-[680px]">
 
-          <div className="mx-auto max-w-7xl">
+          {/* ================= BACKGROUND IMAGE ================= */}
 
-            {/* Breadcrumb */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-20"
+          >
 
-            <div className="mb-12 flex flex-wrap items-center gap-3 text-sm text-slate-600">
+            <Image
+              src="/images/hero.png"
+              alt=""
+              fill
+              sizes="100vw"
+              loading="eager"
+              fetchPriority="high"
+              className="boom-customer-image object-cover object-center"
+            />
 
-              <Link
-                href="/"
-                className="hover:text-teal-700"
-              >
-                Home
-              </Link>
+          </div>
 
-              <span>/</span>
+          {/* ================= DARK BLUE OVERLAY ================= */}
 
-              <span className="font-semibold text-teal-700">
-                Customer Stories
-              </span>
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 bg-linear-to-r from-[#102F45]/95 via-[#17345A]/85 to-[#243A69]/75"
+          />
 
-            </div>
+          {/* ================= GRADIENT GLOW ================= */}
 
-            {/* Hero Content */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-t from-[#102B45]/80 via-transparent to-transparent"
+          />
 
-            <div className="text-center">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-40 top-0 -z-10 size-[500px] rounded-full bg-blue-500/10 blur-[130px]"
+          />
 
-              <h1 className="text-4xl font-bold leading-tight text-slate-900 md:text-6xl">
+          {/* ================= BREADCRUMB ================= */}
 
-                Business Challenges.
+          <nav
+            aria-label="Breadcrumb"
+            className="absolute left-6 top-8 flex flex-wrap items-center gap-2 text-sm text-slate-200 sm:left-10 lg:left-16"
+          >
 
-                <span className="mt-3 block text-teal-700">
+            <Link
+              href="/"
+              className="transition-colors hover:text-[#FFD447] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            >
 
-                  Connected ERP Solutions.
+              Home
 
-                </span>
+            </Link>
 
-              </h1>
+            <ChevronRight
+              size={15}
+              aria-hidden="true"
+            />
 
-              <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-slate-600">
+            <span
+              aria-current="page"
+              className="font-semibold text-white"
+            >
 
-                Explore illustrative business use cases
-                and discover how connected ERP solutions
-                can support different industries.
+              Customer Stories
 
-              </p>
+            </span>
 
-              <Link
-                href="#customer-stories"
-                className="mt-8 inline-flex items-center gap-3 rounded-xl bg-teal-800 px-8 py-4 font-semibold text-white transition hover:bg-teal-900"
-              >
+          </nav>
 
-                Explore Business Stories
+          {/* ================= HERO CONTENT ================= */}
 
-                <ArrowRight size={20} />
+          <div className="boom-customer-content mx-auto w-full max-w-[1200px] text-center">
 
-              </Link>
+            {/* GOLD ACCENT */}
 
-            </div>
+            <div
+              aria-hidden="true"
+              className="mx-auto mb-7 h-1 w-16 rounded-full bg-[#FFD447]"
+            />
+
+            {/* MAIN HEADING */}
+
+            <h1 className="text-4xl font-bold leading-tight tracking-tight text-white sm:text-6xl lg:text-[76px] xl:text-[84px]">
+
+              Customer Stories
+
+            </h1>
+
+            {/* DESCRIPTION */}
+
+            <p className="mx-auto mt-6 max-w-[720px] text-base leading-8 text-slate-200 sm:text-lg lg:text-xl">
+
+              Explore business challenges and discover how
+              connected Boom ERP solutions can support
+              different industries, simplify operations
+              and unlock new business opportunities.
+
+            </p>
+
+            {/* EXPLORE BUTTON */}
+
+            <Link
+              href="#customer-stories"
+              className="group mt-9 inline-flex items-center justify-center gap-3 rounded-lg bg-[#FFD447] px-7 py-4 text-sm font-bold text-[#17345A] transition-all duration-300 hover:bg-amber-300 motion-safe:hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:text-base"
+            >
+
+              Explore Business Stories
+
+              <ArrowRight
+                size={20}
+                aria-hidden="true"
+                className="transition-transform motion-safe:group-hover:translate-x-1"
+              />
+
+            </Link>
 
           </div>
 
         </section>
 
-        {/* Customer Stories Section */}
+        {/* ================= CUSTOMER STORIES SECTION ================= */}
 
         <CustomerStories />
 
-        {/* Contact Section */}
+        {/* ================= CONTACT SECTION ================= */}
 
-        <section className="bg-teal-800 px-6 py-20 text-center text-white">
+        <section className="relative isolate overflow-hidden bg-[#17345A] px-6 py-16 text-center text-white sm:py-20">
 
-          <h2 className="text-3xl font-bold md:text-4xl">
+          {/* BACKGROUND EFFECT */}
 
-            Ready to Transform Your Business?
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 bg-linear-to-br from-[#17345A] to-[#224E78]"
+          />
 
-          </h2>
+          <div className="mx-auto max-w-4xl">
 
-          <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-teal-50">
+            <h2 className="text-3xl font-bold leading-tight sm:text-4xl">
 
-            Discover how integrated ERP solutions can
-            support your business operations and growth.
+              Ready to Transform Your Business?
 
-          </p>
+            </h2>
 
-          <Link
-            href="/#contact"
-            className="mt-8 inline-flex items-center gap-3 rounded-xl bg-white px-8 py-4 font-semibold text-teal-800 transition hover:bg-teal-100"
-          >
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-slate-200 sm:text-lg">
 
-            Contact Our Team
+              Discover how integrated ERP solutions can support
+              your business operations and growth.
 
-            <ArrowRight size={20} />
+            </p>
 
-          </Link>
+            <Link
+              href="/#contact"
+              className="group mt-8 inline-flex items-center justify-center gap-3 rounded-lg bg-[#FFD447] px-7 py-4 text-sm font-bold text-[#17345A] transition-colors hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:text-base"
+            >
+
+              Contact Our Team
+
+              <ArrowRight
+                size={20}
+                aria-hidden="true"
+                className="transition-transform motion-safe:group-hover:translate-x-1"
+              />
+
+            </Link>
+
+          </div>
 
         </section>
 
       </main>
 
       <Footer />
+
+      {/* ================= HERO ANIMATIONS ================= */}
+
+      <style>{`
+        @keyframes boomCustomerReveal {
+          from {
+            opacity: 0;
+            transform: translateY(30px);
+          }
+
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        @keyframes boomCustomerImageZoom {
+          from {
+            transform: scale(1.08);
+          }
+
+          to {
+            transform: scale(1);
+          }
+        }
+
+        .boom-customer-content {
+          animation: boomCustomerReveal 1s ease-out both;
+        }
+
+        .boom-customer-image {
+          animation: boomCustomerImageZoom 1.8s ease-out both;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .boom-customer-content,
+          .boom-customer-image {
+            animation: none !important;
+            transition: none !important;
+          }
+        }
+      `}</style>
+
     </>
   );
 }
