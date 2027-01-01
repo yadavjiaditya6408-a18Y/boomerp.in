@@ -348,7 +348,7 @@ export default function Navbar() {
   /* ========== RESPONSIVE RESET ========== */
 
   useEffect(() => {
-    const desktop = window.matchMedia("(min-width: 1280px)");
+    const desktop = window.matchMedia("(min-width: 1024px)");
 
     const handleBreakpoint = () => {
       setMobileOpen(false);
@@ -690,7 +690,7 @@ export default function Navbar() {
                   className={
                     mobile
                       ? "grid grid-cols-1 gap-2 sm:grid-cols-2"
-                      : "grid grid-cols-3 content-start gap-3 2xl:grid-cols-4"
+                      : "grid grid-cols-2 content-start gap-3 xl:grid-cols-3 2xl:grid-cols-4"
                   }
                 >
                   {currentItems.map((item) =>
@@ -814,8 +814,7 @@ export default function Navbar() {
       `}</style>
 
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 xl:px-10">
-        <div className="flex min-h-20 items-center justify-between gap-4">
-
+        <div className="flex min-h-20 items-center justify-between gap-2 xl:gap-4">
           {/* LOGO */}
 
           <Link
@@ -832,7 +831,7 @@ export default function Navbar() {
 
           <nav
             aria-label="Main navigation"
-            className="hidden items-center gap-1 xl:flex 2xl:gap-3"
+            className="hidden items-center gap-1 lg:flex 2xl:gap-3"
             onBlur={(event) => {
               if (
                 !event.currentTarget.contains(
@@ -868,7 +867,7 @@ export default function Navbar() {
                           openMenu(menu, true);
                         }
                       }}
-                      className={`flex items-center gap-1.5 rounded-md px-3 py-3 text-sm font-semibold transition-colors ${focusClass} ${
+                      className={`flex items-center gap-1.5 rounded-md px-2 py-3 xl:px-3 text-sm font-semibold transition-colors ${focusClass} ${
                         isActive
                           ? "text-[#B86D0B]"
                           : "text-[#17345A] hover:text-[#B86D0B]"
@@ -900,7 +899,7 @@ export default function Navbar() {
                       clearPanel();
                     }
                   }}
-                  className={`rounded-md px-3 py-3 text-sm font-semibold text-[#17345A] transition-colors hover:text-[#B86D0B] ${focusClass}`}
+                  className={`rounded-md px-2 py-3 xl:px-3 text-sm font-semibold text-[#17345A] transition-colors hover:text-[#B86D0B] ${focusClass}`}
                 >
                   {item.name}
                 </Link>
@@ -913,7 +912,7 @@ export default function Navbar() {
           <Link
             href="/#demo"
             onClick={closeMenu}
-            className={`group hidden shrink-0 items-center gap-2 rounded-lg bg-[#17345A] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-800 xl:inline-flex ${focusClass}`}
+          className={`group hidden shrink-0 items-center gap-2 rounded-lg bg-[#17345A] px-3 py-3 xl:px-5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-800 lg:inline-flex ${focusClass}`}
           >
             Request Free Demo
             <ArrowRight size={16} aria-hidden="true" />
@@ -935,7 +934,7 @@ export default function Navbar() {
               setMobileOpen((current) => !current);
               clearPanel();
             }}
-            className={`rounded-lg border border-slate-200 p-2.5 text-[#17345A] hover:bg-blue-50 xl:hidden ${focusClass}`}
+            className={`rounded-lg border border-slate-200 p-2.5 text-[#17345A] hover:bg-blue-50 lg:hidden ${focusClass}`}
           >
             {mobileOpen ? (
               <X size={24} aria-hidden="true" />
@@ -951,7 +950,7 @@ export default function Navbar() {
           <nav
             id={`${menuId}-mobile-navigation`}
             aria-label="Mobile navigation"
-            className="max-h-[calc(100dvh-5rem)] space-y-1 overflow-y-auto border-t border-slate-200 pb-5 pt-3 xl:hidden"
+            className="max-h-[calc(100dvh-5rem)] space-y-1 overflow-y-auto border-t border-slate-200 pb-5 pt-3 lg:hidden"
           >
             {navigation.map((item) => {
               if ("menu" in item) {
