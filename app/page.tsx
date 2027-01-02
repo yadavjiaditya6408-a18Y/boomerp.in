@@ -1,3 +1,4 @@
+import CustomerLogoStrip from "../components/CustomerLogoStrip";
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
 import DashboardPreview from "../components/DashboardPreview";
@@ -27,6 +28,7 @@ export default function Home() {
         <Hero />
 
         <DashboardPreview />
+<CustomerLogoStrip />
 
         <BusinessSolutions />
 

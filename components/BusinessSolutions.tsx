@@ -11,9 +11,10 @@ import {
   Warehouse,
   TrendingUp,
   ArrowRight,
+  Calculator,
+  ClipboardList,
+  ShoppingCart,
 } from "lucide-react";
-
-/* ================= PRODUCT DATA ================= */
 
 const products = [
   {
@@ -52,16 +53,30 @@ const products = [
     icon: Store,
     href: "/products/pos",
   },
+  {
+    name: "Finance & Accounting",
+    subtitle: "Financial Management",
+    icon: Calculator,
+    href: "/solution/finance-accounting",
+  },
+  {
+    name: "Procurement Management",
+    subtitle: "Purchasing & Supply",
+    icon: ClipboardList,
+    href: "/solution/procurement",
+  },
+  {
+    name: "Online Order Management",
+    subtitle: "Order Processing",
+    icon: ShoppingCart,
+    href: "/solution/online-order-management",
+  },
 ];
-
-/* ================= BUSINESS SOLUTIONS ================= */
 
 export default function BusinessSolutions() {
   const sectionRef = useRef<HTMLElement>(null);
 
   const [visible, setVisible] = useState(false);
-
-  /* ================= SCROLL ANIMATION ================= */
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -94,11 +109,9 @@ export default function BusinessSolutions() {
       }`}
     >
 
-      {/* ================= DARK GRADIENT CONTAINER ================= */}
+      {/* ORIGINAL DARK GRADIENT CONTAINER */}
 
       <div className="relative isolate mx-auto max-w-[1600px] overflow-hidden rounded-[24px] bg-[#142D46] px-6 py-14 text-white sm:px-10 lg:px-16 lg:py-20">
-
-        {/* ================= ANIMATED BACKGROUND ================= */}
 
         <div
           aria-hidden="true"
@@ -115,11 +128,30 @@ export default function BusinessSolutions() {
           className="pointer-events-none absolute -bottom-40 -left-32 -z-10 size-96 rounded-full bg-cyan-500/10 blur-[110px]"
         />
 
-        {/* ================= INTRODUCTION ================= */}
+        {/* TOP RIGHT DEMO BUTTON */}
+
+        <div className="mb-6 flex justify-end lg:absolute lg:right-16 lg:top-4 lg:mb-0">
+
+          <Link
+            href="/#demo"
+            className="group inline-flex items-center justify-center gap-3 whitespace-nowrap rounded-lg bg-[#FFD447] px-7 py-4 text-sm font-bold text-[#17345A] transition-all duration-300 hover:bg-[#FFE171] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:text-base"
+          >
+
+            Request Free Demo
+
+            <ArrowRight
+              size={19}
+              aria-hidden="true"
+              className="transition-transform motion-safe:group-hover:translate-x-1"
+            />
+
+          </Link>
+
+        </div>
+
+        {/* ORIGINAL HEADING AND DESCRIPTION */}
 
         <div className="boom-business-heading grid items-start gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
-
-          {/* LEFT HEADING */}
 
           <div>
 
@@ -134,8 +166,6 @@ export default function BusinessSolutions() {
             </h2>
 
           </div>
-
-          {/* RIGHT DESCRIPTION */}
 
           <div>
 
@@ -152,32 +182,15 @@ export default function BusinessSolutions() {
 
             </p>
 
-            {/* DEMO BUTTON */}
-
-            <Link
-              href="/#demo"
-              className="group mt-7 inline-flex items-center justify-center gap-3 rounded-lg bg-[#FFD447] px-7 py-4 text-sm font-bold text-[#17345A] transition-all duration-300 hover:bg-[#FFE171] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:text-base"
-            >
-
-              Request Free Demo
-
-              <ArrowRight
-                size={19}
-                aria-hidden="true"
-                className="transition-transform motion-safe:group-hover:translate-x-1"
-              />
-
-            </Link>
-
           </div>
 
         </div>
 
-        {/* ================= PRODUCT GRID ================= */}
+        {/* 9 SOLUTIONS - 5 + 4 */}
 
         <div
           id="products"
-          className="mt-14 grid scroll-mt-24 grid-cols-2 gap-x-4 gap-y-8 border-t border-white/15 pt-12 md:grid-cols-3 lg:mt-16 lg:gap-x-8 lg:gap-y-10"
+          className="mt-14 grid scroll-mt-24 grid-cols-2 gap-x-4 gap-y-8 border-t border-white/15 pt-12 md:grid-cols-3 lg:mt-16 lg:gap-x-8 lg:gap-y-10 xl:grid-cols-5 xl:gap-x-4"
         >
 
           {products.map((product, index) => {
@@ -190,12 +203,12 @@ export default function BusinessSolutions() {
                 style={{
                   animationDelay: `${index * 100}ms`,
                 }}
-                className="boom-business-product group flex min-h-[200px] flex-col items-center justify-center rounded-2xl px-3 py-6 text-center transition-colors duration-300 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 sm:px-6"
+                className="boom-business-product group flex min-h-[170px] flex-col items-center justify-center rounded-2xl px-3 py-6 text-center transition-colors duration-300 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 sm:px-6 xl:px-3"
               >
 
-                {/* ================= PRODUCT ICON ================= */}
+                {/* ORIGINAL ICON DESIGN */}
 
-                <div className="boom-business-icon relative mb-6 flex size-20 items-center justify-center rounded-[22px] border border-blue-200/20 bg-blue-400/10 transition-all duration-300 sm:size-24">
+                <div className="boom-business-icon relative mb-4 flex size-16 items-center justify-center rounded-[22px] border border-blue-200/20 bg-blue-400/10 transition-all duration-300 sm:size-sm:size-[72px]  ">
 
                   <div
                     aria-hidden="true"
@@ -203,7 +216,7 @@ export default function BusinessSolutions() {
                   />
 
                   <Icon
-                    size={44}
+                    size={34}
                     strokeWidth={1.55}
                     aria-hidden="true"
                     className="relative text-[#C6E2FF] transition-colors duration-300 group-hover:text-[#FFD447]"
@@ -211,23 +224,17 @@ export default function BusinessSolutions() {
 
                 </div>
 
-                {/* ================= PRODUCT NAME ================= */}
-
                 <h3 className="max-w-[290px] text-lg font-semibold leading-snug text-white transition-colors duration-300 group-hover:text-[#FFD447] sm:text-xl lg:text-2xl">
 
                   {product.name}
 
                 </h3>
 
-                {/* ================= PRODUCT SUBTITLE ================= */}
-
                 <p className="mt-2 text-sm leading-6 text-slate-300 transition-colors group-hover:text-amber-200 sm:text-base">
 
                   ({product.subtitle})
 
                 </p>
-
-                {/* ================= HOVER ARROW ================= */}
 
                 <span className="mt-4 flex items-center gap-2 text-xs font-semibold text-[#FFD447] opacity-100 transition-opacity duration-300 md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100">
 
@@ -248,7 +255,7 @@ export default function BusinessSolutions() {
 
       </div>
 
-      {/* ================= CUSTOM ANIMATIONS ================= */}
+      {/* ORIGINAL ANIMATIONS */}
 
       <style>{`
         @keyframes boomBusinessReveal {

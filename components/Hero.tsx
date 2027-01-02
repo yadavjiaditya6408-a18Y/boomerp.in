@@ -1,8 +1,8 @@
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
 
 import {
-  ArrowRight,
+ ArrowDownRight,
   CheckCircle2,
   Cloud,
   Layers3,
@@ -10,219 +10,132 @@ import {
   TrendingUp,
 } from "lucide-react";
 
+const features = [
+  "Scalable",
+  "User-Friendly",
+  "Comprehensive",
+  "Customizable",
+];
+
 export default function Hero() {
   return (
     <section
       aria-label="Boom ERP Cloud Solutions"
-      className="boom-hero relative isolate overflow-hidden bg-white"
+      className="boom-hero relative isolate overflow-hidden text-[#17345A]"
+      style={{
+        background:
+          "linear-gradient(118deg, #EAF3FC 0%, #FFFFFF 46%, #FFF8E7 100%)",
+      }}
     >
-      {/* ================= BACKGROUND ================= */}
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10"
-      >
-        <div className="absolute -left-40 top-32 h-96 w-96 rounded-full bg-blue-100/70 blur-[110px]" />
+      <div className="mx-auto max-w-[1440px] px-6 py-14 sm:px-10 lg:py-16 xl:px-12">
 
-        <div className="absolute -right-32 top-12 h-[450px] w-[450px] rounded-full bg-sky-100/70 blur-[120px]" />
+        <div className="grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12 xl:grid-cols-[150px_minmax(0,0.85fr)_minmax(0,1.15fr)] xl:gap-8">
 
-        <div className="absolute bottom-0 left-1/2 h-52 w-80 rounded-full bg-orange-100/60 blur-[100px]" />
-      </div>
+          {/* ================= LEFT SIDE FEATURES ================= */}
 
-      {/* ================= HERO CONTENT ================= */}
+          <ul className="order-3 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:col-span-2 xl:order-none xl:col-span-1 xl:grid-cols-1 xl:gap-3 xl:self-start xl:mt-4 xl:pr-4">
 
-      <div className="mx-auto max-w-[1440px] px-6 py-16 sm:px-10 lg:py-24 xl:px-16">
-        <div className="grid items-center gap-14 lg:grid-cols-[1fr_1fr] xl:gap-20">
+            {features.map((feature) => (
 
-          {/* ================= LEFT CONTENT ================= */}
+              <li
+                key={feature}
+                className="flex items-center gap-2 text-sm font-medium leading-5 text-[#39576E]"
+              >
 
-          <div className="boom-hero-content relative z-10">
+                <CheckCircle2
+                  size={18}
+                  strokeWidth={1.8}
+                  className="shrink-0 text-[#245CA5]"
+                  aria-hidden="true"
+                />
 
-            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-sm font-semibold text-[#17345A]">
-              <Cloud
-                size={18}
-                className="text-blue-600"
-                aria-hidden="true"
-              />
+                {feature}
 
-              Integrated Cloud ERP
-            </div>
+              </li>
 
-            {/* MAIN HEADING */}
+            ))}
+<li className="mt-7 hidden xl:block">
+  <Link
+    href="/#solutions"
+    aria-label="Explore ERP solutions"
+    className="inline-flex text-[#8CA7B9] transition-colors duration-300 hover:text-[#17345A] focus-visible:outline-2 focus-visible:outline-[#17345A]"
+  >
+    <ArrowDownRight
+      size={80}
+      strokeWidth={1.5}
+      aria-hidden="true"
+    />
+  </Link>
+</li>
+          </ul>
 
-            <h1 className="max-w-[650px] text-[40px] font-bold leading-[1.15] tracking-tight text-[#17345A] sm:text-5xl xl:text-[60px]">
-              Transform Your Business With{" "}
+          {/* ================= CENTER CONTENT ================= */}
 
-              <span className="text-[#2563EB]">
-                Connected Cloud ERP.
-              </span>
+          <div className="boom-hero-content order-1 min-w-0 xl:order-none">
+
+            <h1 className="max-w-[510px] text-[clamp(2.125rem,3.5vw,3.125rem)] font-medium leading-[1.22] tracking-tight text-[#17345A]">
+              Transform Your Business With
+              Connected Cloud ERP.
             </h1>
 
-            {/* DESCRIPTION */}
-
-            <p className="mt-6 max-w-xl text-base leading-8 text-slate-600 sm:text-lg">
-              Simplify business operations and connect
-              finance, inventory, procurement, manufacturing,
-              sales and workforce management through one
-              powerful, integrated ERP platform.
+            <p className="mt-6 max-w-[480px] text-base leading-[1.85] text-[#486077] sm:text-lg">
+              Simplify business operations and
+              connect finance, inventory,
+              procurement, manufacturing, sales
+              and workforce management through
+              one powerful, integrated ERP
+              platform.
             </p>
 
-            {/* HERO BUTTONS */}
+            {/* ================= DEMO BUTTON ================= */}
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <Link
+              href="/#demo"
+              className="mt-8 inline-flex items-center justify-center rounded-lg bg-[#FFD447] px-7 py-4 text-base font-semibold text-[#17345A] transition-colors hover:bg-[#F5BE32] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#17345A]"
+            >
+              Get Free Demo
+            </Link>
 
-              <Link
-                href="/#demo"
-                className="group inline-flex items-center justify-center gap-3 rounded-lg bg-[#FBBF24] px-7 py-4 text-sm font-bold text-[#17345A] shadow-lg shadow-amber-200/50 transition-all duration-300 hover:bg-amber-400 motion-safe:hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700"
-              >
-                Get Free Demo
-
-                <ArrowRight
-                  size={19}
-                  aria-hidden="true"
-                  className="transition-transform duration-300 group-hover:translate-x-1"
-                />
-              </Link>
-
-              <Link
-                href="/#solutions"
-                className="group inline-flex items-center justify-center gap-3 rounded-lg border border-[#17345A]/20 bg-white px-7 py-4 text-sm font-semibold text-[#17345A] transition-all duration-300 hover:border-blue-500 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700"
-              >
-                Explore Solutions
-
-                <ArrowRight
-                  size={18}
-                  aria-hidden="true"
-                  className="transition-transform group-hover:translate-x-1"
-                />
-              </Link>
-            </div>
-
-            {/* ERP BENEFITS */}
-
-            <div className="mt-9 flex flex-wrap gap-x-6 gap-y-3">
-
-              {[
-                "Scalable",
-                "User-Friendly",
-                "Customizable",
-                "Integrated",
-              ].map((feature) => (
-                <div
-                  key={feature}
-                  className="flex items-center gap-2 text-sm font-medium text-slate-600"
-                >
-                  <CheckCircle2
-                    size={18}
-                    className="text-blue-600"
-                    aria-hidden="true"
-                  />
-
-                  {feature}
-                </div>
-              ))}
-            </div>
           </div>
 
-          {/* ================= RIGHT IMAGE AREA ================= */}
+          {/* ================= RIGHT SIDE PHOTO ================= */}
 
-          <div className="boom-hero-visual relative mx-auto w-full max-w-[650px] py-8 sm:px-5">
+          <div className="boom-hero-visual order-2 min-w-0 xl:order-none">
 
-            {/* BACKGROUND SHAPE */}
-
-            <div
-              aria-hidden="true"
-              className="absolute inset-x-6 bottom-2 top-5 -z-10 rounded-[60px] bg-linear-to-br from-blue-100/80 to-sky-50"
-            />
-
-            {/* MAIN IMAGE CONTAINER */}
-
-            <div className="relative overflow-hidden rounded-[32px] border-[6px] border-white bg-slate-100 shadow-[0_25px_60px_rgba(23,52,90,0.15)] sm:rounded-[44px]">
-
-              <Image
-                src="/images/hero.png"
-                alt="Business professionals managing warehouse and business operations"
-                width={900}
-                height={720}
-                loading="eager"
-                fetchPriority="high"
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="boom-hero-image h-[350px] w-full object-cover sm:h-[440px] lg:h-[470px] xl:h-[500px]"
-              />
-
-              {/* IMAGE GRADIENT */}
+            <div className="relative mx-auto w-full px-[9%] py-2">
 
               <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-linear-to-t from-[#17345A]/25 via-transparent to-transparent"
-              />
-            </div>
+                className="relative aspect-[5/6] overflow-hidden rounded-[2.5rem] bg-[#DDE8F3] shadow-[0_18px_42px_rgba(23,52,90,0.16)]"
+                style={{
+                  transform: "skewX(-10deg)",
+                }}
+              >
 
-            {/* ================= FLOATING CLOUD CARD ================= */}
+                <div
+                  className="absolute inset-y-0 -inset-x-[13%]"
+                  style={{
+                    transform: "skewX(10deg)",
+                  }}
+                >
 
-            <div className="boom-float-one absolute -right-2 top-2 flex items-center gap-3 rounded-2xl border border-blue-100 bg-white/95 p-3 shadow-xl backdrop-blur-md sm:right-0 sm:p-4">
+                  <Image
+                    src="/images/hero.png"
+                    alt="Business professionals managing warehouse and business operations"
+                    fill
+                    priority
+                    sizes="(min-width: 1280px) 42vw, (min-width: 1024px) 55vw, 100vw"
+                    className="boom-hero-image object-cover object-center"
+                  />
 
-              <div className="flex size-11 items-center justify-center rounded-xl bg-blue-100 text-blue-700">
-                <Cloud size={24} aria-hidden="true" />
+                </div>
+
               </div>
 
-              <div>
-                <p className="text-sm font-bold text-[#17345A]">
-                  Cloud ERP
-                </p>
-
-                <p className="mt-1 text-xs text-slate-500">
-                  Connected Platform
-                </p>
-              </div>
             </div>
-
-            {/* ================= FLOATING BUSINESS CARD ================= */}
-
-            <div className="boom-float-two absolute -left-2 bottom-16 flex items-center gap-3 rounded-2xl border border-slate-100 bg-white/95 p-3 shadow-xl backdrop-blur-md sm:left-0 sm:p-4">
-
-              <div className="flex size-11 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
-
-                <TrendingUp
-                  size={24}
-                  aria-hidden="true"
-                />
-              </div>
-
-              <div>
-                <p className="text-sm font-bold text-[#17345A]">
-                  Business Insights
-                </p>
-
-                <p className="mt-1 text-xs text-slate-500">
-                  Integrated Analytics
-                </p>
-              </div>
-            </div>
-
-            {/* ================= FLOATING SECURITY BADGE ================= */}
-
-            <div className="boom-float-three absolute bottom-0 right-2 flex items-center gap-2 rounded-xl bg-[#17345A] px-5 py-4 text-white shadow-lg sm:right-10">
-
-              <ShieldCheck
-                size={22}
-                aria-hidden="true"
-                className="text-amber-300"
-              />
-
-              <span className="text-sm font-semibold">
-                Access & Permissions
-              </span>
-            </div>
-
-            {/* DECORATIVE ELEMENT */}
-
-            <div
-              aria-hidden="true"
-              className="boom-decor absolute -right-4 bottom-24 -z-10 h-24 w-24 rotate-12 rounded-3xl bg-amber-300/80 sm:h-32 sm:w-32"
-            />
 
           </div>
+
         </div>
 
         {/* ================= PLATFORM CAPABILITIES ================= */}
@@ -251,13 +164,16 @@ export default function Hero() {
               icon: ShieldCheck,
             },
           ].map((item) => {
+
             const Icon = item.icon;
 
             return (
+
               <div
                 key={item.title}
                 className="group flex flex-col items-start gap-3 rounded-xl p-3 transition-colors duration-300 hover:bg-blue-50 sm:flex-row sm:items-center sm:p-4"
               >
+
                 <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700 transition-colors group-hover:bg-blue-100">
 
                   <Icon
@@ -265,9 +181,11 @@ export default function Hero() {
                     strokeWidth={1.8}
                     aria-hidden="true"
                   />
+
                 </div>
 
                 <div>
+
                   <h2 className="text-sm font-bold text-[#17345A] sm:text-base">
                     {item.title}
                   </h2>
@@ -275,11 +193,17 @@ export default function Hero() {
                   <p className="mt-1 text-xs leading-5 text-slate-500 sm:text-sm">
                     {item.description}
                   </p>
+
                 </div>
+
               </div>
+
             );
+
           })}
+
         </div>
+
       </div>
 
       {/* ================= HERO ANIMATIONS ================= */}
@@ -288,7 +212,7 @@ export default function Hero() {
         @keyframes boomHeroReveal {
           from {
             opacity: 0;
-            transform: translateY(28px);
+            transform: translateY(20px);
           }
 
           to {
@@ -297,76 +221,27 @@ export default function Hero() {
           }
         }
 
-        @keyframes boomHeroVisual {
-          from {
-            opacity: 0;
-            transform: translateX(24px);
+        @media (prefers-reduced-motion: no-preference) {
+
+          .boom-hero-content {
+            animation: boomHeroReveal 0.65s ease-out both;
           }
 
-          to {
-            opacity: 1;
-            transform: translateX(0);
-          }
-        }
-
-        @keyframes boomHeroFloat {
-          0%, 100% {
-            transform: translateY(0);
-          }
-
-          50% {
-            transform: translateY(-10px);
-          }
-        }
-
-        .boom-hero-content {
-          animation: boomHeroReveal 0.8s ease-out both;
-        }
-
-        .boom-hero-visual {
-          animation: boomHeroVisual 1s ease-out both;
-        }
-
-        .boom-float-one {
-          animation: boomHeroFloat 5s ease-in-out infinite;
-        }
-
-        .boom-float-two {
-          animation: boomHeroFloat 6s ease-in-out infinite;
-          animation-delay: 0.6s;
-        }
-
-        .boom-float-three {
-          animation: boomHeroFloat 5.5s ease-in-out infinite;
-          animation-delay: 1s;
-        }
-
-        .boom-hero-image {
-          transition: transform 0.7s ease;
-        }
-
-        .boom-hero-image:hover {
-          transform: scale(1.035);
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .boom-hero-content,
-          .boom-hero-visual,
-          .boom-float-one,
-          .boom-float-two,
-          .boom-float-three {
-            animation: none;
+          .boom-hero-visual {
+            animation: boomHeroReveal 0.8s ease-out both;
           }
 
           .boom-hero-image {
-            transition: none;
+            transition: transform 0.7s ease;
           }
 
           .boom-hero-image:hover {
-            transform: none;
+            transform: scale(1.025);
           }
+
         }
       `}</style>
+
     </section>
   );
 }
