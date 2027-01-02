@@ -794,6 +794,26 @@ export default function HRMPage() {
 
           {/* FULL WIDTH BACKGROUND PHOTO */}
 
+<Image
+  src="/images/hrm-bg.png"
+  alt=""
+  fill
+  priority
+  sizes="100vw"
+  className="pointer-events-none z-0 object-cover object-center"
+/>
+
+{/* DARK BLUE TRANSPARENT OVERLAY */}
+
+<div
+  aria-hidden="true"
+  className="pointer-events-none absolute inset-0 z-10"
+  style={{
+    background:
+      "linear-gradient(90deg, rgba(16,39,65,0.68) 0%, rgba(16,39,65,0.46) 52%, rgba(16,39,65,0.22) 100%)",
+  }}
+/>
+
           <Image
             src="/images/small-business-bg.png"
             alt=""
