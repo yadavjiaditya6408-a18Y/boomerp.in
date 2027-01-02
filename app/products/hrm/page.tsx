@@ -354,10 +354,12 @@ function HRDashboard({ view = 0 }: { view?: number }) {
   return (
     <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white text-slate-700 shadow-2xl transition duration-500">
 
-      {/* Dashboard Header */}
+      {/* DASHBOARD HEADER */}
 
       <div className="flex items-center justify-between border-b border-slate-200 px-4 py-4 sm:px-6">
+
         <div>
+
           <div className="text-lg font-extrabold text-[#17345A]">
             Boom <span className="text-[#D97706]">ERP</span>
           </div>
@@ -365,23 +367,28 @@ function HRDashboard({ view = 0 }: { view?: number }) {
           <p className="text-xs text-slate-500">
             People & Workforce Dashboard
           </p>
+
         </div>
 
         <span className="rounded-full bg-slate-100 px-3 py-1 text-[10px] font-medium text-slate-600">
           Sample data
         </span>
+
       </div>
 
       <div className="p-3 sm:p-5">
 
-        {/* KPI Cards */}
+        {/* KPI CARDS */}
 
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+
           {metrics.map((item) => (
+
             <div
               key={item.title}
               className="rounded-xl border border-slate-200 p-3"
             >
+
               <div
                 className={`mb-2 flex h-8 w-8 items-center justify-center rounded-lg ${item.color}`}
               >
@@ -395,11 +402,14 @@ function HRDashboard({ view = 0 }: { view?: number }) {
               <h3 className="mt-1 text-xl font-bold text-[#17345A]">
                 {item.value}
               </h3>
+
             </div>
+
           ))}
+
         </div>
 
-        {/* Charts */}
+        {/* CHARTS */}
 
         <div className="mt-4 grid gap-3 sm:grid-cols-[1.4fr_1fr]">
 
@@ -412,11 +422,13 @@ function HRDashboard({ view = 0 }: { view?: number }) {
             <div className="mt-5 flex h-36 items-end justify-around gap-2 border-b border-slate-200">
 
               {chartData[view].map((height, index) => (
+
                 <div
                   key={index}
                   className="flex h-full w-full items-end justify-center gap-1"
                   aria-label={`${labels[index]}: ${height}%`}
                 >
+
                   <div
                     className="w-3 rounded-t bg-[#17345A] transition-all duration-700 sm:w-5"
                     style={{ height: `${height}%` }}
@@ -426,14 +438,19 @@ function HRDashboard({ view = 0 }: { view?: number }) {
                     className="w-3 rounded-t bg-[#F5B544] transition-all duration-700 sm:w-5"
                     style={{ height: `${height * 0.7}%` }}
                   />
+
                 </div>
+
               ))}
+
             </div>
 
             <div className="mt-2 flex justify-around text-[10px] text-slate-500">
+
               {labels.map((label) => (
                 <span key={label}>{label}</span>
               ))}
+
             </div>
 
             <div className="mt-4 flex gap-4 text-[10px]">
@@ -447,10 +464,12 @@ function HRDashboard({ view = 0 }: { view?: number }) {
                 <span className="h-2 w-2 rounded-full bg-[#F5B544]" />
                 Activity
               </span>
+
             </div>
+
           </div>
 
-          {/* Donut Chart */}
+          {/* DONUT CHART */}
 
           <div className="rounded-xl border border-slate-200 p-4">
 
@@ -467,6 +486,7 @@ function HRDashboard({ view = 0 }: { view?: number }) {
               role="img"
               aria-label="Sample department distribution"
             >
+
               <div className="flex h-[72%] w-[72%] flex-col items-center justify-center rounded-full bg-white">
 
                 <span className="text-xl font-bold text-[#17345A]">
@@ -478,19 +498,24 @@ function HRDashboard({ view = 0 }: { view?: number }) {
                 </span>
 
               </div>
+
             </div>
 
             <div className="mt-4 grid grid-cols-2 gap-2 text-[10px]">
+
               {["Operations", "Sales", "Finance", "Admin"].map(
                 (department) => (
                   <span key={department}>{department}</span>
                 )
               )}
+
             </div>
+
           </div>
+
         </div>
 
-        {/* Recent Requests */}
+        {/* RECENT HR REQUESTS */}
 
         <div className="mt-4 rounded-xl border border-slate-200 p-4">
 
@@ -503,19 +528,26 @@ function HRDashboard({ view = 0 }: { view?: number }) {
             ["Shift Change", "Pending"],
             ["Expense Claim", "In Review"],
           ].map(([name, status]) => (
+
             <div
               key={name}
               className="flex items-center justify-between border-t border-slate-100 py-2 text-xs"
             >
+
               <span>{name}</span>
 
               <span className="rounded-full bg-slate-100 px-2 py-1 text-[10px]">
                 {status}
               </span>
+
             </div>
+
           ))}
+
         </div>
+
       </div>
+
     </div>
   );
 }
@@ -529,6 +561,7 @@ function EnquiryForm({
 }: {
   kind?: "demo" | "contact";
 }) {
+
   const [request, setRequest] = useState("");
   const [copyStatus, setCopyStatus] = useState("");
 
@@ -536,6 +569,7 @@ function EnquiryForm({
     "w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-[#17345A] outline-none transition placeholder:text-slate-400 focus:border-[#17345A] focus:ring-2 focus:ring-blue-100";
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
+
     event.preventDefault();
 
     const data = new FormData(event.currentTarget);
@@ -555,15 +589,18 @@ function EnquiryForm({
   }
 
   async function copyRequest() {
+
     try {
       await navigator.clipboard.writeText(request);
       setCopyStatus("Request copied successfully.");
     } catch {
       setCopyStatus("Please select and copy the request manually.");
     }
+
   }
 
   return (
+
     <form onSubmit={handleSubmit} className="space-y-4">
 
       <div className="grid gap-4 sm:grid-cols-2">
@@ -637,6 +674,7 @@ function EnquiryForm({
             />
 
           </div>
+
         </div>
 
         <label className="space-y-2">
@@ -654,6 +692,7 @@ function EnquiryForm({
           />
 
         </label>
+
       </div>
 
       <label className="block space-y-2">
@@ -668,6 +707,7 @@ function EnquiryForm({
           defaultValue=""
           className={inputClass}
         >
+
           <option value="" disabled>
             Select number of users
           </option>
@@ -678,7 +718,9 @@ function EnquiryForm({
           <option>101 - 250</option>
           <option>251 - 500</option>
           <option>500+</option>
+
         </select>
+
       </label>
 
       <label className="block space-y-2">
@@ -693,20 +735,24 @@ function EnquiryForm({
           placeholder="Tell us about your HRM requirements..."
           className={inputClass}
         />
+
       </label>
 
       <button
         type="submit"
         className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#FFD447] px-6 py-4 font-bold text-[#17345A] transition hover:bg-[#F5BC2E]"
       >
+
         {kind === "demo"
           ? "Prepare Demo Request"
           : "Prepare Enquiry"}
 
         <ArrowRight size={18} />
+
       </button>
 
       {request && (
+
         <div className="space-y-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4">
 
           <p className="flex items-center gap-2 text-sm font-semibold text-emerald-800">
@@ -752,8 +798,11 @@ function EnquiryForm({
           </p>
 
         </div>
+
       )}
+
     </form>
+
   );
 }
 
@@ -762,6 +811,7 @@ function EnquiryForm({
 ======================================== */
 
 export default function HRMPage() {
+
   const [activeTab, setActiveTab] = useState(0);
 
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -771,51 +821,33 @@ export default function HRMPage() {
   const currentFeature = features[activeTab];
 
   function scrollIndustries(direction: number) {
+
     industryRef.current?.scrollBy({
       left: direction * 320,
       behavior: "smooth",
     });
+
   }
 
   return (
     <>
 
-      {/* MAIN WEBSITE NAVIGATION */}
+      {/* TOP WEBSITE NAVBAR */}
 
       <Navbar />
 
       <main className="overflow-hidden bg-white text-[#17345A]">
 
         {/* ==================================
-            FULL WIDTH HERO SECTION
+            FULL WIDTH HRM HERO SECTION
         ================================== */}
 
         <section className="relative isolate w-full overflow-hidden bg-[#102741] py-16 text-white lg:py-24">
 
-          {/* FULL WIDTH BACKGROUND PHOTO */}
-
-<Image
-  src="/images/hrm-bg.png"
-  alt=""
-  fill
-  priority
-  sizes="100vw"
-  className="pointer-events-none z-0 object-cover object-center"
-/>
-
-{/* DARK BLUE TRANSPARENT OVERLAY */}
-
-<div
-  aria-hidden="true"
-  className="pointer-events-none absolute inset-0 z-10"
-  style={{
-    background:
-      "linear-gradient(90deg, rgba(16,39,65,0.68) 0%, rgba(16,39,65,0.46) 52%, rgba(16,39,65,0.22) 100%)",
-  }}
-/>
+          {/* CLEAR FULL WIDTH HRM BACKGROUND PHOTO */}
 
           <Image
-            src="/images/small-business-bg.png"
+            src="/images/hrm-bg.png"
             alt=""
             fill
             priority
@@ -823,14 +855,14 @@ export default function HRMPage() {
             className="pointer-events-none z-0 object-cover object-center"
           />
 
-          {/* DARK BLUE BACKGROUND OVERLAY */}
+          {/* SINGLE LIGHT BLUE OVERLAY */}
 
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 z-10"
             style={{
               background:
-                "linear-gradient(90deg, rgba(16,39,65,0.82) 0%, rgba(16,39,65,0.58) 55%, rgba(23,52,90,0.38) 100%)",
+                "linear-gradient(90deg, rgba(16,39,65,0.65) 0%, rgba(16,39,65,0.40) 50%, rgba(16,39,65,0.18) 100%)",
             }}
           />
 
@@ -842,7 +874,10 @@ export default function HRMPage() {
 
               <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm">
 
-                <Users size={17} className="text-[#FFD447]" />
+                <Users
+                  size={17}
+                  className="text-[#FFD447]"
+                />
 
                 Boom ERP HRM
 
@@ -873,7 +908,6 @@ export default function HRMPage() {
                   className="inline-flex items-center gap-3 rounded-lg bg-[#FFD447] px-7 py-4 font-bold text-[#17345A] transition hover:-translate-y-1 hover:bg-amber-300"
                 >
                   Request Free Demo
-
                   <ArrowRight size={20} />
                 </a>
 
@@ -893,17 +927,21 @@ export default function HRMPage() {
                   "HR Analytics",
                   "Employee Self Service",
                 ].map((item) => (
+
                   <span
                     key={item}
                     className="flex items-center gap-2"
                   >
+
                     <CheckCircle2
                       size={16}
                       className="text-[#FFD447]"
                     />
 
                     {item}
+
                   </span>
+
                 ))}
 
               </div>
@@ -919,6 +957,7 @@ export default function HRMPage() {
             </div>
 
           </div>
+
         </section>
 
         {/* ==================================
@@ -929,6 +968,7 @@ export default function HRMPage() {
           id="hrm-demo"
           className="scroll-mt-28 bg-[#EDF4FA] py-14"
         >
+
           <div className="mx-auto grid max-w-[1300px] items-center gap-12 px-6 lg:grid-cols-[0.8fr_1.2fr]">
 
             <div>
@@ -952,6 +992,7 @@ export default function HRMPage() {
                   "Discover employee management workflows",
                   "Understand available product configurations",
                 ].map((item) => (
+
                   <div
                     key={item}
                     className="flex items-center gap-3"
@@ -965,9 +1006,11 @@ export default function HRMPage() {
                     <span className="font-medium">{item}</span>
 
                   </div>
+
                 ))}
 
               </div>
+
             </div>
 
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xl sm:p-9">
@@ -979,7 +1022,9 @@ export default function HRMPage() {
               <EnquiryForm kind="demo" />
 
             </div>
+
           </div>
+
         </section>
 
         {/* ==================================
@@ -1026,24 +1071,27 @@ export default function HRMPage() {
                 href="#hrm-features"
                 className="mt-7 inline-flex items-center gap-3 font-bold text-[#D97706] hover:text-[#17345A]"
               >
-                Discover HRM Features
 
+                Discover HRM Features
                 <ArrowRight size={20} />
+
               </a>
 
             </div>
 
           </div>
+
         </section>
 
         {/* ==================================
-            INTERACTIVE FEATURE TABS
+            INTERACTIVE HRM FEATURES
         ================================== */}
 
         <section
           id="hrm-features"
           className="scroll-mt-28 bg-[#F4F7FB] py-20"
         >
+
           <div className="mx-auto max-w-[1400px] px-6">
 
             <div className="mb-12 max-w-3xl">
@@ -1056,11 +1104,12 @@ export default function HRMPage() {
 
             <div className="grid gap-8 lg:grid-cols-[300px_1fr]">
 
-              {/* Feature Navigation */}
+              {/* FEATURE NAVIGATION */}
 
               <div className="flex flex-col gap-3">
 
                 {features.map((feature, index) => (
+
                   <button
                     key={feature.title}
                     type="button"
@@ -1089,11 +1138,12 @@ export default function HRMPage() {
                     <ChevronRight size={18} />
 
                   </button>
+
                 ))}
 
               </div>
 
-              {/* Feature Content */}
+              {/* FEATURE CONTENT */}
 
               <div className="grid items-center gap-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm xl:grid-cols-2 xl:p-8">
 
@@ -1110,6 +1160,7 @@ export default function HRMPage() {
                   <div className="mt-7 space-y-6">
 
                     {currentFeature.items.map((item) => (
+
                       <div
                         key={item.title}
                         className="flex items-start gap-3"
@@ -1133,6 +1184,7 @@ export default function HRMPage() {
                         </div>
 
                       </div>
+
                     ))}
 
                   </div>
@@ -1141,9 +1193,10 @@ export default function HRMPage() {
                     href="#hrm-demo"
                     className="mt-7 inline-flex items-center gap-2 rounded-lg bg-[#FFD447] px-5 py-3 font-bold transition hover:bg-amber-300"
                   >
-                    Get Free Demo
 
+                    Get Free Demo
                     <ArrowRight size={18} />
+
                   </a>
 
                 </div>
@@ -1151,8 +1204,11 @@ export default function HRMPage() {
                 <HRDashboard view={activeTab} />
 
               </div>
+
             </div>
+
           </div>
+
         </section>
 
         {/* ==================================
@@ -1163,6 +1219,7 @@ export default function HRMPage() {
           id="hrm-modules"
           className="scroll-mt-28 py-20 lg:py-28"
         >
+
           <div className="mx-auto max-w-[1400px] px-6">
 
             <div className="mx-auto mb-12 max-w-3xl text-center">
@@ -1180,6 +1237,7 @@ export default function HRMPage() {
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
 
               {modules.map((module) => (
+
                 <article
                   key={module.title}
                   className="group rounded-2xl border border-slate-200 bg-[#F4F8FC] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:bg-white hover:shadow-xl"
@@ -1187,7 +1245,10 @@ export default function HRMPage() {
 
                   <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-[#17345A] text-white transition duration-300 group-hover:bg-[#D97706]">
 
-                    <module.icon size={24} strokeWidth={1.8} />
+                    <module.icon
+                      size={24}
+                      strokeWidth={1.8}
+                    />
 
                   </div>
 
@@ -1200,14 +1261,17 @@ export default function HRMPage() {
                   </p>
 
                 </article>
+
               ))}
 
             </div>
+
           </div>
+
         </section>
 
         {/* ==================================
-            INDUSTRY CAROUSEL
+            INDUSTRY SOLUTIONS
         ================================== */}
 
         <section className="bg-[#EDF4FA] py-20">
@@ -1252,6 +1316,7 @@ export default function HRMPage() {
                 </button>
 
               </div>
+
             </div>
 
             <div
@@ -1260,6 +1325,7 @@ export default function HRMPage() {
             >
 
               {industries.map((industry) => (
+
                 <Link
                   key={industry.title}
                   href={industry.href}
@@ -1283,20 +1349,22 @@ export default function HRMPage() {
                   <span className="flex items-center gap-2 text-sm font-bold text-[#D97706]">
 
                     Explore Industry
-
                     <ArrowUpRight size={17} />
 
                   </span>
 
                 </Link>
+
               ))}
 
             </div>
+
           </div>
+
         </section>
 
         {/* ==================================
-            WHY CHOOSE BOOM ERP
+            WHY CHOOSE BOOM ERP HRM
         ================================== */}
 
         <section className="bg-[#17345A] py-20 text-white lg:py-24">
@@ -1327,6 +1395,7 @@ export default function HRMPage() {
             <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
 
               {benefits.map((benefit) => (
+
                 <div
                   key={benefit.title}
                   className="rounded-2xl border border-white/15 bg-white/5 p-7 transition hover:bg-white/10"
@@ -1346,14 +1415,17 @@ export default function HRMPage() {
                   </p>
 
                 </div>
+
               ))}
 
             </div>
+
           </div>
+
         </section>
 
         {/* ==================================
-            CONTACT US SECTION
+            CONTACT US
         ================================== */}
 
         <section className="py-20 lg:py-28">
@@ -1391,6 +1463,7 @@ export default function HRMPage() {
                 </p>
 
               </div>
+
             </div>
 
             <div className="rounded-2xl border border-slate-200 p-6 shadow-sm sm:p-9">
@@ -1411,10 +1484,11 @@ export default function HRMPage() {
             </div>
 
           </div>
+
         </section>
 
         {/* ==================================
-            FAQ SECTION
+            FREQUENTLY ASKED QUESTIONS
         ================================== */}
 
         <section className="bg-[#F4F7FB] py-20">
@@ -1436,6 +1510,7 @@ export default function HRMPage() {
             <div className="space-y-4">
 
               {faqs.map((faq, index) => (
+
                 <div
                   key={faq.question}
                   className={`overflow-hidden rounded-xl border bg-white transition ${
@@ -1464,9 +1539,15 @@ export default function HRMPage() {
                     <span>{faq.question}</span>
 
                     {openFaq === index ? (
-                      <Minus size={22} className="shrink-0" />
+                      <Minus
+                        size={22}
+                        className="shrink-0"
+                      />
                     ) : (
-                      <Plus size={22} className="shrink-0" />
+                      <Plus
+                        size={22}
+                        className="shrink-0"
+                      />
                     )}
 
                   </button>
@@ -1480,15 +1561,19 @@ export default function HRMPage() {
                     {faq.answer}
 
                   </div>
+
                 </div>
+
               ))}
 
             </div>
+
           </div>
+
         </section>
 
         {/* ==================================
-            FINAL CTA
+            FINAL CALL TO ACTION
         ================================== */}
 
         <section className="bg-white py-14">
@@ -1513,15 +1598,16 @@ export default function HRMPage() {
             >
 
               Request Free Demo
-
               <ArrowRight size={19} />
 
             </a>
 
           </div>
+
         </section>
 
       </main>
+
     </>
   );
 }
