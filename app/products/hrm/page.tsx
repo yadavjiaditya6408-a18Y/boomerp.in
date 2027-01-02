@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import type { FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import Navbar from "../../../components/Navbar";
 
 import {
   ArrowRight,
@@ -360,6 +361,7 @@ function HRDashboard({ view = 0 }: { view?: number }) {
           <div className="text-lg font-extrabold text-[#17345A]">
             Boom <span className="text-[#D97706]">ERP</span>
           </div>
+
           <p className="text-xs text-slate-500">
             People & Workforce Dashboard
           </p>
@@ -402,6 +404,7 @@ function HRDashboard({ view = 0 }: { view?: number }) {
         <div className="mt-4 grid gap-3 sm:grid-cols-[1.4fr_1fr]">
 
           <div className="rounded-xl border border-slate-200 p-4">
+
             <h3 className="text-xs font-bold">
               Weekly Workforce Activity
             </h3>
@@ -434,6 +437,7 @@ function HRDashboard({ view = 0 }: { view?: number }) {
             </div>
 
             <div className="mt-4 flex gap-4 text-[10px]">
+
               <span className="flex items-center gap-1">
                 <span className="h-2 w-2 rounded-full bg-[#17345A]" />
                 Attendance
@@ -449,6 +453,7 @@ function HRDashboard({ view = 0 }: { view?: number }) {
           {/* Donut Chart */}
 
           <div className="rounded-xl border border-slate-200 p-4">
+
             <h3 className="text-xs font-bold">
               Workforce Distribution
             </h3>
@@ -463,12 +468,15 @@ function HRDashboard({ view = 0 }: { view?: number }) {
               aria-label="Sample department distribution"
             >
               <div className="flex h-[72%] w-[72%] flex-col items-center justify-center rounded-full bg-white">
+
                 <span className="text-xl font-bold text-[#17345A]">
                   248
                 </span>
+
                 <span className="text-[9px] text-slate-500">
                   Employees
                 </span>
+
               </div>
             </div>
 
@@ -485,6 +493,7 @@ function HRDashboard({ view = 0 }: { view?: number }) {
         {/* Recent Requests */}
 
         <div className="mt-4 rounded-xl border border-slate-200 p-4">
+
           <h3 className="mb-3 text-xs font-bold">
             Recent HR Requests
           </h3>
@@ -499,6 +508,7 @@ function HRDashboard({ view = 0 }: { view?: number }) {
               className="flex items-center justify-between border-t border-slate-100 py-2 text-xs"
             >
               <span>{name}</span>
+
               <span className="rounded-full bg-slate-100 px-2 py-1 text-[10px]">
                 {status}
               </span>
@@ -559,9 +569,11 @@ function EnquiryForm({
       <div className="grid gap-4 sm:grid-cols-2">
 
         <label className="space-y-2">
+
           <span className="text-sm font-medium text-[#17345A]">
             Full Name *
           </span>
+
           <input
             name="name"
             autoComplete="name"
@@ -569,12 +581,15 @@ function EnquiryForm({
             placeholder="Enter your name"
             className={inputClass}
           />
+
         </label>
 
         <label className="space-y-2">
+
           <span className="text-sm font-medium text-[#17345A]">
             Business Email *
           </span>
+
           <input
             name="email"
             type="email"
@@ -583,9 +598,11 @@ function EnquiryForm({
             placeholder="name@company.com"
             className={inputClass}
           />
+
         </label>
 
         <div className="space-y-2">
+
           <label
             htmlFor={`hrm-phone-${kind}`}
             className="text-sm font-medium text-[#17345A]"
@@ -594,6 +611,7 @@ function EnquiryForm({
           </label>
 
           <div className="flex gap-2">
+
             <select
               name="countryCode"
               aria-label="Country calling code"
@@ -617,10 +635,12 @@ function EnquiryForm({
               placeholder="Phone number"
               className={inputClass}
             />
+
           </div>
         </div>
 
         <label className="space-y-2">
+
           <span className="text-sm font-medium text-[#17345A]">
             Company Name *
           </span>
@@ -632,10 +652,12 @@ function EnquiryForm({
             placeholder="Company name"
             className={inputClass}
           />
+
         </label>
       </div>
 
       <label className="block space-y-2">
+
         <span className="text-sm font-medium text-[#17345A]">
           Number of Users *
         </span>
@@ -649,6 +671,7 @@ function EnquiryForm({
           <option value="" disabled>
             Select number of users
           </option>
+
           <option>1 - 10</option>
           <option>11 - 50</option>
           <option>51 - 100</option>
@@ -659,9 +682,11 @@ function EnquiryForm({
       </label>
 
       <label className="block space-y-2">
+
         <span className="text-sm font-medium text-[#17345A]">
           Your Requirements
         </span>
+
         <textarea
           name="message"
           rows={3}
@@ -703,6 +728,7 @@ function EnquiryForm({
           />
 
           <div className="flex flex-wrap gap-3">
+
             <button
               type="button"
               onClick={copyRequest}
@@ -718,11 +744,13 @@ function EnquiryForm({
             >
               Contact Us
             </Link>
+
           </div>
 
           <p role="status" className="text-xs text-emerald-800">
             {copyStatus}
           </p>
+
         </div>
       )}
     </form>
@@ -734,8 +762,8 @@ function EnquiryForm({
 ======================================== */
 
 export default function HRMPage() {
-
   const [activeTab, setActiveTab] = useState(0);
+
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const industryRef = useRef<HTMLDivElement>(null);
@@ -750,659 +778,730 @@ export default function HRMPage() {
   }
 
   return (
-    <main className="overflow-hidden bg-white text-[#17345A]">
+    <>
 
-      {/* ==================================
-          HERO SECTION
-      ================================== */}
+      {/* MAIN WEBSITE NAVIGATION */}
 
-      <section className="relative bg-[#102741] py-16 text-white lg:py-24">
+      <Navbar />
 
-        <div className="absolute right-0 top-0 h-full w-1/2 bg-gradient-to-l from-blue-900/40 to-transparent" />
+      <main className="overflow-hidden bg-white text-[#17345A]">
 
-        <div className="relative mx-auto grid max-w-[1440px] items-center gap-12 px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-12">
+        {/* ==================================
+            FULL WIDTH HERO SECTION
+        ================================== */}
 
-          <div>
+        <section className="relative isolate w-full overflow-hidden bg-[#102741] py-16 text-white lg:py-24">
 
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm">
-              <Users size={17} className="text-[#FFD447]" />
-              Boom ERP HRM
-            </div>
+          {/* FULL WIDTH BACKGROUND PHOTO */}
 
-            <h1 className="text-4xl font-extrabold leading-[1.15] sm:text-5xl xl:text-6xl">
-              Human Resource
-              <span className="block text-[#FFD447]">
-                Management
-              </span>
-            </h1>
+          <Image
+            src="/images/small-business-bg.png"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="pointer-events-none z-0 object-cover object-center"
+          />
 
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-blue-100/80">
-              Bring your people, payroll, attendance and workforce
-              operations together with an integrated approach to
-              human resource management.
-            </p>
+          {/* DARK BLUE BACKGROUND OVERLAY */}
 
-            <div className="mt-8 flex flex-wrap gap-4">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-10"
+            style={{
+              background:
+                "linear-gradient(90deg, rgba(16,39,65,0.82) 0%, rgba(16,39,65,0.58) 55%, rgba(23,52,90,0.38) 100%)",
+            }}
+          />
 
-              <a
-                href="#hrm-demo"
-                className="inline-flex items-center gap-3 rounded-lg bg-[#FFD447] px-7 py-4 font-bold text-[#17345A] transition hover:-translate-y-1 hover:bg-amber-300"
-              >
-                Request Free Demo
-                <ArrowRight size={20} />
-              </a>
+          {/* HERO CONTENT */}
 
-              <a
-                href="#hrm-modules"
-                className="inline-flex items-center gap-2 rounded-lg border border-white/30 px-7 py-4 font-semibold transition hover:bg-white/10"
-              >
-                Explore Modules
-              </a>
+          <div className="relative z-20 mx-auto grid max-w-[1440px] items-center gap-12 px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-12">
 
-            </div>
+            <div>
 
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-blue-100">
-              {[
-                "Workforce Management",
-                "HR Analytics",
-                "Employee Self Service",
-              ].map((item) => (
-                <span
-                  key={item}
-                  className="flex items-center gap-2"
-                >
-                  <CheckCircle2
-                    size={16}
-                    className="text-[#FFD447]"
-                  />
-                  {item}
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm">
+
+                <Users size={17} className="text-[#FFD447]" />
+
+                Boom ERP HRM
+
+              </div>
+
+              <h1 className="text-4xl font-extrabold leading-[1.15] sm:text-5xl xl:text-6xl">
+
+                Human Resource
+
+                <span className="block text-[#FFD447]">
+                  Management
                 </span>
-              ))}
-            </div>
-          </div>
 
-          {/* Corporate Background + Dashboard */}
+              </h1>
 
-          <div className="relative rounded-3xl border border-white/15 bg-white/5 p-3 sm:p-6">
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-blue-100/80">
 
-            <div className="relative h-36 overflow-hidden rounded-t-2xl sm:h-48">
+                Bring your people, payroll, attendance and workforce
+                operations together with an integrated approach to
+                human resource management.
 
-              <Image
-                src="/images/small-business-bg.png"
-                alt="Corporate workplace"
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-              />
+              </p>
 
-              <div className="absolute inset-0 bg-gradient-to-t from-[#102741]/90 to-transparent" />
-            </div>
-
-            <div className="relative -mt-10">
-              <HRDashboard />
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* ==================================
-          REQUEST FREE DEMO
-      ================================== */}
-
-      <section
-        id="hrm-demo"
-        className="scroll-mt-28 bg-[#EDF4FA] py-14"
-      >
-        <div className="mx-auto grid max-w-[1300px] items-center gap-12 px-6 lg:grid-cols-[0.8fr_1.2fr]">
-
-          <div>
-            <h2 className="text-3xl font-extrabold sm:text-4xl">
-              Experience Boom ERP HRM
-            </h2>
-
-            <p className="mt-5 text-lg leading-relaxed text-slate-600">
-              Explore how a connected workforce management solution
-              can support your business requirements.
-            </p>
-
-            <div className="mt-7 space-y-4">
-              {[
-                "Explore HRM capabilities",
-                "Discuss your business requirements",
-                "Discover employee management workflows",
-                "Understand available product configurations",
-              ].map((item) => (
-                <div
-                  key={item}
-                  className="flex items-center gap-3"
-                >
-                  <CheckCircle2
-                    size={20}
-                    className="text-[#D97706]"
-                  />
-                  <span className="font-medium">{item}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xl sm:p-9">
-
-            <h2 className="mb-6 text-2xl font-bold">
-              Request Your Free Demo
-            </h2>
-
-            <EnquiryForm kind="demo" />
-
-          </div>
-        </div>
-      </section>
-
-      {/* ==================================
-          HRM OVERVIEW
-      ================================== */}
-
-      <section className="py-20 lg:py-28">
-
-        <div className="mx-auto grid max-w-[1400px] items-center gap-14 px-6 lg:grid-cols-2">
-
-          <div className="rounded-3xl bg-[#EDF4FA] p-4 sm:p-8">
-            <HRDashboard view={2} />
-          </div>
-
-          <div>
-
-            <p className="mb-4 text-sm font-bold uppercase tracking-widest text-[#D97706]">
-              Connected HR Management
-            </p>
-
-            <h2 className="text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl">
-              A Smarter Approach to Managing Your People
-            </h2>
-
-            <p className="mt-6 text-lg leading-8 text-slate-600">
-              Human resource management is more than maintaining
-              employee records. It connects your people,
-              organizational processes and business objectives.
-            </p>
-
-            <p className="mt-5 text-lg leading-8 text-slate-600">
-              Boom ERP HRM brings together workforce information,
-              operational workflows and management insights to
-              support a more organized employee experience.
-            </p>
-
-            <a
-              href="#hrm-features"
-              className="mt-7 inline-flex items-center gap-3 font-bold text-[#D97706] hover:text-[#17345A]"
-            >
-              Discover HRM Features
-              <ArrowRight size={20} />
-            </a>
-
-          </div>
-        </div>
-      </section>
-
-      {/* ==================================
-          INTERACTIVE FEATURE TABS
-      ================================== */}
-
-      <section
-        id="hrm-features"
-        className="scroll-mt-28 bg-[#F4F7FB] py-20"
-      >
-        <div className="mx-auto max-w-[1400px] px-6">
-
-          <div className="mb-12 max-w-3xl">
-            <h2 className="text-3xl font-extrabold sm:text-4xl">
-              Manage Every Stage of the Employee Journey
-            </h2>
-          </div>
-
-          <div className="grid gap-8 lg:grid-cols-[300px_1fr]">
-
-            {/* Feature Navigation */}
-
-            <div className="flex flex-col gap-3">
-
-              {features.map((feature, index) => (
-                <button
-                  key={feature.title}
-                  type="button"
-                  aria-pressed={activeTab === index}
-                  onClick={() => setActiveTab(index)}
-                  className={`flex items-center gap-4 rounded-xl border p-5 text-left font-bold transition-all duration-300 ${
-                    activeTab === index
-                      ? "border-[#17345A] bg-[#17345A] text-white shadow-lg"
-                      : "border-slate-200 bg-white hover:border-[#D97706]"
-                  }`}
-                >
-
-                  <feature.icon
-                    size={23}
-                    className={
-                      activeTab === index
-                        ? "text-[#FFD447]"
-                        : "text-[#17345A]"
-                    }
-                  />
-
-                  <span className="flex-1">
-                    {feature.title}
-                  </span>
-
-                  <ChevronRight size={18} />
-
-                </button>
-              ))}
-
-            </div>
-
-            {/* Feature Content */}
-
-            <div className="grid items-center gap-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm xl:grid-cols-2 xl:p-8">
-
-              <div>
-
-                <h3 className="text-2xl font-bold">
-                  {currentFeature.title}
-                </h3>
-
-                <p className="mt-3 leading-7 text-slate-600">
-                  {currentFeature.description}
-                </p>
-
-                <div className="mt-7 space-y-6">
-                  {currentFeature.items.map((item) => (
-                    <div
-                      key={item.title}
-                      className="flex items-start gap-3"
-                    >
-
-                      <CheckCircle2
-                        size={20}
-                        className="mt-1 shrink-0 text-[#D97706]"
-                      />
-
-                      <div>
-                        <h4 className="font-bold">
-                          {item.title}
-                        </h4>
-
-                        <p className="mt-2 text-sm leading-6 text-slate-600">
-                          {item.text}
-                        </p>
-                      </div>
-
-                    </div>
-                  ))}
-                </div>
+              <div className="mt-8 flex flex-wrap gap-4">
 
                 <a
                   href="#hrm-demo"
-                  className="mt-7 inline-flex items-center gap-2 rounded-lg bg-[#FFD447] px-5 py-3 font-bold transition hover:bg-amber-300"
+                  className="inline-flex items-center gap-3 rounded-lg bg-[#FFD447] px-7 py-4 font-bold text-[#17345A] transition hover:-translate-y-1 hover:bg-amber-300"
                 >
-                  Get Free Demo
-                  <ArrowRight size={18} />
+                  Request Free Demo
+
+                  <ArrowRight size={20} />
+                </a>
+
+                <a
+                  href="#hrm-modules"
+                  className="inline-flex items-center gap-2 rounded-lg border border-white/30 px-7 py-4 font-semibold transition hover:bg-white/10"
+                >
+                  Explore Modules
                 </a>
 
               </div>
 
-              <HRDashboard view={activeTab} />
+              <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-blue-100">
+
+                {[
+                  "Workforce Management",
+                  "HR Analytics",
+                  "Employee Self Service",
+                ].map((item) => (
+                  <span
+                    key={item}
+                    className="flex items-center gap-2"
+                  >
+                    <CheckCircle2
+                      size={16}
+                      className="text-[#FFD447]"
+                    />
+
+                    {item}
+                  </span>
+                ))}
+
+              </div>
+
+            </div>
+
+            {/* HRM DASHBOARD */}
+
+            <div className="relative rounded-3xl border border-white/15 bg-white/5 p-3 sm:p-6">
+
+              <HRDashboard />
+
+            </div>
+
+          </div>
+        </section>
+
+        {/* ==================================
+            REQUEST FREE DEMO
+        ================================== */}
+
+        <section
+          id="hrm-demo"
+          className="scroll-mt-28 bg-[#EDF4FA] py-14"
+        >
+          <div className="mx-auto grid max-w-[1300px] items-center gap-12 px-6 lg:grid-cols-[0.8fr_1.2fr]">
+
+            <div>
+
+              <h2 className="text-3xl font-extrabold sm:text-4xl">
+                Experience Boom ERP HRM
+              </h2>
+
+              <p className="mt-5 text-lg leading-relaxed text-slate-600">
+
+                Explore how a connected workforce management solution
+                can support your business requirements.
+
+              </p>
+
+              <div className="mt-7 space-y-4">
+
+                {[
+                  "Explore HRM capabilities",
+                  "Discuss your business requirements",
+                  "Discover employee management workflows",
+                  "Understand available product configurations",
+                ].map((item) => (
+                  <div
+                    key={item}
+                    className="flex items-center gap-3"
+                  >
+
+                    <CheckCircle2
+                      size={20}
+                      className="text-[#D97706]"
+                    />
+
+                    <span className="font-medium">{item}</span>
+
+                  </div>
+                ))}
+
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xl sm:p-9">
+
+              <h2 className="mb-6 text-2xl font-bold">
+                Request Your Free Demo
+              </h2>
+
+              <EnquiryForm kind="demo" />
 
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ==================================
-          HRM MODULES
-      ================================== */}
+        {/* ==================================
+            HRM OVERVIEW
+        ================================== */}
 
-      <section
-        id="hrm-modules"
-        className="scroll-mt-28 py-20 lg:py-28"
-      >
-        <div className="mx-auto max-w-[1400px] px-6">
+        <section className="py-20 lg:py-28">
 
-          <div className="mx-auto mb-12 max-w-3xl text-center">
+          <div className="mx-auto grid max-w-[1400px] items-center gap-14 px-6 lg:grid-cols-2">
 
-            <h2 className="text-3xl font-extrabold sm:text-4xl lg:text-5xl">
-              Human Resource Management Modules
-            </h2>
+            <div className="rounded-3xl bg-[#EDF4FA] p-4 sm:p-8">
 
-            <p className="mt-5 text-lg leading-relaxed text-slate-600">
-              Explore HR capabilities across the employee lifecycle.
-            </p>
+              <HRDashboard view={2} />
 
-          </div>
+            </div>
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div>
 
-            {modules.map((module) => (
-              <article
-                key={module.title}
-                className="group rounded-2xl border border-slate-200 bg-[#F4F8FC] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:bg-white hover:shadow-xl"
-              >
+              <p className="mb-4 text-sm font-bold uppercase tracking-widest text-[#D97706]">
+                Connected HR Management
+              </p>
 
-                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-[#17345A] text-white transition duration-300 group-hover:bg-[#D97706]">
-                  <module.icon size={24} strokeWidth={1.8} />
-                </div>
-
-                <h3 className="text-base font-bold">
-                  {module.title}
-                </h3>
-
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  {module.text}
-                </p>
-
-              </article>
-            ))}
-
-          </div>
-        </div>
-      </section>
-
-      {/* ==================================
-          INDUSTRY CAROUSEL
-      ================================== */}
-
-      <section className="bg-[#EDF4FA] py-20">
-
-        <div className="mx-auto max-w-[1400px] px-6">
-
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
-
-            <div className="max-w-3xl">
-
-              <h2 className="text-3xl font-extrabold sm:text-4xl">
-                HRM Solutions Across Industries
+              <h2 className="text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl">
+                A Smarter Approach to Managing Your People
               </h2>
 
-              <p className="mt-4 text-lg leading-relaxed text-slate-600">
-                Discover workforce management requirements across
-                different business environments.
+              <p className="mt-6 text-lg leading-8 text-slate-600">
+
+                Human resource management is more than maintaining
+                employee records. It connects your people,
+                organizational processes and business objectives.
+
+              </p>
+
+              <p className="mt-5 text-lg leading-8 text-slate-600">
+
+                Boom ERP HRM brings together workforce information,
+                operational workflows and management insights to
+                support a more organized employee experience.
+
+              </p>
+
+              <a
+                href="#hrm-features"
+                className="mt-7 inline-flex items-center gap-3 font-bold text-[#D97706] hover:text-[#17345A]"
+              >
+                Discover HRM Features
+
+                <ArrowRight size={20} />
+              </a>
+
+            </div>
+
+          </div>
+        </section>
+
+        {/* ==================================
+            INTERACTIVE FEATURE TABS
+        ================================== */}
+
+        <section
+          id="hrm-features"
+          className="scroll-mt-28 bg-[#F4F7FB] py-20"
+        >
+          <div className="mx-auto max-w-[1400px] px-6">
+
+            <div className="mb-12 max-w-3xl">
+
+              <h2 className="text-3xl font-extrabold sm:text-4xl">
+                Manage Every Stage of the Employee Journey
+              </h2>
+
+            </div>
+
+            <div className="grid gap-8 lg:grid-cols-[300px_1fr]">
+
+              {/* Feature Navigation */}
+
+              <div className="flex flex-col gap-3">
+
+                {features.map((feature, index) => (
+                  <button
+                    key={feature.title}
+                    type="button"
+                    aria-pressed={activeTab === index}
+                    onClick={() => setActiveTab(index)}
+                    className={`flex items-center gap-4 rounded-xl border p-5 text-left font-bold transition-all duration-300 ${
+                      activeTab === index
+                        ? "border-[#17345A] bg-[#17345A] text-white shadow-lg"
+                        : "border-slate-200 bg-white hover:border-[#D97706]"
+                    }`}
+                  >
+
+                    <feature.icon
+                      size={23}
+                      className={
+                        activeTab === index
+                          ? "text-[#FFD447]"
+                          : "text-[#17345A]"
+                      }
+                    />
+
+                    <span className="flex-1">
+                      {feature.title}
+                    </span>
+
+                    <ChevronRight size={18} />
+
+                  </button>
+                ))}
+
+              </div>
+
+              {/* Feature Content */}
+
+              <div className="grid items-center gap-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm xl:grid-cols-2 xl:p-8">
+
+                <div>
+
+                  <h3 className="text-2xl font-bold">
+                    {currentFeature.title}
+                  </h3>
+
+                  <p className="mt-3 leading-7 text-slate-600">
+                    {currentFeature.description}
+                  </p>
+
+                  <div className="mt-7 space-y-6">
+
+                    {currentFeature.items.map((item) => (
+                      <div
+                        key={item.title}
+                        className="flex items-start gap-3"
+                      >
+
+                        <CheckCircle2
+                          size={20}
+                          className="mt-1 shrink-0 text-[#D97706]"
+                        />
+
+                        <div>
+
+                          <h4 className="font-bold">
+                            {item.title}
+                          </h4>
+
+                          <p className="mt-2 text-sm leading-6 text-slate-600">
+                            {item.text}
+                          </p>
+
+                        </div>
+
+                      </div>
+                    ))}
+
+                  </div>
+
+                  <a
+                    href="#hrm-demo"
+                    className="mt-7 inline-flex items-center gap-2 rounded-lg bg-[#FFD447] px-5 py-3 font-bold transition hover:bg-amber-300"
+                  >
+                    Get Free Demo
+
+                    <ArrowRight size={18} />
+                  </a>
+
+                </div>
+
+                <HRDashboard view={activeTab} />
+
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ==================================
+            HRM MODULES
+        ================================== */}
+
+        <section
+          id="hrm-modules"
+          className="scroll-mt-28 py-20 lg:py-28"
+        >
+          <div className="mx-auto max-w-[1400px] px-6">
+
+            <div className="mx-auto mb-12 max-w-3xl text-center">
+
+              <h2 className="text-3xl font-extrabold sm:text-4xl lg:text-5xl">
+                Human Resource Management Modules
+              </h2>
+
+              <p className="mt-5 text-lg leading-relaxed text-slate-600">
+                Explore HR capabilities across the employee lifecycle.
               </p>
 
             </div>
 
-            <div className="flex gap-3">
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
 
-              <button
-                type="button"
-                aria-label="Previous industries"
-                onClick={() => scrollIndustries(-1)}
-                className="flex h-12 w-12 items-center justify-center rounded-full border border-[#17345A] bg-white transition hover:bg-[#17345A] hover:text-white"
-              >
-                <ChevronLeft size={25} />
-              </button>
+              {modules.map((module) => (
+                <article
+                  key={module.title}
+                  className="group rounded-2xl border border-slate-200 bg-[#F4F8FC] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:bg-white hover:shadow-xl"
+                >
 
-              <button
-                type="button"
-                aria-label="Next industries"
-                onClick={() => scrollIndustries(1)}
-                className="flex h-12 w-12 items-center justify-center rounded-full border border-[#17345A] bg-white transition hover:bg-[#17345A] hover:text-white"
-              >
-                <ChevronRight size={25} />
-              </button>
+                  <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-[#17345A] text-white transition duration-300 group-hover:bg-[#D97706]">
+
+                    <module.icon size={24} strokeWidth={1.8} />
+
+                  </div>
+
+                  <h3 className="text-base font-bold">
+                    {module.title}
+                  </h3>
+
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                    {module.text}
+                  </p>
+
+                </article>
+              ))}
 
             </div>
           </div>
+        </section>
 
-          <div
-            ref={industryRef}
-            className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-5"
-          >
+        {/* ==================================
+            INDUSTRY CAROUSEL
+        ================================== */}
 
-            {industries.map((industry) => (
-              <Link
-                key={industry.title}
-                href={industry.href}
-                className="group flex min-w-[260px] max-w-[320px] flex-1 shrink-0 snap-start flex-col rounded-2xl border border-slate-200 bg-white p-7 transition hover:shadow-lg"
-              >
+        <section className="bg-[#EDF4FA] py-20">
 
-                <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-[#EDF4FA] text-[#17345A]">
-                  <industry.icon size={26} />
-                </div>
+          <div className="mx-auto max-w-[1400px] px-6">
 
-                <h3 className="text-xl font-bold">
-                  {industry.title}
-                </h3>
+            <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
 
-                <p className="mb-6 mt-4 flex-1 leading-7 text-slate-600">
-                  {industry.text}
-                </p>
+              <div className="max-w-3xl">
 
-                <span className="flex items-center gap-2 text-sm font-bold text-[#D97706]">
-                  Explore Industry
-                  <ArrowUpRight size={17} />
-                </span>
+                <h2 className="text-3xl font-extrabold sm:text-4xl">
+                  HRM Solutions Across Industries
+                </h2>
 
-              </Link>
-            ))}
+                <p className="mt-4 text-lg leading-relaxed text-slate-600">
 
-          </div>
-        </div>
-      </section>
+                  Discover workforce management requirements across
+                  different business environments.
 
-      {/* ==================================
-          WHY CHOOSE BOOM ERP
-      ================================== */}
-
-      <section className="bg-[#17345A] py-20 text-white lg:py-24">
-
-        <div className="mx-auto max-w-[1400px] px-6">
-
-          <div className="mx-auto mb-12 max-w-3xl text-center">
-
-            <h2 className="text-3xl font-extrabold sm:text-4xl lg:text-5xl">
-              Why Choose
-              <span className="block text-[#FFD447]">
-                Boom ERP HRM?
-              </span>
-            </h2>
-
-            <p className="mt-5 text-lg leading-relaxed text-blue-100/80">
-              Build a more connected, organized and productive
-              workforce.
-            </p>
-
-          </div>
-
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-
-            {benefits.map((benefit) => (
-              <div
-                key={benefit.title}
-                className="rounded-2xl border border-white/15 bg-white/5 p-7 transition hover:bg-white/10"
-              >
-
-                <benefit.icon
-                  size={30}
-                  className="mb-5 text-[#FFD447]"
-                />
-
-                <h3 className="text-lg font-bold">
-                  {benefit.title}
-                </h3>
-
-                <p className="mt-3 leading-7 text-blue-100/80">
-                  {benefit.text}
                 </p>
 
               </div>
-            ))}
 
-          </div>
-        </div>
-      </section>
-
-      {/* ==================================
-          CONTACT US SECTION
-      ================================== */}
-
-      <section className="py-20 lg:py-28">
-
-        <div className="mx-auto grid max-w-[1350px] gap-12 px-6 lg:grid-cols-2">
-
-          <div className="relative flex min-h-[380px] items-end overflow-hidden rounded-3xl bg-[#17345A] p-8 sm:p-12">
-
-            <Image
-              src="/images/small-business-bg.png"
-              alt="Professional corporate office"
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
-            />
-
-            <div className="absolute inset-0 bg-gradient-to-t from-[#102741] via-[#102741]/65 to-transparent" />
-
-            <div className="relative text-white">
-
-              <Users
-                size={40}
-                className="mb-5 text-[#FFD447]"
-              />
-
-              <h2 className="text-3xl font-extrabold sm:text-4xl">
-                Connect With Our HRM Team
-              </h2>
-
-              <p className="mt-5 max-w-lg text-lg leading-relaxed text-blue-100">
-                Let us understand your workforce and HR management
-                requirements.
-              </p>
-
-            </div>
-
-          </div>
-
-          <div className="rounded-2xl border border-slate-200 p-6 shadow-sm sm:p-9">
-
-            <h2 className="text-3xl font-extrabold">
-              Contact Us
-            </h2>
-
-            <p className="mb-7 mt-3 leading-relaxed text-slate-600">
-              Have questions about Boom ERP HRM? Prepare your
-              enquiry below.
-            </p>
-
-            <EnquiryForm kind="contact" />
-
-          </div>
-
-        </div>
-      </section>
-
-      {/* ==================================
-          FAQ SECTION
-      ================================== */}
-
-      <section className="bg-[#F4F7FB] py-20">
-
-        <div className="mx-auto max-w-[1100px] px-6">
-
-          <div className="mb-12 text-center">
-
-            <h2 className="text-3xl font-extrabold sm:text-4xl">
-              Frequently Asked Questions
-            </h2>
-
-            <p className="mt-4 text-lg text-slate-600">
-              Learn more about human resource management.
-            </p>
-
-          </div>
-
-          <div className="space-y-4">
-
-            {faqs.map((faq, index) => (
-              <div
-                key={faq.question}
-                className={`overflow-hidden rounded-xl border bg-white transition ${
-                  openFaq === index
-                    ? "border-[#17345A]"
-                    : "border-slate-200"
-                }`}
-              >
+              <div className="flex gap-3">
 
                 <button
                   type="button"
-                  aria-expanded={openFaq === index}
-                  aria-controls={`hrm-faq-${index}`}
-                  onClick={() =>
-                    setOpenFaq(
-                      openFaq === index ? null : index
-                    )
-                  }
-                  className={`flex w-full items-center justify-between gap-5 px-6 py-6 text-left text-base font-bold sm:text-lg ${
+                  aria-label="Previous industries"
+                  onClick={() => scrollIndustries(-1)}
+                  className="flex h-12 w-12 items-center justify-center rounded-full border border-[#17345A] bg-white transition hover:bg-[#17345A] hover:text-white"
+                >
+                  <ChevronLeft size={25} />
+                </button>
+
+                <button
+                  type="button"
+                  aria-label="Next industries"
+                  onClick={() => scrollIndustries(1)}
+                  className="flex h-12 w-12 items-center justify-center rounded-full border border-[#17345A] bg-white transition hover:bg-[#17345A] hover:text-white"
+                >
+                  <ChevronRight size={25} />
+                </button>
+
+              </div>
+            </div>
+
+            <div
+              ref={industryRef}
+              className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-5"
+            >
+
+              {industries.map((industry) => (
+                <Link
+                  key={industry.title}
+                  href={industry.href}
+                  className="group flex min-w-[260px] max-w-[320px] flex-1 shrink-0 snap-start flex-col rounded-2xl border border-slate-200 bg-white p-7 transition hover:shadow-lg"
+                >
+
+                  <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-[#EDF4FA] text-[#17345A]">
+
+                    <industry.icon size={26} />
+
+                  </div>
+
+                  <h3 className="text-xl font-bold">
+                    {industry.title}
+                  </h3>
+
+                  <p className="mb-6 mt-4 flex-1 leading-7 text-slate-600">
+                    {industry.text}
+                  </p>
+
+                  <span className="flex items-center gap-2 text-sm font-bold text-[#D97706]">
+
+                    Explore Industry
+
+                    <ArrowUpRight size={17} />
+
+                  </span>
+
+                </Link>
+              ))}
+
+            </div>
+          </div>
+        </section>
+
+        {/* ==================================
+            WHY CHOOSE BOOM ERP
+        ================================== */}
+
+        <section className="bg-[#17345A] py-20 text-white lg:py-24">
+
+          <div className="mx-auto max-w-[1400px] px-6">
+
+            <div className="mx-auto mb-12 max-w-3xl text-center">
+
+              <h2 className="text-3xl font-extrabold sm:text-4xl lg:text-5xl">
+
+                Why Choose
+
+                <span className="block text-[#FFD447]">
+                  Boom ERP HRM?
+                </span>
+
+              </h2>
+
+              <p className="mt-5 text-lg leading-relaxed text-blue-100/80">
+
+                Build a more connected, organized and productive
+                workforce.
+
+              </p>
+
+            </div>
+
+            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+
+              {benefits.map((benefit) => (
+                <div
+                  key={benefit.title}
+                  className="rounded-2xl border border-white/15 bg-white/5 p-7 transition hover:bg-white/10"
+                >
+
+                  <benefit.icon
+                    size={30}
+                    className="mb-5 text-[#FFD447]"
+                  />
+
+                  <h3 className="text-lg font-bold">
+                    {benefit.title}
+                  </h3>
+
+                  <p className="mt-3 leading-7 text-blue-100/80">
+                    {benefit.text}
+                  </p>
+
+                </div>
+              ))}
+
+            </div>
+          </div>
+        </section>
+
+        {/* ==================================
+            CONTACT US SECTION
+        ================================== */}
+
+        <section className="py-20 lg:py-28">
+
+          <div className="mx-auto grid max-w-[1350px] gap-12 px-6 lg:grid-cols-2">
+
+            <div className="relative flex min-h-[380px] items-end overflow-hidden rounded-3xl bg-[#17345A] p-8 sm:p-12">
+
+              <Image
+                src="/images/small-business-bg.png"
+                alt="Professional corporate office"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+              />
+
+              <div className="absolute inset-0 bg-gradient-to-t from-[#102741] via-[#102741]/65 to-transparent" />
+
+              <div className="relative text-white">
+
+                <Users
+                  size={40}
+                  className="mb-5 text-[#FFD447]"
+                />
+
+                <h2 className="text-3xl font-extrabold sm:text-4xl">
+                  Connect With Our HRM Team
+                </h2>
+
+                <p className="mt-5 max-w-lg text-lg leading-relaxed text-blue-100">
+
+                  Let us understand your workforce and HR management
+                  requirements.
+
+                </p>
+
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-slate-200 p-6 shadow-sm sm:p-9">
+
+              <h2 className="text-3xl font-extrabold">
+                Contact Us
+              </h2>
+
+              <p className="mb-7 mt-3 leading-relaxed text-slate-600">
+
+                Have questions about Boom ERP HRM? Prepare your
+                enquiry below.
+
+              </p>
+
+              <EnquiryForm kind="contact" />
+
+            </div>
+
+          </div>
+        </section>
+
+        {/* ==================================
+            FAQ SECTION
+        ================================== */}
+
+        <section className="bg-[#F4F7FB] py-20">
+
+          <div className="mx-auto max-w-[1100px] px-6">
+
+            <div className="mb-12 text-center">
+
+              <h2 className="text-3xl font-extrabold sm:text-4xl">
+                Frequently Asked Questions
+              </h2>
+
+              <p className="mt-4 text-lg text-slate-600">
+                Learn more about human resource management.
+              </p>
+
+            </div>
+
+            <div className="space-y-4">
+
+              {faqs.map((faq, index) => (
+                <div
+                  key={faq.question}
+                  className={`overflow-hidden rounded-xl border bg-white transition ${
                     openFaq === index
-                      ? "text-[#D97706]"
-                      : "text-[#17345A]"
+                      ? "border-[#17345A]"
+                      : "border-slate-200"
                   }`}
                 >
 
-                  <span>{faq.question}</span>
+                  <button
+                    type="button"
+                    aria-expanded={openFaq === index}
+                    aria-controls={`hrm-faq-${index}`}
+                    onClick={() =>
+                      setOpenFaq(
+                        openFaq === index ? null : index
+                      )
+                    }
+                    className={`flex w-full items-center justify-between gap-5 px-6 py-6 text-left text-base font-bold sm:text-lg ${
+                      openFaq === index
+                        ? "text-[#D97706]"
+                        : "text-[#17345A]"
+                    }`}
+                  >
 
-                  {openFaq === index ? (
-                    <Minus size={22} className="shrink-0" />
-                  ) : (
-                    <Plus size={22} className="shrink-0" />
-                  )}
+                    <span>{faq.question}</span>
 
-                </button>
+                    {openFaq === index ? (
+                      <Minus size={22} className="shrink-0" />
+                    ) : (
+                      <Plus size={22} className="shrink-0" />
+                    )}
 
-                <div
-                  id={`hrm-faq-${index}`}
-                  hidden={openFaq !== index}
-                  className="border-t border-slate-200 bg-blue-50/50 px-6 py-6 leading-8 text-slate-600"
-                >
-                  {faq.answer}
+                  </button>
+
+                  <div
+                    id={`hrm-faq-${index}`}
+                    hidden={openFaq !== index}
+                    className="border-t border-slate-200 bg-blue-50/50 px-6 py-6 leading-8 text-slate-600"
+                  >
+
+                    {faq.answer}
+
+                  </div>
                 </div>
+              ))}
 
-              </div>
-            ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ==================================
+            FINAL CTA
+        ================================== */}
+
+        <section className="bg-white py-14">
+
+          <div className="mx-auto flex max-w-[1300px] flex-col items-center justify-between gap-6 rounded-3xl bg-[#102741] px-8 py-12 text-white sm:mx-auto lg:flex-row lg:px-14">
+
+            <div>
+
+              <h2 className="text-2xl font-extrabold sm:text-3xl">
+                Transform Your Workforce Management
+              </h2>
+
+              <p className="mt-3 text-blue-100">
+                Explore how Boom ERP HRM can support your business.
+              </p>
+
+            </div>
+
+            <a
+              href="#hrm-demo"
+              className="inline-flex shrink-0 items-center gap-3 rounded-lg bg-[#FFD447] px-7 py-4 font-bold text-[#17345A] transition hover:bg-amber-300"
+            >
+
+              Request Free Demo
+
+              <ArrowRight size={19} />
+
+            </a>
 
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ==================================
-          FINAL CTA
-      ================================== */}
-
-      <section className="bg-white py-14">
-
-        <div className="mx-auto flex max-w-[1300px] flex-col items-center justify-between gap-6 rounded-3xl bg-[#102741] px-8 py-12 text-white sm:mx-auto lg:flex-row lg:px-14">
-
-          <div>
-
-            <h2 className="text-2xl font-extrabold sm:text-3xl">
-              Transform Your Workforce Management
-            </h2>
-
-            <p className="mt-3 text-blue-100">
-              Explore how Boom ERP HRM can support your business.
-            </p>
-
-          </div>
-
-          <a
-            href="#hrm-demo"
-            className="inline-flex shrink-0 items-center gap-3 rounded-lg bg-[#FFD447] px-7 py-4 font-bold text-[#17345A] transition hover:bg-amber-300"
-          >
-            Request Free Demo
-            <ArrowRight size={19} />
-          </a>
-
-        </div>
-      </section>
-
-    </main>
+      </main>
+    </>
   );
 }
